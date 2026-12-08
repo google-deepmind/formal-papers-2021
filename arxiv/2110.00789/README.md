@@ -116,3 +116,7 @@ zero `sorry` declarations and zero external megatheorem axioms:
 | Theorem 1 (``, lines 194–268) | `Papers.arxiv_2110_00789.MainTheorem` | `nonEponSet_sdiff_singleton_ssubset`, `IsInwardDominated.isOutQuasiKernel_sdiff_singleton`, `IsInwardDominated.isInwardDominated_sdiff_singleton`, `exists_isOutQuasiKernel_ncard_le_of_isInwardDominated`, `exists_isOutQuasiKernel_ncard_le_of_exists_isOutKernel`, `exists_isOutQuasiKernel_ncard_le_real_of_exists_isOutKernel` |
 | Examples & Figure 1 (``) | `Papers.arxiv_2110_00789.MainTheorem` | `cycTournamentFinThree_no_kernel`, `noEponExample_witness`, `withEponExample_witness`, `errata_nonEponSet_all_have_epon_in_self` |
 | Umbrella export | `Papers.arxiv_2110_00789` | Re-exports `Defs` and `MainTheorem` |
+
+## Related formalizations
+
+- **Companion Coq formalization (Allan van Hulst)** — Authors' companion Coq formalization described in arXiv:2110.00789 (no separate public repository URL); this Lean 4 package is an independent AI-generated formalization from the paper.

@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
 version: "v0.4"
 
 project:
@@ -31,6 +32,10 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
+  - id: "prior-mechanization-arxiv-2104.12674"
+    name: "Original Isabelle/AFP formalization (Lawrence C. Paulson)"
+    relationship: "independent"
+    note: "Original Isabelle/AFP formalization described in arXiv:2104.12674; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

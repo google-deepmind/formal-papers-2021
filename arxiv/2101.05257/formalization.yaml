@@ -41,6 +41,11 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
+  - id: "https://isa-afp.org/entries/Grothendieck_Schemes.html"
+    name: "Companion Isabelle/AFP formalization (Angeliki Koutsoukou-Argyraki, Wenda Li, Lawrence C. Paulson)"
+    relationship: "independent"
+    url: "https://isa-afp.org/entries/Grothendieck_Schemes.html"
+    note: "Original Isabelle/AFP formalization referenced in arXiv:2101.05257; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

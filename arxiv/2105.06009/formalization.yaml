@@ -32,6 +32,10 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/cslib-community/cslib-frontier"
     relationship: "builds-on"
+  - id: "prior-mechanization-arxiv-2105.06009"
+    name: "Original Dafny/F* formalization (Franck Cassez)"
+    relationship: "independent"
+    note: "Original Dafny/F* formalization described in arXiv:2105.06009; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

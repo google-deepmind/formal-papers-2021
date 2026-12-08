@@ -176,3 +176,7 @@ All declarations live strictly in `namespace Papers.arxiv_2105_00188`, use canon
 - **`chantale.tex:2614–2619` (`Interchange.lean`)**: Assuming $z \in \ell_0(x) \odot_1 \ell_0(y)$ does not guarantee $z \in \ell_0(x \odot_1 y)$ (weak interchange only yields $\ell_0(x \odot_1 y) \subseteq \ell_0(x) \odot_1 \ell_0(y)$), so $\Dom_0(\delta^\alpha_x \ast_1 \delta^\beta_y)(z) = \dom_0(\alpha \cdot_1 \beta)$ fails for arbitrary triples $(x, y, z)$; `dom_weakAutoQ_of_conv` and `cod_weakAutoQ_of_conv` avoid this by choosing canonical triples $(\ell_1(x), x, \ell_0(x))$ via `lr₁.leftMap_mcomp_self` and $(x, r_1(x), r_0(x))$ via `lr₁.self_mcomp_rightMap`.
 - **`chantale.tex:3194–3196` (`LRMultisemigroup.lean`)**: `SchweizerSklarPreSystem` without axiom (3c) need not satisfy (D3) (`exists_schweizerSklarPreSystem_not_export`); repaired in `modalSemigroupEquivClosedPreSystem`.
 - **`chantale.tex:3264, 3276, 3304` (`RelationalMagma.lean`)**: Minor bound-variable quantifier and subscript typos in Lemma B.1 (corrected to match line 3312).
+
+## Related formalizations
+
+- **gstruth/lr-multisemigroups (Isabelle/HOL formalization by Uli Fahrenberg, Christian Johansen, Georg Struth, and Krzysztof Ziemiański)** ([https://github.com/gstruth/lr-multisemigroups](https://github.com/gstruth/lr-multisemigroups)) — Authors' original Isabelle/HOL formalization accompanying arXiv:2105.00188 (2021); this Lean 4 package is an independent AI-generated formalization from the paper.

@@ -57,7 +57,7 @@ Formal counterexamples demonstrating four statement discrepancies in the compile
   the $L^\infty(-\infty, 0)$ norm.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped Topology
@@ -652,81 +652,59 @@ private lemma bumpPhi'_lip (t₁ t₂ : ℝ) : |bumpPhi' t₁ - bumpPhi' t₂| �
   rw [hclamp_eq t₁, hclamp_eq t₂, ← heq t₁, ← heq t₂]
   exact hg_lip.trans (mul_le_mul_of_nonneg_left hclamp_lip (by norm_num))
 
-private lemma continuous_cutoff_unitToTime (f : ℝ → ℝ) (hf : Continuous f)
-    (hf0 : f (-5 / 2) = 0) :
-    Continuous fun u : Set.Icc (0 : ℝ) 1 ↦
-      if (u : ℝ) ≤ 2 / 9 then (0 : ℝ) else f (unitToTime 1 u) := by
-  refine continuous_if_le (continuous_subtype_val : Continuous fun u : Set.Icc (0 : ℝ) 1 ↦
-      (u : ℝ)) (continuous_const : Continuous fun _ : Set.Icc (0 : ℝ) 1 ↦ (2 / 9 : ℝ))
-    continuousOn_const ?_ fun u hu ↦ ?_
-  · exact hf.comp_continuousOn ((continuousOn_unitToTime 1).comp continuous_subtype_val.continuousOn
-      fun (u : Set.Icc (0 : ℝ) 1) hu ↦ ⟨by linarith [mem_ofPred_eq.mp hu], u.2.2⟩)
-  · have hu' : (u : ℝ) = 2 / 9 := hu
-    rw [show unitToTime 1 u = -5 / 2 by rw [unitToTime_def, hu']; norm_num, hf0]
-
 private noncomputable def bumpRepPath : RepPathSpace 1 1 1 :=
-  let xM : UnitPath 1 := ⟨fun u ↦ (if (u : ℝ) ≤ 2 / 9 then 0 else bumpPhi (unitToTime 1 u)) • e0,
-    (continuous_cutoff_unitToTime bumpPhi (continuous_iff_continuousAt.mpr fun t ↦
-      (hasDerivAt_bumpPhi t).continuousAt) (bumpPhi_zero_le le_rfl).1).smul continuous_const⟩
-  let vM : UnitPath 1 := ⟨fun u ↦ (if (u : ℝ) ≤ 2 / 9 then 0 else bumpPhi' (unitToTime 1 u)) • e0,
-    (continuous_cutoff_unitToTime bumpPhi' continuous_bumpPhi'
-      (bumpPhi_zero_le le_rfl).2).smul continuous_const⟩
-  have hle_u : ∀ u : ℝ, 0 < u → u ≤ 2 / 9 → unitToTime 1 u ≤ -5 / 2 := fun u hu h ↦ by
-    have hinv : (9 / 2 : ℝ) ≤ u⁻¹ := by rw [← one_div, le_div_iff₀ hu]; linarith
-    rw [unitToTime_def]; linarith
-  have hx_val : ∀ u : Set.Icc (0 : ℝ) 1, 0 < (u : ℝ) →
-      xM u = bumpPhi (unitToTime 1 u) • e0 := fun u hu ↦ by
-    change (if (u : ℝ) ≤ 2 / 9 then 0 else bumpPhi (unitToTime 1 u)) • e0 = _
-    split_ifs with h <;> [rw [(bumpPhi_zero_le (hle_u _ hu h)).1]; rfl]
-  have hv_val : ∀ u : Set.Icc (0 : ℝ) 1, 0 < (u : ℝ) →
-      vM u = bumpPhi' (unitToTime 1 u) • e0 := fun u hu ↦ by
-    change (if (u : ℝ) ≤ 2 / 9 then 0 else bumpPhi' (unitToTime 1 u)) • e0 = _
-    split_ifs with h <;> [rw [(bumpPhi_zero_le (hle_u _ hu h)).2]; rfl]
-  RepPathSpace.mk xM vM <| by
-    rw [isRepPath_iff]
-    refine ⟨?_, fun u ↦ ?_, fun u₁ hu₁ u₂ hu₂ ↦ ?_, fun u₁ hu₁ u₂ hu₂ ↦ ?_⟩
-    · change (if ((0 : ℝ) ≤ 2 / 9) then 0 else bumpPhi' (unitToTime 1 0)) • e0 = 0
-      split_ifs <;> [simp; linarith]
-    · change ‖(if (u : ℝ) ≤ 2 / 9 then 0 else bumpPhi' (unitToTime 1 u)) • e0‖ ≤ 1
-      rw [norm_smul, norm_e0, mul_one, Real.norm_eq_abs]; split_ifs
-      · simp
-      · dsimp [bumpPhi']; split_ifs
+  let hcont_x : Continuous (fun t : Set.Iic (1 : ℝ) ↦ bumpPhi (t : ℝ) • e0) :=
+    (continuous_iff_continuousAt.mpr fun t ↦
+      (hasDerivAt_bumpPhi t).continuousAt).comp continuous_subtype_val |>.smul continuous_const
+  let xM : BoundedPath 1 1 :=
+    BoundedContinuousFunction.ofNormedAddCommGroup
+      (fun t : Set.Iic (1 : ℝ) ↦ bumpPhi (t : ℝ) • e0) hcont_x (1 / Real.pi) fun t ↦ by
+        rw [norm_smul, norm_e0, mul_one, Real.norm_eq_abs,
+          abs_of_nonneg (bumpPhi_bounds t.1).1]
+        exact (bumpPhi_bounds t.1).2
+  let vM : BoundedPath 1 1 :=
+    BoundedContinuousFunction.ofNormedAddCommGroup
+      (fun t : Set.Iic (1 : ℝ) ↦ bumpPhi' (t : ℝ) • e0)
+      ((continuous_bumpPhi'.comp continuous_subtype_val).smul continuous_const) 1 fun t ↦ by
+        rw [norm_smul, norm_e0, mul_one, Real.norm_eq_abs]
+        dsimp [bumpPhi']
+        split_ifs
         · rw [abs_mul, abs_of_pos (by norm_num)]
           exact (mul_le_of_le_one_right (by norm_num) (Real.abs_sin_le_one _)).trans (by norm_num)
         · simp
-    · rw [hv_val u₁ hu₁, hv_val u₂ hu₂, ← sub_smul, norm_smul, norm_e0, mul_one, Real.norm_eq_abs]
+  RepPathSpace.mk xM vM <| by
+    rw [isRepPath_iff]
+    refine ⟨fun t ↦ ?_, fun t₁ t₂ ↦ ?_, fun t₁ t₂ ↦ ?_⟩
+    · change ‖bumpPhi' (t : ℝ) • e0‖ ≤ 1
+      rw [norm_smul, norm_e0, mul_one, Real.norm_eq_abs]
+      dsimp [bumpPhi']
+      split_ifs
+      · rw [abs_mul, abs_of_pos (by norm_num)]
+        exact (mul_le_of_le_one_right (by norm_num) (Real.abs_sin_le_one _)).trans (by norm_num)
+      · simp
+    · change ‖bumpPhi' (t₁ : ℝ) • e0 - bumpPhi' (t₂ : ℝ) • e0‖ ≤ 2 * 1 * |(t₁ : ℝ) - (t₂ : ℝ)|
+      rw [← sub_smul, norm_smul, norm_e0, mul_one, Real.norm_eq_abs]
       exact (bumpPhi'_lip _ _).trans_eq (by ring)
-    · rw [hx_val u₁ hu₁, hx_val u₂ hu₂, ← sub_smul]
-      have hcongr : ∫ t in unitToTime 1 (u₁ : ℝ)..unitToTime 1 (u₂ : ℝ),
-            vM (timeToUnit 1 t) =
-          ∫ t in unitToTime 1 (u₁ : ℝ)..unitToTime 1 (u₂ : ℝ), bumpPhi' t • e0 := by
-        refine intervalIntegral.integral_congr fun t ht ↦ ?_
-        have ht1 : t ≤ 1 := by
-          rcases mem_uIcc.mp ht with ⟨_, h⟩ | ⟨_, h⟩
-          · exact h.trans (unitToTime_le hu₂ u₂.2.2)
-          · exact h.trans (unitToTime_le hu₁ u₁.2.2)
-        rw [hv_val (timeToUnit 1 t) (timeToUnit_pos 1 t), unitToTime_timeToUnit ht1]
+    · have hcongr : ∫ u in (t₁ : ℝ)..(t₂ : ℝ), vM (clampIic 1 u) =
+          ∫ u in (t₁ : ℝ)..(t₂ : ℝ), bumpPhi' u • e0 := by
+        refine intervalIntegral.integral_congr fun u hu ↦ ?_
+        have hu1 : u ≤ 1 := by
+          rcases mem_uIcc.mp hu with ⟨_, h⟩ | ⟨_, h⟩
+          · exact h.trans t₂.2
+          · exact h.trans t₁.2
+        change bumpPhi' (clampIic 1 u : ℝ) • e0 = bumpPhi' u • e0
+        rw [clampIic_of_le hu1]
       have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt
-        (a := unitToTime 1 (u₁ : ℝ)) (b := unitToTime 1 (u₂ : ℝ))
+        (a := (t₁ : ℝ)) (b := (t₂ : ℝ))
         (fun t _ ↦ hasDerivAt_bumpPhi t) (continuous_bumpPhi'.intervalIntegrable _ _)
-      rw [hcongr, intervalIntegral.integral_smul_const, hftc]
+      change bumpPhi (t₂ : ℝ) • e0 - bumpPhi (t₁ : ℝ) • e0 = _
+      rw [hcongr, intervalIntegral.integral_smul_const, hftc, ← sub_smul]
 
 private lemma bumpRepPath_pos_vel {t : ℝ} (ht : t ≤ 1) :
     bumpRepPath.pos t = bumpPhi t • e0 ∧ bumpRepPath.vel t = bumpPhi' t • e0 := by
-  have hle : (timeToUnit 1 t : ℝ) ≤ 2 / 9 → t ≤ -5 / 2 := fun h ↦ by
-    rw [timeToUnit_coe, timeToUnitVal_of_le ht] at h
-    have hinv : (9 / 2 : ℝ) ≤ 1 + (1 - t) := by
-      rw [← inv_inv (1 + (1 - t)), ← one_div, le_div_iff₀ (inv_pos.mpr (by linarith))]; linarith
-    linarith
-  constructor <;> [rw [RepPathSpace.pos_def]; rw [RepPathSpace.vel_def]]
-  · change (if (timeToUnit 1 t : ℝ) ≤ 2 / 9 then 0 else
-      bumpPhi (unitToTime 1 (timeToUnit 1 t : ℝ))) • e0 = _
-    rw [unitToTime_timeToUnit ht]
-    split_ifs with h <;> [rw [(bumpPhi_zero_le (hle h)).1]; rfl]
-  · change (if (timeToUnit 1 t : ℝ) ≤ 2 / 9 then 0 else
-      bumpPhi' (unitToTime 1 (timeToUnit 1 t : ℝ))) • e0 = _
-    rw [unitToTime_timeToUnit ht]
-    split_ifs with h <;> [rw [(bumpPhi_zero_le (hle h)).2]; rfl]
+  constructor
+  · rw [RepPathSpace.pos_def, clampIic_of_le ht]; rfl
+  · rw [RepPathSpace.vel_def, clampIic_of_le ht]; rfl
 
 /-- **Erratum witness (literal `L^\infty(0, t)` bounds in `\label{lem:gamma-gamma}`)**:
 there exist `γ ξ : RepPathSpace 1 1 1` coinciding identically on `[0, 1]` and `x = y = (2 : ℝ) • e₀`

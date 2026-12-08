@@ -67,133 +67,15 @@ lemma stabilityConst_pos {c s T Lψ : ℝ} (hT : 0 ≤ T) : 0 < stabilityConst c
   stabilityConst_def c s T Lψ ▸
     mul_pos (zero_lt_one.trans_le (one_le_charLipConst hT)) (Real.exp_pos _)
 
-private lemma timeToUnit_add_sub (T T' t : ℝ) : timeToUnit T (t + (T - T')) = timeToUnit T' t :=
-  Subtype.ext <| by
-    change timeToUnitVal T (t + (T - T')) = timeToUnitVal T' t
-    by_cases ht : t ≤ T'
-    · rw [timeToUnitVal_of_le (by linarith), timeToUnitVal_of_le ht]; ring_nf
-    · rw [timeToUnitVal_of_ge (by linarith), timeToUnitVal_of_ge (le_of_not_ge ht)]
-
-private noncomputable def shiftTime {s T : ℝ} {d : ℕ} (T' : ℝ) (γ : RepPathSpace s T d) :
-    RepPathSpace s T' d :=
-  RepPathSpace.mk γ.posMap γ.velMap <| by
-    have hrep := (isRepPath_iff s T _).mp γ.isRepPath
-    refine (isRepPath_iff s T' _).mpr ⟨hrep.1, hrep.2.1, fun u₁ hu₁ u₂ hu₂ ↦ ?_,
-      fun u₁ hu₁ u₂ hu₂ ↦ ?_⟩
-    · have h := hrep.2.2.1 u₁ hu₁ u₂ hu₂
-      rwa [show unitToTime T' u₁ - unitToTime T' u₂ = unitToTime T u₁ - unitToTime T u₂ by
-        simp only [unitToTime_def]; ring]
-    · rw [hrep.2.2.2 u₁ hu₁ u₂ hu₂,
-        show unitToTime T' u₁ = unitToTime T u₁ + (T' - T) by simp only [unitToTime_def]; ring,
-        show unitToTime T' u₂ = unitToTime T u₂ + (T' - T) by simp only [unitToTime_def]; ring,
-        ← intervalIntegral.integral_comp_add_right (d := T' - T)]
-      exact intervalIntegral.integral_congr fun t _ ↦ by rw [timeToUnit_add_sub T' T t]
-
-private lemma shiftTime_eval {s T : ℝ} {d : ℕ} (T' : ℝ) (γ : RepPathSpace s T d) (t : ℝ) :
-    (shiftTime T' γ).pos t = γ.pos (t + (T - T')) ∧
-      (shiftTime T' γ).vel t = γ.vel (t + (T - T')) :=
-  ⟨by rw [RepPathSpace.pos_def, RepPathSpace.pos_def, shiftTime, RepPathSpace.posMap_mk,
-      timeToUnit_add_sub],
-   by rw [RepPathSpace.vel_def, RepPathSpace.vel_def, shiftTime, RepPathSpace.velMap_mk,
-      timeToUnit_add_sub]⟩
-
-private noncomputable def extendConstVelFrom {s t₁ t₂ : ℝ} {d : ℕ} (h₁₂ : t₁ ≤ t₂)
-    (γ : RepPathSpace s t₁ d) : RepPathSpace s t₂ d :=
-  shiftTime t₂ (RepPathSpace.extendFromZero (sub_nonneg.mpr h₁₂) (shiftTime 0 γ)
-    (fun _ ↦ γ.vel t₁) (by rw [(shiftTime_eval 0 γ 0).2, zero_add, sub_zero])
-    continuousOn_const (fun _ _ ↦ γ.norm_vel_le t₁)
-    (RepPathSpace.const_vel_lip γ.nonneg_speed (γ.vel t₁)))
-
-private lemma extendConstVelFrom_le {s t₁ t₂ : ℝ} {d : ℕ} (h₁₂ : t₁ ≤ t₂)
-    (γ : RepPathSpace s t₁ d) {u : ℝ} (hu : u ≤ t₁) :
-    (extendConstVelFrom h₁₂ γ).pos u = γ.pos u ∧ (extendConstVelFrom h₁₂ γ).vel u = γ.vel u := by
-  have hu_eq : u + (t₂ - t₁ - t₂) + (t₁ - 0) = u := by ring
-  exact ⟨by rw [extendConstVelFrom, (shiftTime_eval t₂ _ u).1, RepPathSpace.extendFromZero_pos_le
-      (sub_nonneg.mpr h₁₂) _ _ _ _ _ _ (by linarith), (shiftTime_eval 0 γ _).1, hu_eq],
-    by rw [extendConstVelFrom, (shiftTime_eval t₂ _ u).2, RepPathSpace.extendFromZero_vel_le
-      (sub_nonneg.mpr h₁₂) _ _ _ _ _ _ (by linarith), (shiftTime_eval 0 γ _).2, hu_eq]⟩
-
-private lemma extendConstVelFrom_mem {s t₁ t₂ : ℝ} {d : ℕ} (h₁₂ : t₁ ≤ t₂)
-    (γ : RepPathSpace s t₁ d) {u : ℝ} (hu : u ∈ Icc t₁ t₂) :
-    (extendConstVelFrom h₁₂ γ).pos u = γ.pos t₁ + (u - t₁) • γ.vel t₁ ∧
-      (extendConstVelFrom h₁₂ γ).vel u = γ.vel t₁ := by
-  have hu' : u + (t₂ - t₁ - t₂) ∈ Icc 0 (t₂ - t₁) := ⟨by linarith [hu.1], by linarith [hu.2]⟩
-  exact ⟨by rw [extendConstVelFrom, (shiftTime_eval t₂ _ u).1, RepPathSpace.extendFromZero_pos_mem
-      (sub_nonneg.mpr h₁₂) _ _ _ _ _ _ hu', (shiftTime_eval 0 γ 0).1,
-      intervalIntegral.integral_const, sub_zero, zero_add, sub_zero,
-      show u + (t₂ - t₁ - t₂) = u - t₁ by ring],
-    by rw [extendConstVelFrom, (shiftTime_eval t₂ _ u).2,
-      RepPathSpace.extendFromZero_vel_mem (sub_nonneg.mpr h₁₂) _ _ _ _ _ _ hu']⟩
-
-private lemma lipschitzWith_extendConstVelFrom {s t₁ t₂ : ℝ} {d : ℕ} (h₁₂ : t₁ ≤ t₂) :
-    LipschitzWith (1 + (t₂ - t₁)).toNNReal (extendConstVelFrom (s := s) (d := d) h₁₂) :=
-  LipschitzWith.of_dist_le_mul fun γ ξ ↦ by
-    rw [Real.coe_toNNReal _ (by linarith [sub_nonneg.mpr h₁₂])]
-    refine (RepPathSpace.dist_le_add_of_bounds (add_nonneg dist_nonneg
-      (mul_nonneg (sub_nonneg.mpr h₁₂) dist_nonneg)) dist_nonneg
-      (M₁ := dist γ.posMap ξ.posMap + (t₂ - t₁) * dist γ.velMap ξ.velMap)
-      (M₂ := dist γ.velMap ξ.velMap) (fun u hu ↦ ?_) (fun u hu ↦ ?_)).trans
-      (by rw [RepPathSpace.dist_eq]; nlinarith [dist_nonneg (x := γ.posMap) (y := ξ.posMap),
-        dist_nonneg (x := γ.velMap) (y := ξ.velMap)])
-    · rcases le_or_gt u t₁ with hu₁ | hgt
-      · rw [(extendConstVelFrom_le h₁₂ _ hu₁).1, (extendConstVelFrom_le h₁₂ _ hu₁).1]
-        exact (γ.norm_pos_sub_le_dist ξ u).trans
-          (le_add_of_nonneg_right (mul_nonneg (sub_nonneg.mpr h₁₂) dist_nonneg))
-      · rw [(extendConstVelFrom_mem h₁₂ _ ⟨hgt.le, hu⟩).1,
-          (extendConstVelFrom_mem h₁₂ _ ⟨hgt.le, hu⟩).1,
-          show γ.pos t₁ + (u - t₁) • γ.vel t₁ - (ξ.pos t₁ + (u - t₁) • ξ.vel t₁) =
-            (γ.pos t₁ - ξ.pos t₁) + (u - t₁) • (γ.vel t₁ - ξ.vel t₁) by rw [smul_sub]; abel]
-        refine (norm_add_le _ _).trans (add_le_add (γ.norm_pos_sub_le_dist ξ t₁) ?_)
-        rw [norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr hgt.le)]
-        exact (mul_le_mul_of_nonneg_left (γ.norm_vel_sub_le_dist ξ t₁)
-          (sub_nonneg.mpr hgt.le)).trans (mul_le_mul_of_nonneg_right (sub_le_sub_right hu t₁)
-            dist_nonneg)
-    · rcases le_or_gt u t₁ with hu₁ | hgt
-      · rw [(extendConstVelFrom_le h₁₂ _ hu₁).2, (extendConstVelFrom_le h₁₂ _ hu₁).2]
-        exact γ.norm_vel_sub_le_dist ξ u
-      · rw [(extendConstVelFrom_mem h₁₂ _ ⟨hgt.le, hu⟩).2,
-          (extendConstVelFrom_mem h₁₂ _ ⟨hgt.le, hu⟩).2]; exact γ.norm_vel_sub_le_dist ξ t₁
-
-private lemma dist_extendConstVelFrom_restr_le {s t₁ t₂ : ℝ} {d : ℕ} (h₁₂ : t₁ ≤ t₂)
-    (γ : RepPathSpace s t₂ d) :
-    dist γ (extendConstVelFrom h₁₂ (γ.restr h₁₂)) ≤ 2 * s * (1 + (t₂ - t₁)) * (t₂ - t₁) := by
-  have hs0 : 0 ≤ s := γ.nonneg_speed; let M₂ : ℝ := 2 * s * (t₂ - t₁)
-  have hM₂ : 0 ≤ M₂ := mul_nonneg (by positivity) (sub_nonneg.mpr h₁₂)
-  refine (RepPathSpace.dist_le_add_of_bounds (mul_nonneg (sub_nonneg.mpr h₁₂) hM₂) hM₂
-    (M₁ := (t₂ - t₁) * M₂) (M₂ := M₂) (fun u hu ↦ ?_) (fun u hu ↦ ?_)).trans_eq
-    (by dsimp only [M₂]; ring)
-  · rcases le_or_gt u t₁ with hu₁ | hgt
-    · rw [(extendConstVelFrom_le h₁₂ _ hu₁).1, RepPathSpace.restr_pos h₁₂ γ hu₁, sub_self,
-        norm_zero]; exact mul_nonneg (sub_nonneg.mpr h₁₂) hM₂
-    · rw [(extendConstVelFrom_mem h₁₂ _ ⟨hgt.le, hu⟩).1, RepPathSpace.restr_pos h₁₂ γ le_rfl,
-        RepPathSpace.restr_vel h₁₂ γ le_rfl,
-        show γ.pos u - (γ.pos t₁ + (u - t₁) • γ.vel t₁) = ∫ r in t₁..u, (γ.vel r - γ.vel t₁) by
-          rw [intervalIntegral.integral_sub (γ.continuous_vel.intervalIntegrable t₁ u)
-            intervalIntegrable_const, intervalIntegral.integral_const,
-            ← γ.pos_sub_eq_integral h₁₂ hu]; abel]
-      have hint := intervalIntegral.norm_integral_le_of_norm_le_const (C := M₂)
-        (a := t₁) (b := u) (f := fun r ↦ γ.vel r - γ.vel t₁) fun r hr ↦ by
-          rw [uIoc_of_le hgt.le] at hr; refine (γ.norm_vel_sub_le (hr.2.trans hu) h₁₂).trans ?_
-          rw [abs_of_nonneg (sub_nonneg.mpr hr.1.le)]
-          exact mul_le_mul_of_nonneg_left (sub_le_sub_right (hr.2.trans hu) t₁) (by positivity)
-      rw [abs_of_nonneg (sub_nonneg.mpr hgt.le)] at hint; exact hint.trans
-        ((mul_le_mul_of_nonneg_left (sub_le_sub_right hu t₁) hM₂).trans_eq (mul_comm M₂ _))
-  · rcases le_or_gt u t₁ with hu₁ | hgt
-    · rw [(extendConstVelFrom_le h₁₂ _ hu₁).2, RepPathSpace.restr_vel h₁₂ γ hu₁, sub_self,
-        norm_zero]; exact hM₂
-    · rw [(extendConstVelFrom_mem h₁₂ _ ⟨hgt.le, hu⟩).2, RepPathSpace.restr_vel h₁₂ γ le_rfl]
-      refine (γ.norm_vel_sub_le hu h₁₂).trans ?_; rw [abs_of_nonneg (sub_nonneg.mpr hgt.le)]
-      exact mul_le_mul_of_nonneg_left (sub_le_sub_right hu t₁) (by positivity)
-
 private lemma dist_map_extendConstVelFrom_restrPush_le {s t₁ t₂ : ℝ} {d : ℕ} (h₁₂ : t₁ ≤ t₂)
     (hs0 : 0 ≤ s) (σ : WT s t₂ d) :
-    dist σ (WT.map (extendConstVelFrom h₁₂)
-      (lipschitzWith_extendConstVelFrom h₁₂).continuous.measurable
-      (lipschitzWith_extendConstVelFrom h₁₂) (WT.restrPush h₁₂ σ)) ≤
+    dist σ (WT.map (RepPathSpace.extendConstVelFrom h₁₂)
+      (RepPathSpace.lipschitzWith_extendConstVelFrom h₁₂).continuous.measurable
+      (RepPathSpace.lipschitzWith_extendConstVelFrom h₁₂) (WT.restrPush h₁₂ σ)) ≤
       2 * s * (1 + (t₂ - t₁)) * (t₂ - t₁) := by
-  let hLip := lipschitzWith_extendConstVelFrom (s := s) (d := d) h₁₂
+  let hLip := RepPathSpace.lipschitzWith_extendConstVelFrom (s := s) (d := d) h₁₂
   have hf_lip := hLip.comp (RepPathSpace.lipschitzWith_restr h₁₂)
-  have hcomp : WT.map (extendConstVelFrom h₁₂) hLip.continuous.measurable hLip
+  have hcomp : WT.map (RepPathSpace.extendConstVelFrom h₁₂) hLip.continuous.measurable hLip
       (WT.restrPush h₁₂ σ) = WT.map _ hf_lip.continuous.measurable hf_lip σ :=
     WT.ext (ProbabilityMeasure.toMeasure_injective (by
       have hrm : (WT.restrPush h₁₂ σ).toMeasure = σ.toMeasure.map (RepPathSpace.restr h₁₂) :=
@@ -209,7 +91,7 @@ private lemma dist_map_extendConstVelFrom_restrPush_le {s t₁ t₂ : ℝ} {d : 
     dist (WT.map id measurable_id LipschitzWith.id σ)
       (WT.map _ hf_lip.continuous.measurable hf_lip σ) by rw [hid]]
   exact WT.dist_map_le_sup_of_lipschitz measurable_id LipschitzWith.id
-    hf_lip.continuous.measurable hf_lip σ (dist_extendConstVelFrom_restr_le h₁₂)
+    hf_lip.continuous.measurable hf_lip σ (RepPathSpace.dist_extendConstVelFrom_restr_le h₁₂)
 
 private lemma dist_restrPush_min_mono {s T : ℝ} {d : ℕ} (ρ ν : WT s T d) :
     Monotone (fun u ↦
@@ -232,7 +114,7 @@ private lemma continuousOn_dist_restrPush_min {s T : ℝ} {d : ℕ} (hs0 : 0 ≤
     have hm_sub : min b T - min a T = b - a := by rw [min_eq_left ha.2, min_eq_left hb.2]
     let ρ₁ := WT.restrPush (min_le_right a T) ρ; let ρ₂ := WT.restrPush (min_le_right b T) ρ
     let ν₁ := WT.restrPush (min_le_right a T) ν; let ν₂ := WT.restrPush (min_le_right b T) ν
-    let hLip := lipschitzWith_extendConstVelFrom (s := s) (d := d) hm₁₂
+    let hLip := RepPathSpace.lipschitzWith_extendConstVelFrom (s := s) (d := d) hm₁₂
     let ext (σ : WT s (min a T) d) := WT.map _ hLip.continuous.measurable hLip σ
     have h_ext (σ : WT s T d) : dist (WT.restrPush (min_le_right b T) σ)
         (ext (WT.restrPush (min_le_right a T) σ)) ≤ 2 * s * (1 + T) * (b - a) := by
@@ -242,7 +124,8 @@ private lemma continuousOn_dist_restrPush_min {s T : ℝ} {d : ℕ} (hs0 : 0 ≤
       exact mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (by linarith [ha.1, hb.2]) (by positivity)) (sub_nonneg.mpr hab)
     have hd_mid : dist (ext ρ₁) (ext ν₁) ≤ (1 + (b - a)) * φ a :=
-      (WT.dist_map_le (extendConstVelFrom hm₁₂) hLip.continuous.measurable hLip ρ₁ ν₁).trans_eq
+      (WT.dist_map_le (RepPathSpace.extendConstVelFrom hm₁₂)
+        hLip.continuous.measurable hLip ρ₁ ν₁).trans_eq
         (by rw [Real.coe_toNNReal _ (by linarith [sub_nonneg.mpr hm₁₂]), hm_sub])
     have htri : φ b ≤ dist ρ₂ (ext ρ₁) + (dist (ext ρ₁) (ext ν₁) + dist (ext ν₁) ν₂) :=
       (dist_triangle ρ₂ (ext ρ₁) ν₂).trans (add_le_add le_rfl (dist_triangle _ _ _))
@@ -356,7 +239,8 @@ lemma dist_empirical_le {s T : ℝ} {d N : ℕ} (hN : 0 < N) (γ ξ : Fin N → 
     exact ⟨TauCeti.Probability.map_empiricalMeasureOfFintype measurable_fst _,
       TauCeti.Probability.map_empiricalMeasureOfFintype measurable_snd _⟩
   refine (WT.dist_le_integral hπ).trans_eq ?_
-  rw [TauCeti.Probability.integral_empiricalMeasureOfFintype continuous_dist.stronglyMeasurable,
+  rw [TauCeti.Probability.integral_empiricalMeasureOfFintype
+      (measurable_dist_repPathSpace s T d).stronglyMeasurable,
     Fintype.card_fin, smul_eq_mul, one_div]
 
 /-- Pushing an empirical law forward along a measurable Lipschitz map acts pointwise on the
@@ -911,41 +795,117 @@ theorem hasDerivWithinAt_integral_phaseSpaceMarginal {ψ : ℝ → ℝ} {Lψ s T
 lemma isInfluenceFn_const_one : IsInfluenceFn (fun _ : ℝ ↦ (1 : ℝ)) 0 :=
   ⟨fun _ _ ↦ ⟨zero_le_one, le_rfl⟩, fun _ _ _ _ ↦ by simp⟩
 
+private noncomputable def nonclosureWitnessPos : BoundedPath 0 1 :=
+  BoundedContinuousFunction.ofNormedAddCommGroup
+    (fun t : Set.Iic (0 : ℝ) ↦
+      ((7 / 4 : ℝ) + (1 / 2) * (1 - (t : ℝ))⁻¹ - (1 / 4) * ((1 - (t : ℝ))⁻¹) ^ 2) •
+        EuclideanSpace.single (0 : Fin 1) (1 : ℝ))
+    (by
+      have hne : ∀ t : Set.Iic (0 : ℝ), 1 - (t : ℝ) ≠ 0 := fun t ↦ by
+        have ht : (t : ℝ) ≤ 0 := t.2; linarith
+      have hc : Continuous (fun t : Set.Iic (0 : ℝ) ↦ (1 - (t : ℝ))⁻¹) :=
+        (continuous_const.sub continuous_subtype_val).inv₀ hne
+      exact ((continuous_const.add (continuous_const.mul hc)).sub
+        (continuous_const.mul (hc.pow 2))).smul continuous_const)
+    2
+    (fun t ↦ by
+      have ht : (t : ℝ) ≤ 0 := t.2
+      set u : ℝ := (1 - (t : ℝ))⁻¹
+      have hu0 : 0 ≤ u := (inv_pos.mpr (by linarith)).le
+      have hu1 : u ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
+      have he₀ : ‖(EuclideanSpace.single (0 : Fin 1) (1 : ℝ))‖ = 1 := by
+        simp [PiLp.norm_single]
+      rw [norm_smul, he₀, mul_one, Real.norm_eq_abs, abs_le]
+      constructor <;> nlinarith [sq_nonneg u, sq_nonneg (1 - u)])
+
+private lemma nonclosureWitnessPos_apply (t : Set.Iic (0 : ℝ)) :
+    nonclosureWitnessPos t =
+      ((7 / 4 : ℝ) + (1 / 2) * (1 - (t : ℝ))⁻¹ - (1 / 4) * ((1 - (t : ℝ))⁻¹) ^ 2) •
+        EuclideanSpace.single (0 : Fin 1) (1 : ℝ) :=
+  rfl
+
+private noncomputable def nonclosureWitnessVel : BoundedPath 0 1 :=
+  BoundedContinuousFunction.ofNormedAddCommGroup
+    (fun t : Set.Iic (0 : ℝ) ↦
+      ((1 / 2 : ℝ) * ((1 - (t : ℝ))⁻¹) ^ 2 * (1 - (1 - (t : ℝ))⁻¹)) •
+        EuclideanSpace.single (0 : Fin 1) (1 : ℝ))
+    (by
+      have hne : ∀ t : Set.Iic (0 : ℝ), 1 - (t : ℝ) ≠ 0 := fun t ↦ by
+        have ht : (t : ℝ) ≤ 0 := t.2; linarith
+      have hc : Continuous (fun t : Set.Iic (0 : ℝ) ↦ (1 - (t : ℝ))⁻¹) :=
+        (continuous_const.sub continuous_subtype_val).inv₀ hne
+      exact ((continuous_const.mul (hc.pow 2)).mul (continuous_const.sub hc)).smul
+        continuous_const)
+    1
+    (fun t ↦ by
+      have ht : (t : ℝ) ≤ 0 := t.2
+      set u : ℝ := (1 - (t : ℝ))⁻¹
+      have hu0 : 0 ≤ u := (inv_pos.mpr (by linarith)).le
+      have hu1 : u ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
+      have he₀ : ‖(EuclideanSpace.single (0 : Fin 1) (1 : ℝ))‖ = 1 := by
+        simp [PiLp.norm_single]
+      rw [norm_smul, he₀, mul_one, Real.norm_eq_abs, abs_of_nonneg (by nlinarith [sq_nonneg u])]
+      nlinarith [sq_nonneg u])
+
+private lemma nonclosureWitnessVel_apply (t : Set.Iic (0 : ℝ)) :
+    nonclosureWitnessVel t =
+      ((1 / 2 : ℝ) * ((1 - (t : ℝ))⁻¹) ^ 2 * (1 - (1 - (t : ℝ))⁻¹)) •
+        EuclideanSpace.single (0 : Fin 1) (1 : ℝ) :=
+  rfl
+
 private noncomputable def nonclosureWitnessPath : RepPathSpace 1 0 1 :=
-  let e₀ : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single 0 1
-  let xM : UnitPath 1 :=
-    ⟨fun u ↦ ((7 / 4 : ℝ) + (1 / 2) * (u : ℝ) - (1 / 4) * (u : ℝ) ^ 2) • e₀, by fun_prop⟩
-  let vM : UnitPath 1 := ⟨fun u ↦ ((1 / 2 : ℝ) * (u : ℝ) ^ 2 * (1 - (u : ℝ))) • e₀, by fun_prop⟩
-  RepPathSpace.mk xM vM <| by
+  RepPathSpace.mk nonclosureWitnessPos nonclosureWitnessVel <| by
+    let e₀ : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single 0 1
     have he₀ : ‖e₀‖ = 1 := by simp [e₀, PiLp.norm_single]
-    refine ⟨by simp [vM], fun u ↦ ?_, fun u₁ hu₁ u₂ hu₂ ↦ ?_, fun u₁ hu₁ u₂ hu₂ ↦ ?_⟩
-    · rw [ContinuousMap.coe_mk, norm_smul, he₀, mul_one, Real.norm_eq_abs,
-        abs_of_nonneg (by nlinarith [u.2.1, u.2.2, sq_nonneg (u : ℝ)])]
-      nlinarith [u.2.1, u.2.2, sq_nonneg (u : ℝ)]
-    · have hlip_u : |(u₁ : ℝ) - (u₂ : ℝ)| ≤ |unitToTime 0 u₁ - unitToTime 0 u₂| := by
-        rw [unitToTime_def, unitToTime_def, show 0 + 1 - (u₁ : ℝ)⁻¹ - (0 + 1 - (u₂ : ℝ)⁻¹) =
-          ((u₁ : ℝ) - (u₂ : ℝ)) / ((u₁ : ℝ) * (u₂ : ℝ)) by field_simp [hu₁.ne', hu₂.ne']; ring,
-          abs_div, abs_of_pos (mul_pos hu₁ hu₂)]
-        exact (le_div_iff₀ (mul_pos hu₁ hu₂)).mpr (mul_le_of_le_one_right (abs_nonneg _)
-          ((mul_le_of_le_one_left hu₂.le u₁.2.2).trans u₂.2.2))
-      have hpoly : |(1 / 2 : ℝ) * (u₁ : ℝ) ^ 2 * (1 - (u₁ : ℝ)) -
-          (1 / 2 : ℝ) * (u₂ : ℝ) ^ 2 * (1 - (u₂ : ℝ))| ≤ 2 * |(u₁ : ℝ) - (u₂ : ℝ)| := by
-        rw [show (1 / 2 : ℝ) * (u₁ : ℝ) ^ 2 * (1 - (u₁ : ℝ)) -
-            (1 / 2 : ℝ) * (u₂ : ℝ) ^ 2 * (1 - (u₂ : ℝ)) =
-            ((1 / 2 : ℝ) * ((u₁ : ℝ) + u₂ - ((u₁ : ℝ) ^ 2 + u₁ * u₂ + (u₂ : ℝ) ^ 2))) *
-              ((u₁ : ℝ) - u₂) by ring, abs_mul]
+    have hu_mem : ∀ t : Set.Iic (0 : ℝ), (1 - (t : ℝ))⁻¹ ∈ Ioc (0 : ℝ) 1 := fun t ↦ by
+      have ht : (t : ℝ) ≤ 0 := t.2
+      exact ⟨inv_pos.mpr (by linarith), inv_le_one_of_one_le₀ (by linarith)⟩
+    rw [isRepPath_iff]
+    refine ⟨fun t ↦ ?_, fun t₁ t₂ ↦ ?_, fun t₁ t₂ ↦ ?_⟩
+    · rw [nonclosureWitnessVel_apply]
+      set u : ℝ := (1 - (t : ℝ))⁻¹
+      have hu0 : 0 ≤ u := (hu_mem t).1.le
+      have hu1 : u ≤ 1 := (hu_mem t).2
+      change ‖((1 / 2 : ℝ) * u ^ 2 * (1 - u)) • e₀‖ ≤ 1
+      rw [norm_smul, he₀, mul_one, Real.norm_eq_abs, abs_of_nonneg (by nlinarith [sq_nonneg u])]
+      nlinarith [sq_nonneg u]
+    · set u₁ : ℝ := (1 - (t₁ : ℝ))⁻¹
+      set u₂ : ℝ := (1 - (t₂ : ℝ))⁻¹
+      have hlip_u : |u₁ - u₂| ≤ |(t₁ : ℝ) - (t₂ : ℝ)| := by
+        have h1 : u₁ - u₂ = ((t₁ : ℝ) - (t₂ : ℝ)) * (u₁ * u₂) := by
+          dsimp only [u₁, u₂]
+          have hne1 : 1 - (t₁ : ℝ) ≠ 0 := by have ht₁ : (t₁ : ℝ) ≤ 0 := t₁.2; linarith
+          have hne2 : 1 - (t₂ : ℝ) ≠ 0 := by have ht₂ : (t₂ : ℝ) ≤ 0 := t₂.2; linarith
+          field_simp [hne1, hne2]
+          ring
+        rw [h1, abs_mul, abs_of_pos (mul_pos (hu_mem t₁).1 (hu_mem t₂).1)]
+        exact mul_le_of_le_one_right (abs_nonneg _)
+          ((mul_le_mul_of_nonneg_left (hu_mem t₂).2 (hu_mem t₁).1.le).trans
+            ((mul_one _).trans_le (hu_mem t₁).2))
+      have hpoly : |(1 / 2 : ℝ) * u₁ ^ 2 * (1 - u₁) - (1 / 2) * u₂ ^ 2 * (1 - u₂)| ≤
+          2 * |u₁ - u₂| := by
+        rw [show (1 / 2 : ℝ) * u₁ ^ 2 * (1 - u₁) - (1 / 2) * u₂ ^ 2 * (1 - u₂) =
+            ((1 / 2 : ℝ) * (u₁ + u₂ - (u₁ ^ 2 + u₁ * u₂ + u₂ ^ 2))) * (u₁ - u₂) by ring,
+          abs_mul]
         refine mul_le_mul_of_nonneg_right (abs_le.mpr ⟨?_, ?_⟩) (abs_nonneg _)
-        · nlinarith [u₁.2.1, u₁.2.2, u₂.2.1, u₂.2.2]
-        · nlinarith [u₁.2.1, u₁.2.2, u₂.2.1, u₂.2.2, sq_nonneg (u₁ : ℝ), sq_nonneg (u₂ : ℝ)]
-      dsimp only [vM, ContinuousMap.coe_mk]
+        · nlinarith [(hu_mem t₁).1, (hu_mem t₁).2, (hu_mem t₂).1, (hu_mem t₂).2]
+        · nlinarith [(hu_mem t₁).1, (hu_mem t₁).2, (hu_mem t₂).1, (hu_mem t₂).2,
+            sq_nonneg u₁, sq_nonneg u₂]
+      rw [nonclosureWitnessVel_apply, nonclosureWitnessVel_apply]
+      change ‖((1 / 2 : ℝ) * u₁ ^ 2 * (1 - u₁)) • e₀ -
+          ((1 / 2 : ℝ) * u₂ ^ 2 * (1 - u₂)) • e₀‖ ≤ 2 * 1 * |(t₁ : ℝ) - (t₂ : ℝ)|
       rw [← sub_smul, norm_smul, he₀, mul_one, Real.norm_eq_abs]
       exact hpoly.trans ((mul_le_mul_of_nonneg_left hlip_u zero_le_two).trans_eq (by ring))
     · let f : ℝ → EuclideanSpace ℝ (Fin 1) :=
         fun t ↦ ((7 / 4 : ℝ) + (1 / 2) * (1 - t)⁻¹ - (1 / 4) * ((1 - t)⁻¹) ^ 2) • e₀
-      have hder : ∀ t ∈ uIcc (unitToTime 0 (u₁ : ℝ)) (unitToTime 0 (u₂ : ℝ)),
-          HasDerivAt f (vM (timeToUnit 0 t)) t := fun t ht ↦ by
-        have ht0 : t ≤ 0 := (mem_uIcc.mp ht).elim (fun h ↦ h.2.trans (unitToTime_le hu₂ u₂.2.2))
-          fun h ↦ h.2.trans (unitToTime_le hu₁ u₁.2.2)
+      have hsub : uIcc (t₁ : ℝ) (t₂ : ℝ) ⊆ Iic 0 := fun t ht ↦ by
+        rcases mem_uIcc.mp ht with ⟨_, h⟩ | ⟨_, h⟩
+        · exact h.trans t₂.2
+        · exact h.trans t₁.2
+      have hder : ∀ t ∈ uIcc (t₁ : ℝ) (t₂ : ℝ),
+          HasDerivAt f (nonclosureWitnessVel (clampIic 0 t)) t := fun t ht ↦ by
+        rw [nonclosureWitnessVel_apply]
+        have ht0 : t ≤ 0 := hsub ht
         have hd_inv : HasDerivAt (fun x ↦ (1 - x)⁻¹) (((1 - t)⁻¹) ^ 2) t :=
           ((hasDerivAt_inv (by linarith : (1 - t) ≠ 0)).comp t
             (by simpa using (hasDerivAt_id t).const_sub 1)).congr_deriv (by rw [inv_pow]; ring)
@@ -954,24 +914,29 @@ private noncomputable def nonclosureWitnessPath : RepPathSpace 1 0 1 :=
             ).congr_deriv (by ring)
         refine ((((hd_inv.const_mul (1 / 2 : ℝ)).const_add (7 / 4 : ℝ)).sub
           (hd_sq.const_mul (1 / 4 : ℝ))).congr_deriv ?_).smul_const e₀
-        rw [timeToUnit_coe, timeToUnitVal_of_le ht0, zero_sub]; ring
-      rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hder ((vM.continuous.comp
-        (continuous_timeToUnit 0)).intervalIntegrable (μ := volume) _ _)]
-      have hu_eq (u : Set.Icc (0 : ℝ) 1) (hu : 0 < (u : ℝ)) : (1 - unitToTime 0 u)⁻¹ = (u : ℝ) :=
-        by rw [unitToTime_def, show 1 - (0 + 1 - (u : ℝ)⁻¹) = (u : ℝ)⁻¹ by ring, inv_inv]
-      dsimp only [xM, ContinuousMap.coe_mk, f]; rw [hu_eq u₁ hu₁, hu_eq u₂ hu₂]
+        rw [clampIic_of_le ht0]
+        ring
+      have hint : IntervalIntegrable (fun t ↦ nonclosureWitnessVel (clampIic 0 t))
+          volume (t₁ : ℝ) (t₂ : ℝ) :=
+        (nonclosureWitnessVel.continuous.comp (continuous_clampIic 0)).intervalIntegrable _ _
+      rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hder hint,
+        nonclosureWitnessPos_apply, nonclosureWitnessPos_apply]
 
 private lemma nonclosureWitnessPath_eval :
     nonclosureWitnessPath.pos 0 = (2 : ℝ) • EuclideanSpace.single 0 1 ∧
       nonclosureWitnessPath.vel 0 = 0 ∧ ∀ {t : ℝ}, t < 0 → 0 < nonclosureWitnessPath.vel t 0 :=
-  ⟨by rw [RepPathSpace.pos_def, timeToUnit_self]; norm_num [nonclosureWitnessPath],
-   by rw [RepPathSpace.vel_def, timeToUnit_self]; norm_num [nonclosureWitnessPath],
+  ⟨by rw [RepPathSpace.pos_def, clampIic_of_le le_rfl]
+      change nonclosureWitnessPos ⟨0, le_rfl⟩ = _
+      rw [nonclosureWitnessPos_apply]
+      congr 1; norm_num,
+   by rw [RepPathSpace.vel_def, clampIic_of_le le_rfl]
+      change nonclosureWitnessVel ⟨0, le_rfl⟩ = _
+      rw [nonclosureWitnessVel_apply]
+      norm_num,
    fun {t} ht ↦ by
-     rw [RepPathSpace.vel_def]
-     change 0 < (((1 / 2 : ℝ) * (timeToUnit 0 t : ℝ) ^ 2 * (1 - (timeToUnit 0 t : ℝ)) : ℝ) •
-       (EuclideanSpace.single 0 (1 : ℝ) : EuclideanSpace ℝ (Fin 1))) 0
-     rw [PiLp.smul_apply, PiLp.single_eq_same, smul_eq_mul, mul_one, timeToUnit_coe,
-       timeToUnitVal_of_le ht.le, zero_sub]
+     rw [RepPathSpace.vel_def, clampIic_of_le ht.le]
+     change 0 < (nonclosureWitnessVel ⟨t, ht.le⟩) 0
+     rw [nonclosureWitnessVel_apply, PiLp.smul_apply, PiLp.single_eq_same, smul_eq_mul, mul_one]
      exact mul_pos (mul_pos (by positivity) (sq_pos_of_pos (inv_pos.mpr (by linarith))))
        (sub_pos.mpr (inv_lt_one_of_one_lt₀ (by linarith)))⟩
 
@@ -1015,16 +980,16 @@ theorem fokker_planck_nonclosure :
     (eq_charMap_of_isMeanFieldChar isInfluenceFn_const_one hsc zero_le_one σ₁
       ((isMeanFieldChar_iff _ _ _ _ _ _).mpr
         ⟨RepPathSpace.ext_of_Iic
-          (fun _ _ ↦ by rw [RepPathSpace.initRestr_pos zero_le_one _ ‹_›]; rfl)
-          (fun _ _ ↦ by rw [RepPathSpace.initRestr_vel zero_le_one _ ‹_›]; rfl),
+          (fun _ ht ↦ by simp [RepPathSpace.initRestr_pos zero_le_one _ ht])
+          (fun _ ht ↦ by simp [RepPathSpace.initRestr_vel zero_le_one _ ht]),
           fun u _ ↦ by simp [hσ₁_force]⟩)).symm
   have hρ₁_eq : ρ₁ = σ₁ := by
     refine (eq_meanFieldSol_of_isMeanFieldSol isInfluenceFn_const_one hsc zero_le_one _ ?_).symm
     rw [isMeanFieldSol_iff]; refine ⟨?_, ?_⟩
     · rw [WT.restrPush_empirical]; exact congrArg (WT.empirical zero_lt_two) <| funext fun i ↦ by
         fin_cases i <;> exact RepPathSpace.ext_of_Iic
-          (fun _ ht ↦ by rw [RepPathSpace.restr_pos zero_le_one _ ht]; rfl)
-          (fun _ ht ↦ by rw [RepPathSpace.restr_vel zero_le_one _ ht]; rfl)
+          (fun _ ht ↦ by simp [RepPathSpace.restr_pos zero_le_one _ ht, α_T, β₁_T, α, β₁])
+          (fun _ ht ↦ by simp [RepPathSpace.restr_vel zero_le_one _ ht, α_T, β₁_T, α, β₁])
     · rw [charPush_def, WT.map_empirical]; exact congrArg (WT.empirical zero_lt_two) <|
         funext fun i ↦ by fin_cases i; exacts [hconst_char 0, hconst_char ((2 : ℝ) • e₀)]
   have hmarg0 : phaseSpaceMarginal 0 ρ₁ = phaseSpaceMarginal 0 ρ₂ := by
@@ -1061,9 +1026,9 @@ theorem fokker_planck_nonclosure :
   have hex_t : ∃ t ∈ Ioc (0 : ℝ) 1, γ_α.vel t ≠ 0 := by
     by_contra hnot; push Not at hnot
     have hv0_α : γ_α.vel 0 = 0 := by
-      rw [← RepPathSpace.initRestr_vel zero_le_one γ_α le_rfl, initRestr_charMap]; rfl
+      rw [← RepPathSpace.initRestr_vel zero_le_one γ_α le_rfl, initRestr_charMap]; simp [α]
     have hp0_α : γ_α.pos 0 = 0 := by
-      rw [← RepPathSpace.initRestr_pos zero_le_one γ_α le_rfl, initRestr_charMap]; rfl
+      rw [← RepPathSpace.initRestr_pos zero_le_one γ_α le_rfl, initRestr_charMap]; simp [α]
     have hder_mf : HasDerivWithinAt γ_α.vel (mfForce (fun _ ↦ 1) 2 0 ρ₂ 0 0) (Icc 0 1) 0 := by
       have hc := ((isMeanFieldChar_iff_hasDerivWithinAt isInfluenceFn_const_one hsc
         zero_le_one ρ₂ α γ_α).mp (isMeanFieldChar_charMap isInfluenceFn_const_one hsc

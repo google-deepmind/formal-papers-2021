@@ -60,3 +60,7 @@ lake build
 lake exe runLinter --no-build
 lake exe axioms --module Papers.arxiv_2108_10700
 ```
+
+## Related formalizations
+
+- **Original Lean formalization (Eric Wieser)** — Original Lean formalization described in arXiv:2108.10700; this Lean 4 package is an independent AI-generated formalization from the paper.

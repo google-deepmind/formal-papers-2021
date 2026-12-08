@@ -34,6 +34,10 @@ classification:
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
+  - id: "prior-mechanization-arxiv-2111.07936"
+    name: "Original Agda formalization (Andreas Abel)"
+    relationship: "independent"
+    note: "Original Agda formalization described in arXiv:2111.07936; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

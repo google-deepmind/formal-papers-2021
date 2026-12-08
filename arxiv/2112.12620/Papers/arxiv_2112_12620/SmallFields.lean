@@ -12,7 +12,7 @@ module
 public import Papers.arxiv_2112_12620.Supersaturation
 public import Papers.arxiv_2112_12620.TameMatrices
 
-import PaperLib.Combinatorics.PolynomialMethod.EllenbergGijswijt
+import Papers.arxiv_2112_12620.Prerequisites.Combinatorics.PolynomialMethod.EllenbergGijswijt
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

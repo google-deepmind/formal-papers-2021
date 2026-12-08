@@ -24,6 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import Papers.arxiv_2101_07008.BaouendiGrushinRegularity
 
 /-!
 # Subelliptic Examples: Euclidean, Heisenberg, and Baouendi–Grushin
@@ -1361,7 +1362,7 @@ theorem baouendiGrushinOp_fundSol {k l : ℕ} {γ : ℝ} (hγ : 0 < γ)
 
 /-- **Corollary 2.7 (Baouendi–Grushin weighted `L^2` Hardy inequality, lines 470–482)**
 in the corrected `(γ + 1)` formulation with homogeneous dimension `Q = k + (γ + 1) * l`,
-valid on any open set `Ω ⊆ {x | 0 < |ξ|^2 ∧ r₀ < d_γ(x)}`. -/
+valid on any open set `Ω ⊆ {x | r₀ < d_γ(x)}` for all `γ > 0`. -/
 theorem hardy_bessel_baouendiGrushin {k l : ℕ} {γ r₀ : ℝ} (hγ : 0 < γ) (hr₀ : 0 < r₀)
     (hQ : 2 < (k : ℝ) + (γ + 1) * l)
     {μ : Measure (EuclideanSpace ℝ (Fin (k + l)))} [μ.IsAddHaarMeasure]
@@ -1376,112 +1377,106 @@ theorem hardy_bessel_baouendiGrushin {k l : ℕ} {γ r₀ : ℝ} (hγ : 0 < γ) 
     (hcond_le : ∫ s in Set.Ici r₀,
       ablPhi (fun t ↦ t ^ ((k : ℝ) + (γ + 1) * l - 1) * H_rad t) s /
         (s ^ ((k : ℝ) + (γ + 1) * l - 1) * W_rad s) ≤ 1 / 2)
-    (hξ_pos : ∀ x ∈ Ω, 0 < bgXiNormSq k l x)
     (hr₀_dom : ∀ x ∈ Ω, r₀ < baouendiGrushinGauge k l γ x) (u : 𝓓^{1}(Ω, ℂ)) :
     ∫ x in (Ω : Set _),
         (bgXiNormSq k l x ^ γ * baouendiGrushinGauge k l γ x ^ (-2 * γ)) *
           H_rad (baouendiGrushinGauge k l γ x) * ‖u x‖ ^ 2 ∂μ ≤
       ∫ x in (Ω : Set _), W_rad (baouendiGrushinGauge k l γ x) *
         baouendiGrushinGradNormSqC k l γ (u : _ → ℂ) x ∂μ := by
-  let Q : ℝ := (k : ℝ) + (γ + 1) * l
-  let Φ : EuclideanSpace ℝ (Fin (k + l)) → ℝ := fun x ↦ baouendiGrushinGauge k l γ x ^ (2 - Q)
-  have hξ_nonneg : ∀ y, 0 ≤ bgXiNormSq k l y := fun y ↦ Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
-  have hζ_nonneg : ∀ y, 0 ≤ bgZetaNormSq k l y := fun y ↦ Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
-  have hρ_nonneg : ∀ y, 0 ≤ bgXiNormSq k l y ^ (γ + 1) + bgZetaNormSq k l y := fun y ↦
-    add_nonneg (Real.rpow_nonneg (hξ_nonneg y) _) (hζ_nonneg y)
-  have hρ_pos : ∀ x ∈ Ω, 0 < bgXiNormSq k l x ^ (γ + 1) + bgZetaNormSq k l x := fun x hx ↦
-    add_pos_of_pos_of_nonneg (Real.rpow_pos_of_pos (hξ_pos x hx) _) (hζ_nonneg x)
-  have hΦ_cd2 : ContDiffOn ℝ 2 Φ Ω := by
-    rw [Ω.isOpen.contDiffOn_iff]
-    intro x hx
-    have hρ_cd : ContDiffAt ℝ 2 (fun y ↦ bgXiNormSq k l y ^ (γ + 1) + bgZetaNormSq k l y) x := by
-      have h1 : ContDiffAt ℝ 2 (bgXiNormSq k l) x :=
-        (ContDiff.sum fun i _ ↦
-          (EuclideanSpace.proj (𝕜 := ℝ) (Fin.castAdd l i)).contDiff.pow 2).contDiffAt
-      have h2 : ContDiffAt ℝ 2 (bgZetaNormSq k l) x :=
-        (ContDiff.sum fun j _ ↦
-          (EuclideanSpace.proj (𝕜 := ℝ) (Fin.natAdd k j)).contDiff.pow 2).contDiffAt
-      exact ((Real.contDiffAt_rpow_const_of_ne (hξ_pos x hx).ne').comp x h1).add h2
-    have hcomp : ContDiffAt ℝ 2 ((fun t : ℝ ↦ t ^ ((2 - Q) / (2 * (γ + 1)))) ∘
-        fun y ↦ bgXiNormSq k l y ^ (γ + 1) + bgZetaNormSq k l y) x :=
-      (Real.contDiffAt_rpow_const_of_ne (hρ_pos x hx).ne').comp x hρ_cd
-    refine hcomp.congr_of_eventuallyEq (Eventually.of_forall fun y ↦ ?_)
-    dsimp [Φ, baouendiGrushinGauge]
-    rw [← Real.rpow_mul (hρ_nonneg y)]
-    congr 1; ring
-  have hΦ_pos : ∀ x ∈ Ω, 0 < Φ x := fun x hx ↦
-    Real.rpow_pos_of_pos (Real.rpow_pos_of_pos (hρ_pos x hx) _) _
-  have hd_eq : ∀ x ∈ Ω, quasiNorm 2 Q Φ x = baouendiGrushinGauge k l γ x := fun x hx ↦ by
-    rw [quasiNorm_of_pos (hΦ_pos x hx)]
-    dsimp [Φ, baouendiGrushinGauge]
-    rw [← Real.rpow_mul (hρ_nonneg x), ← Real.rpow_mul (hρ_nonneg x)]
-    have h2Q : 2 - Q ≠ 0 := by linarith
-    have hexp : (2 - Q) * ((2 - 1) / (2 - Q)) = 1 := by field_simp; ring
-    congr 1
-    calc (1 / (2 * (γ + 1)) * (2 - Q)) * ((2 - 1) / (2 - Q))
-        = (1 / (2 * (γ + 1))) * ((2 - Q) * ((2 - 1) / (2 - Q))) := by ring
-      _ = 1 / (2 * (γ + 1)) := by rw [hexp, mul_one]
-  have hA_cd : ∀ p q, ContDiffOn ℝ 1 (fun x ↦ baouendiGrushinMatrix k l γ x p q) Ω := fun p q ↦ by
-    by_cases hpq : p = q
-    · subst hpq
-      simp only [baouendiGrushinMatrix, Matrix.diagonal_apply_eq]
-      split_ifs
-      · exact contDiffOn_const
-      · rw [Ω.isOpen.contDiffOn_iff]
-        intro x hx
-        have h1 : ContDiffAt ℝ 1 (bgXiNormSq k l) x :=
-          (ContDiff.sum fun i _ ↦
-            (EuclideanSpace.proj (𝕜 := ℝ) (Fin.castAdd l i)).contDiff.pow 2).contDiffAt
-        exact contDiffAt_const.mul ((Real.contDiffAt_rpow_const_of_ne (hξ_pos x hx).ne').comp x h1)
-    · simp [baouendiGrushinMatrix, Matrix.diagonal_apply_ne _ hpq, contDiffOn_const]
-  have hflux_cd :
-      ContDiffOn ℝ 1 (matrixWeightedFlux (baouendiGrushinMatrix k l γ) (fun _ ↦ 1) 2 Φ) Ω :=
-    contDiffOn_matrixWeightedFlux_two hA_cd contDiffOn_const hΦ_cd2 Ω.isOpen
-  have hflux_div : ∀ x ∈ Ω, matrixPLaplacian (baouendiGrushinMatrix k l γ) 2 Φ x = 0 :=
-    fun x hx ↦ by
-      rw [matrixPLaplacian_apply,
-        vecDiv_matrixWeightedFlux_baouendiGrushin k l γ (hΦ_cd2.contDiffAt (Ω.isOpen.mem_nhds hx))
-          (hξ_pos x hx), baouendiGrushinOp_fundSol hγ (hξ_pos x hx), neg_zero]
-  have hineq := hardy_bessel (μ := μ) (by norm_num : (1 : ℝ) < 2) hQ hr₀
-    (fun x _ ↦ baouendiGrushinMatrix_posSemidef k l γ x)
-    (continuous_baouendiGrushinMatrix k l hγ.le).continuousOn
-    (hΦ_cd2.of_le (by norm_num)) hΦ_pos hflux_cd hflux_div hW_cont hW_pos hH_cont hH_pos
-    hH_int (by simpa [show (2 : ℝ) - 1 = 1 by norm_num] using hcond_int)
-    (by simpa [show (2 : ℝ) - 1 = 1 by norm_num] using hcond_le)
-    (fun x hx ↦ by rw [hd_eq x hx]; exact hr₀_dom x hx) u
-  have hL : ∫ x in (Ω : Set _),
-      matrixGradNormReal (baouendiGrushinMatrix k l γ) (quasiNorm 2 Q Φ) x ^ (2 : ℝ) *
-        H_rad (quasiNorm 2 Q Φ x) * ‖(u : _ → ℂ) x‖ ^ (2 : ℝ) ∂μ =
-      ∫ x in (Ω : Set _),
-        (bgXiNormSq k l x ^ γ * baouendiGrushinGauge k l γ x ^ (-2 * γ)) *
-          H_rad (baouendiGrushinGauge k l γ x) * ‖(u : _ → ℂ) x‖ ^ 2 ∂μ := by
-    refine setIntegral_congr_fun Ω.isOpen.measurableSet fun x hx ↦ ?_
-    have hnear : quasiNorm 2 Q Φ =ᶠ[𝓝 x] baouendiGrushinGauge k l γ := by
-      filter_upwards [Ω.isOpen.mem_nhds hx] with y hy
-      exact hd_eq y hy
-    have hgn : matrixGradNormReal (baouendiGrushinMatrix k l γ) (quasiNorm 2 Q Φ) x ^ (2 : ℝ) =
-        bgXiNormSq k l x ^ γ * baouendiGrushinGauge k l γ x ^ (-2 * γ) := by
-      rw [Real.rpow_two, matrixGradNormReal_apply,
-        Real.sq_sqrt (matrixGradNormSqReal_nonneg (baouendiGrushinMatrix_posSemidef k l γ x) _),
-        matrixGradNormSqReal_baouendiGrushin]
-      have heq : baouendiGrushinGradNormSq k l γ (quasiNorm 2 Q Φ) x =
-          baouendiGrushinGradNormSq k l γ (baouendiGrushinGauge k l γ) x := by
-        simp only [baouendiGrushinGradNormSq, Filter.EventuallyEq.fderiv_eq hnear]
-      rw [heq, baouendiGrushinGauge_psi hγ (hξ_pos x hx)]
-    rw [hgn, hd_eq x hx, Real.rpow_two]
-  have hR : ∫ x in (Ω : Set _),
-      W_rad (quasiNorm 2 Q Φ x) *
-        matrixGradNorm (baouendiGrushinMatrix k l γ) (u : _ → ℂ) x ^ (2 : ℝ) ∂μ =
-      ∫ x in (Ω : Set _), W_rad (baouendiGrushinGauge k l γ x) *
-        baouendiGrushinGradNormSqC k l γ (u : _ → ℂ) x ∂μ := by
-    refine setIntegral_congr_fun Ω.isOpen.measurableSet fun x hx ↦ ?_
-    rw [hd_eq x hx, Real.rpow_two, matrixGradNorm_apply,
+  have hξ_cd1 : ContDiff ℝ 1 (bgXiNormSq k l) :=
+    ContDiff.sum fun i _ ↦ (EuclideanSpace.proj (𝕜 := ℝ) (Fin.castAdd l i)).contDiff.pow 2
+  have hA_def : ∀ x p q, baouendiGrushinMatrix k l γ x p q = if p = q then
+      (if (p : ℕ) < k then (1 : ℝ) else
+        (γ + 1) ^ 2 * (∑ i : Fin k, x (Fin.castAdd l i) ^ 2) ^ γ) else 0 := by
+    intro x p q
+    simp [baouendiGrushinMatrix, Matrix.diagonal_apply, bgXiNormSq]
+  have hd_def : ∀ x, baouendiGrushinGauge k l γ x =
+      ((∑ i : Fin k, x (Fin.castAdd l i) ^ 2) ^ (γ + 1) +
+        ∑ j : Fin l, x (Fin.natAdd k j) ^ 2) ^ (1 / (2 * (γ + 1))) := fun _ ↦ rfl
+  have hgn_eq : ∀ u' : 𝓓^{1}(Ω, ℂ), ∀ x,
+      matrixGradNorm (baouendiGrushinMatrix k l γ) (u' : _ → ℂ) x ^ (2 : ℝ) =
+        baouendiGrushinGradNormSqC k l γ (u' : _ → ℂ) x := fun u' x ↦ by
+    rw [Real.rpow_two, matrixGradNorm_apply,
       Real.sq_sqrt (matrixGradNormSq_nonneg (baouendiGrushinMatrix_posSemidef k l γ x) _),
       matrixGradNormSq_apply, matrixGradNormSqReal_baouendiGrushin,
-      matrixGradNormSqReal_baouendiGrushin, baouendiGrushinGradNormSqC]
-  dsimp only at hineq
-  rw [hL, hR] at hineq
-  exact hineq
+      matrixGradNormSqReal_baouendiGrushin]; rfl
+  have hgrad_sqC_cont : ∀ u' : 𝓓^{1}(Ω, ℂ),
+      Continuous (baouendiGrushinGradNormSqC k l γ (u' : _ → ℂ)) := fun u' ↦ by
+    have hre : ContDiff ℝ 1 (fun y ↦ ((u' : _ → ℂ) y).re) :=
+      Complex.reCLM.contDiff.comp u'.contDiff
+    have him : ContDiff ℝ 1 (fun y ↦ ((u' : _ → ℂ) y).im) :=
+      Complex.imCLM.contDiff.comp u'.contDiff
+    have hcomp : ∀ f : EuclideanSpace ℝ (Fin (k + l)) → ℝ, ContDiff ℝ 1 f →
+        Continuous (baouendiGrushinGradNormSq k l γ f) := fun f hf ↦ by
+      have hf_fd : Continuous (fderiv ℝ f) := hf.continuous_fderiv one_ne_zero
+      have hsum_cont : ∀ {m : ℕ} (G : Fin m → EuclideanSpace ℝ (Fin (k + l)) → ℝ),
+          (∀ a : Fin m, Continuous (G a)) → Continuous (fun x ↦ ∑ a : Fin m, G a x) := by
+        intro m G hG
+        have : ∀ s : Finset (Fin m), Continuous (fun x ↦ ∑ a ∈ s, G a x) := fun s ↦ by
+          induction s using Finset.induction_on with
+          | empty => simp [continuous_const]
+          | insert a s ha ih =>
+            simp_rw [Finset.sum_insert ha]
+            exact (hG a).add ih
+        exact this Finset.univ
+      refine (hsum_cont _ fun i ↦ (hf_fd.clm_apply continuous_const).pow 2).add
+        ((continuous_const.mul (hξ_cd1.continuous.rpow_const fun _ ↦ Or.inr hγ.le)).mul
+          (hsum_cont _ fun j ↦ (hf_fd.clm_apply continuous_const).pow 2))
+    exact (hcomp _ hre).add (hcomp _ him)
+  have hgrad_sqC_supp0 : ∀ (u' : 𝓓^{1}(Ω, ℂ)) x,
+      x ∉ tsupport (u' : _ → ℂ) → baouendiGrushinGradNormSqC k l γ (u' : _ → ℂ) x = 0 := by
+    intro u' x hnx
+    have h0 : ∀ (f : EuclideanSpace ℝ (Fin (k + l)) → ℝ),
+        (∀ y ∈ (tsupport (u' : _ → ℂ))ᶜ, f y = 0) →
+        baouendiGrushinGradNormSq k l γ f x = 0 := fun f hf0 ↦ by
+      have heq : f =ᶠ[𝓝 x] 0 :=
+        Eventually.mono ((isClosed_tsupport (u' : _ → ℂ)).isOpen_compl.mem_nhds hnx) fun y hy ↦
+          hf0 y hy
+      simp [baouendiGrushinGradNormSq, heq.fderiv_eq]
+    have hre0 := h0 _ fun y hy ↦ by
+      have hu0 : (u' : _ → ℂ) y = 0 := image_eq_zero_of_notMem_tsupport hy
+      exact congrArg Complex.re hu0
+    have him0 := h0 _ fun y hy ↦ by
+      have hu0 : (u' : _ → ℂ) y = 0 := image_eq_zero_of_notMem_tsupport hy
+      exact congrArg Complex.im hu0
+    simp [baouendiGrushinGradNormSqC, hre0, him0]
+  have hpsi : ∀ x, 0 < (∑ i : Fin k, x (Fin.castAdd l i) ^ 2) →
+      matrixGradNormReal (baouendiGrushinMatrix k l γ) (baouendiGrushinGauge k l γ) x ^ (2 : ℝ) =
+        (∑ i : Fin k, x (Fin.castAdd l i) ^ 2) ^ γ *
+          baouendiGrushinGauge k l γ x ^ (-2 * γ) := fun x hξ ↦ by
+    rw [Real.rpow_two, matrixGradNormReal_apply,
+      Real.sq_sqrt (matrixGradNormSqReal_nonneg (baouendiGrushinMatrix_posSemidef k l γ x) _),
+      matrixGradNormSqReal_baouendiGrushin, baouendiGrushinGauge_psi hγ hξ]
+    rfl
+  have hfund : ∀ z, 0 < (∑ i : Fin k, z (Fin.castAdd l i) ^ 2) →
+      matrixPLaplacian (baouendiGrushinMatrix k l γ) 2
+        (fun y ↦ baouendiGrushinGauge k l γ y ^ (2 - ((k : ℝ) + (γ + 1) * l))) z = 0 :=
+    fun z hz ↦ by
+      have hρ_pos : 0 < bgXiNormSq k l z ^ (γ + 1) + bgZetaNormSq k l z :=
+        add_pos_of_pos_of_nonneg (Real.rpow_pos_of_pos hz _)
+          (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)
+      have hρ_cd2 : ContDiff ℝ 2 (fun y ↦ bgXiNormSq k l y ^ (γ + 1) + bgZetaNormSq k l y) :=
+        (contDiff_bgXiNormSq_rpow_add_one hγ).add
+          (ContDiff.sum fun j _ ↦ (EuclideanSpace.proj (𝕜 := ℝ) (Fin.natAdd k j)).contDiff.pow 2)
+      have hΦ_at : ContDiffAt ℝ 2
+          (fun y ↦ baouendiGrushinGauge k l γ y ^ (2 - ((k : ℝ) + (γ + 1) * l))) z := by
+        have hcomp : ContDiffAt ℝ 2 ((fun t : ℝ ↦
+            t ^ ((2 - ((k : ℝ) + (γ + 1) * l)) / (2 * (γ + 1)))) ∘
+            (fun y ↦ bgXiNormSq k l y ^ (γ + 1) + bgZetaNormSq k l y)) z :=
+          (Real.contDiffAt_rpow_const_of_ne hρ_pos.ne').comp z hρ_cd2.contDiffAt
+        refine hcomp.congr_of_eventuallyEq (Eventually.of_forall fun y ↦ ?_)
+        dsimp only [Function.comp_def, baouendiGrushinGauge]
+        have hρ_nn : 0 ≤ bgXiNormSq k l y ^ (γ + 1) + bgZetaNormSq k l y :=
+          add_nonneg (Real.rpow_nonneg (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _) _)
+            (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)
+        rw [← Real.rpow_mul hρ_nn]
+        congr 1; ring
+      rw [matrixPLaplacian_apply, vecDiv_matrixWeightedFlux_baouendiGrushin k l γ hΦ_at hz]
+      exact neg_eq_zero.mpr (baouendiGrushinOp_fundSol hγ hz)
+  exact hardy_bessel_baouendiGrushin_core hγ hr₀ hQ hW_cont hW_pos hH_cont hH_pos hH_int
+    hcond_int hcond_le (baouendiGrushinMatrix k l γ) (baouendiGrushinGauge k l γ)
+    (baouendiGrushinGradNormSqC k l γ) hA_def hd_def (baouendiGrushinMatrix_posSemidef k l γ)
+    hgn_eq hgrad_sqC_cont hgrad_sqC_supp0 hpsi hfund hr₀_dom u
 
 end BaouendiGrushin
 

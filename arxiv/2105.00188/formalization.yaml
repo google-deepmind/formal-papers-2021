@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
 version: "v0.4"
 
 project:
@@ -40,6 +41,11 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
+  - id: "https://github.com/gstruth/lr-multisemigroups"
+    name: "gstruth/lr-multisemigroups (Isabelle/HOL formalization by Uli Fahrenberg, Christian Johansen, Georg Struth, and Krzysztof Ziemiański)"
+    relationship: "independent"
+    url: "https://github.com/gstruth/lr-multisemigroups"
+    note: "Authors' original Isabelle/HOL formalization accompanying arXiv:2105.00188 (2021); this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

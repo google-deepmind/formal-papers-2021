@@ -73,3 +73,7 @@ None.
 | Section 5 preamble & §5.1 | `Papers/arxiv_2111_00482/LiftingAndTarski.lean` | Small sup-lattice infima duality, `Lifting` of propositions, maximal elements, `id`-fixed points, and infima in $\mathcal{L}_{\mathcal{V}}(P)$, and single-universe `TarskiGreatestFixpointPrinciple` |
 | Section 5 preamble, §5.1–5.2 | `Papers/arxiv_2111_00482/OrdinalSuprema.lean` | Canonical `ConstructiveOrdinal` (`ConstructivePreOrdinal`, `ConstructiveOrd`), initial segments, simulations, small suprema of small ordinals via set quotients or set replacement, and refutation of large-carrier Tarski's theorem, infima duality, and Zorn's lemma |
 | Section 6 | `Papers/arxiv_2111_00482/FamiliesAndSubsets.lean` | `HasSubsetSuprema` on lifting, `TotalSpace`, `iterateSubset` (`ℕ`, `Fin (m+1)`, and Kleene least fixed point), embeddings vs. small-total-space subsets, `CoveredSubset`, equivalence of covered-subset smallness and set replacement, equivalence of covered-subset and family completeness, and impredicative comparison |
+
+## Related formalizations
+
+- **TypeTopology (Agda formalization by Tom de Jong and Martín Hötzel Escardó)** ([https://github.com/martinescardo/TypeTopology](https://github.com/martinescardo/TypeTopology)) — Authors' original Agda formalization in TypeTopology accompanying arXiv:2111.00482 (Logical Methods in Computer Science 19(2:8), 2023); this Lean 4 package is an independent AI-generated formalization from the paper.

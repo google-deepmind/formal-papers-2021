@@ -97,3 +97,7 @@ relaxed to pointedness in `isAtomistic_faceLattice` or `isCoatomistic_faceLattic
 | `Papers/arxiv_2104_15021/Intervals.lean` | §4.3 | `slice`, `hasBase_slice`, `vertexFigureOrderIso`, `pdim_slice_vertexFigure`, `closed_by_interval_r`, `closed_by_interval`, `diamond` |
 | `Papers/arxiv_2104_15021/Balinski.lean` | §5.1–5.4 | `adj`, `vertexGraph`, `improve`, `adj_argmin`, `improve_path`, `connected_graph`, `subset_hp`, `balinski`, `isVertexConnected_vertexGraph`, `unitCube`, `isVertexConnected_unitCube` |
 | `Papers/arxiv_2104_15021/Instantiations.lean` | §4.2–4.3, §5.4 | `isBoundedPoly_iff_exists_conv`, `zero_mem_vertexSet_unitCube`, `single_one_mem_vertexSet_unitCube`, `unitCube_fin2_diamond_witness`, `unitCube_fin2_graded_and_facet_witness`, `unitCube_fin2_balinski_witness`, `halfLine1`, `not_isAtomistic_faceLattice_halfLine1`, `not_isCoatomistic_faceLattice_halfLine1` |
+
+## Related formalizations
+
+- **Companion Rocq/Coq/HOL4/HOL-Light formalization (Xavier Allamigeon, Ricardo D. Katz, Pierre-Yves Strub)** ([https://github.com/Coq-Polyhedra/Coq-Polyhedra](https://github.com/Coq-Polyhedra/Coq-Polyhedra)) — Original Rocq/Coq/HOL4/HOL-Light formalization referenced in arXiv:2104.15021; this Lean 4 package is an independent AI-generated formalization from the paper.

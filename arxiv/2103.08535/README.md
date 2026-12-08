@@ -100,3 +100,7 @@ and `MeasureTheory.integral`).
   spectral theorem (`Matrix.IsHermitian.spectral_theorem`), and `spectralProj_eq_of_isProjMeasurement`
   verifies that the resulting spectral projectors depend only on the Hermitian observable and are
   independent of the choice of eigenvector basis.
+
+## Related formalizations
+
+- **Original Isabelle/AFP formalization (Mnacho Echenim, Mehdi Mhalla)** — Original Isabelle/AFP formalization described in arXiv:2103.08535; this Lean 4 package is an independent AI-generated formalization from the paper.

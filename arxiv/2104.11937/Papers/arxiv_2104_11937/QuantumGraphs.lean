@@ -12,7 +12,7 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.Analysis.InnerProductSpace.GazeauKlauder
+public import Papers.arxiv_2104_11937.Prerequisites.Analysis.InnerProductSpace.GazeauKlauder
 public import PaperLib.InformationTheory.QuantumChannel.Basic
 public import Mathlib.Analysis.InnerProductSpace.WeakOperatorTopology
 public import TauCeti.Analysis.InnerProductSpace.UltraweakTopology

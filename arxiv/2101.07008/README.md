@@ -52,19 +52,19 @@ The notes below record statement discrepancies and formalization adjustments ide
 
 ---
 
-### 5. Nonvanishing `0 < |ξ|^2` and Dimension Bound `2 < Q` in Subelliptic Corollaries (Corollaries 2.7–2.9)
+### 5. Dimension Bound `2 < Q` in Subelliptic Corollaries (Corollaries 2.7–2.9)
 
 - **Source location**: `arXiv:2101.07008` (`main.tex`), Section 2, Corollary 2.7 (lines 470–482), Corollary 2.8 (lines 504–516), and Corollary 2.9 (lines 541–553).
-- **Note**: Applying Theorem 2.2 with `p = 2` requires `2 < Q` for the homogeneous dimension `Q`. Additionally, in the Baouendi–Grushin setting (Corollary 2.7), `|ξ|^{2γ}` vanishes along `{ξ = 0}`, where `x ↦ |ξ|^{2γ}` fails to be `C^1` when `0 < γ < 1/2`.
-- **Formalized statement**: `hardy_bessel_baouendiGrushin` in [`SubellipticExamples.lean`](Papers/arxiv_2101_07008/SubellipticExamples.lean) adds `hQ : 2 < k + (γ + 1) * l` and `hξ_pos : ∀ x ∈ Ω, 0 < bgXiNormSq k l x`; `hardy_bessel_engel` and `hardy_bessel_cartan` in [`SubellipticGroups.lean`](Papers/arxiv_2101_07008/SubellipticGroups.lean) explicitly include `hQ : 2 < Q` alongside `r₀ < d(x)`.
+- **Note**: Applying Theorem 2.2 with `p = 2` requires `2 < Q` for the homogeneous dimension `Q` (while `hardy_bessel_baouendiGrushin` holds across the singular hyperplane `{ξ = 0}` on any open set `Ω ⊆ {x | r₀ < d_γ(x)}` for all `γ > 0`, using coordinate-wise cutoff integration by parts across `{ξ = 0}` in [`BaouendiGrushinRegularity.lean`](Papers/arxiv_2101_07008/BaouendiGrushinRegularity.lean)).
+- **Formalized statement**: `hardy_bessel_baouendiGrushin` in [`SubellipticExamples.lean`](Papers/arxiv_2101_07008/SubellipticExamples.lean) adds `hQ : 2 < k + (γ + 1) * l` and `hr₀_dom : ∀ x ∈ Ω, r₀ < baouendiGrushinGauge k l γ x` without assuming `0 < |ξ|^2`; `hardy_bessel_engel` and `hardy_bessel_cartan` in [`SubellipticGroups.lean`](Papers/arxiv_2101_07008/SubellipticGroups.lean) explicitly include `hQ : 2 < Q` alongside `r₀ < d(x)`.
 
 ---
 
-### 6. `‖Δ u‖^p` Formulation and `C^2` Flux Regularity in Section 3 (Theorem 3.1 and Corollary 3.2)
+### 6. `|Δ |u||^p` / `‖Δ u‖^p` Formulations and `C^2` Flux Regularity in Section 3 (Theorem 3.1, Corollary 3.2, and Corollary 3.4)
 
-- **Source location**: `arXiv:2101.07008` (`main.tex`), Section 3, Theorem 3.1 (lines 562–570) and Corollary 3.2 (lines 572–580).
-- **Note**: Theorem 3.1 assumes `W ∈ C^2(Ω)` and `v ∈ C^2(Ω)` while applying `Δ` to `W |Δ v|^{p-2} Δ v` in Green's second identity, and states `|Δ |u||^p` on the left-hand side for complex-valued `u ∈ C^2_0(Ω)`. However, `|u|` need not be `C^2` at zeros of `u` (and `Δ |u|` need not lie in `L^p`), and `W |Δ v|^{p-2} Δ v` need not be `C^2` when `Δ v` is only `C^0`.
-- **Formalized statement**: `rellich_bessel` in [`RellichBessel.lean`](Papers/arxiv_2101_07008/RellichBessel.lean) adds `hq_cd : ContDiffOn ℝ 2 (fun y ↦ W y * |Δ v y| ^ (p - 2) * Δ v y) Ω` (and `rellich_bessel_sq` adds `hq_cd : ContDiffOn ℝ 2 (fun y ↦ W y * Δ v y) Ω`), proving the unconditional `‖Δ u x‖ ^ p` inequality via smooth `ε`-regularization `regMod ε u = √(‖u‖² + ε²)`. The companion theorem `rellich_bessel_abs` recovers the `|Δ |u||^p` form whenever `y ↦ ‖u y‖` is `C^2` on `Ω`.
+- **Source location**: `arXiv:2101.07008` (`main.tex`), Section 3, Theorem 3.1 (lines 559–569), Corollary 3.2 (lines 571–580), and Corollary 3.4 (lines 634–639).
+- **Note**: Theorem 3.1 assumes `W ∈ C^2(Ω)` and `v ∈ C^2(Ω)` while applying `Δ` to `W |Δ v|^{p-2} Δ v`, and Theorem 3.1, Corollary 3.2, and Corollary 3.4 state `|Δ |u||^p` (or `|Δ |u||^2`) on the left-hand side for complex-valued `u ∈ C^2_0(Ω)`. While `W |Δ v|^{p-2} Δ v` need not be `C^2` when `Δ v` is only `C^0`, and `|u|` need not be `C^2` at zeros of `u` (with `|Δ |u||^p` potentially having infinite integral when `p ≥ 2` and `{u = 0}` has codimension `2`), the literal `|Δ |u||^p` / `|Δ |u||^2` inequalities hold unconditionally for all `u ∈ C^2_0(Ω)` as extended nonnegative Lebesgue integrals (`∫⁻`), and as Bochner integrals (`∫`) whenever the right-hand side is integrable.
+- **Formalized statement**: In [`RellichBessel.lean`](Papers/arxiv_2101_07008/RellichBessel.lean), Theorem 3.1 and Corollary 3.2 add the flux regularity hypothesis `hq_cd : ContDiffOn ℝ 2 (fun y ↦ W y * |Δ v y| ^ (p - 2) * Δ v y) Ω` (respectively `ContDiffOn ℝ 2 (fun y ↦ W y * Δ v y) Ω`). Using smooth `ε`-regularization `regMod ε u = √(‖u‖² + ε²)` and the pointwise bound `-|Δ |u|| ≤ Δ (regMod ε u)` (`piconeSecondRegAbs_ge` in [`SecondOrderPicone.lean`](Papers/arxiv_2101_07008/SecondOrderPicone.lean)), `rellich_bessel_lintegral`, `rellich_bessel_sq_lintegral`, and `rellich_classical_lintegral` prove the literal `|Δ |u||^p` / `|Δ |u||^2` inequalities unconditionally for all `u : 𝓓^{2}(Ω, ℂ)` via `∫⁻`. Their Bochner-integral companions `rellich_bessel_abs_of_integrableOn`, `rellich_bessel_sq_abs_of_integrableOn`, and `rellich_classical_abs_of_integrable` require only integrability of the right-hand side (subsuming the `C^2`-modulus variants `rellich_bessel_abs`, `rellich_bessel_sq_abs`, and `rellich_classical_abs`), while `rellich_bessel`, `rellich_bessel_sq`, and `rellich_classical` establish the unconditional Bochner-integral `‖Δ u‖^p` / `‖Δ u‖^2` forms.
 
 ---
 
@@ -72,7 +72,7 @@ The notes below record statement discrepancies and formalization adjustments ide
 
 - **Source location**: `arXiv:2101.07008` (`main.tex`), Section 3, Lemma 3.3 (lines 581–617).
 - **Note**: Lemma 3.3 states `L_1(u, v) = R_1(u, v) ≥ 0` for `u, v` twice differentiable `a.e.` without excluding `{u = 0}`. At points where `u x = 0`, `‖u‖` need not be twice differentiable and `‖u‖^{p-2}` is singular for `1 < p < 2`.
-- **Formalized statement**: `piconeSecondR_eq_piconeSecondL` and `piconeSecondR_nonneg` in [`SecondOrderPicone.lean`](Papers/arxiv_2101_07008/SecondOrderPicone.lean) require `ContDiffAt ℝ 2 u x`, `ContDiffAt ℝ 2 v x`, and `u x ≠ 0`, while `piconeSecondRegR_ge` provides the everywhere-valid `ε`-regularized lower bound without `u x ≠ 0`.
+- **Formalized statement**: `piconeSecondR_eq_piconeSecondL` and `piconeSecondR_nonneg` in [`SecondOrderPicone.lean`](Papers/arxiv_2101_07008/SecondOrderPicone.lean) require `ContDiffAt ℝ 2 u x`, `ContDiffAt ℝ 2 v x`, and `u x ≠ 0`, while `piconeSecondRegR_ge` and `piconeSecondRegAbs_ge` provide the everywhere-valid `ε`-regularized lower bounds without `u x ≠ 0`.
 
 ## Source & Attribution
 
@@ -98,15 +98,15 @@ All mathematical objects—open domains `TopologicalSpace.Opens`, compactly supp
 2. **First-order matrix-weighted Picone identity** (`FirstOrderPicone.lean`):
    - Pointwise identity `R(u, v) = L(u, v)` and nonnegativity `R(u, v) ≥ 0` for `C^1` functions `u : Ω → ℂ` and `v : Ω → ℝ` with `v > 0` and symmetric positive semidefinite `A(x)`.
    - Connected-domain equality characterization: when `Ω` is open and preconnected and `A(x)` is positive definite on `Ω`, `R(u, v) = 0` on `Ω` if and only if `u = c * v` on `Ω` for a constant `c : ℂ`.
-3. **Weighted `L^p` Hardy inequalities with Bessel pairs** (`HardyBessel.lean`, `SubellipticExamples.lean`, `SubellipticGroups.lean`):
-   - Integration by parts (`C^1_0` divergence theorem) for matrix-weighted fluxes `W(x) |∇v|_A^{p-2} A(x) ∇v` against `𝓓^{1}(Ω, ℝ)` test functions.
+3. **Weighted `L^p` Hardy inequalities with Bessel pairs** (`HardyBessel.lean`, `BaouendiGrushinRegularity.lean`, `SubellipticExamples.lean`, `SubellipticGroups.lean`):
+   - Integration by parts (`C^1_0` divergence theorem) for matrix-weighted fluxes `W(x) |∇v|_A^{p-2} A(x) ∇v` against `𝓓^{1}(Ω, ℝ)` test functions, plus coordinate-wise cutoff integration by parts across `{ξ = 0}` for the Baouendi–Grushin operator.
    - PDE-to-ODE reduction linking the radial ODE `(r^{Q-1} W(r) (y'(r))^{p-1})' + r^{Q-1} H(r) (y(r))^{p-1} = 0` to `div(W(d) |∇v|_A^{p-2} A ∇v) + |∇d|_A^p H(d) v^{p-1} = 0` for `v(x) = y(d(x))` and `d(x) = Φ_p(x)^{(p-1)/(p-Q)}`.
    - Weighted `L^p` Bessel-pair Hardy inequality for all `u : 𝓓^{1}(Ω, ℂ)` on domains `Ω` with `r₀ < d(x)` (and `r₀ ≤ d(x)` when the integral hypotheses hold on `[r₀', ∞)` for some `0 < r₀' < r₀`).
    - Weighted `L^2` Bessel-pair Hardy corollaries for the Euclidean Laplacian (`ℝ^n`, `n ≥ 3`), the Heisenberg group $\mathbb{H}^1$ sub-Laplacian $\mathcal{L}_{\mathbb{H}}$, the Baouendi–Grushin operator $\mathcal{L}_\gamma$ on `ℝ^k × ℝ^l`, the Engel group $\mathbb{E}$ sub-Laplacian $\mathcal{L}_{\mathbb{E}}$, and the Cartan group $\mathcal{B}_5$ sub-Laplacian $\mathcal{L}_{\mathcal{B}_5}$.
 4. **Second-order Picone identity and weighted `L^p` Rellich inequalities** (`SecondOrderPicone.lean`, `RellichBessel.lean`):
-   - Pointwise second-order Picone identity `R₁(u, v) = L₁(u, v) ≥ 0` for `1 < p`, `v > 0`, and `Δ v < 0`, together with its smooth regularized complex-valued extension `piconeSecondRegR` avoiding the zero locus `{u = 0}`.
-   - Green's second identity on `𝓓^{2}(Ω, ℝ)` and the weighted `L^p` Rellich inequality with Bessel pairs `(W, H)` for all `u : 𝓓^{2}(Ω, ℂ)`.
-   - Corollaries: the `p = 2` Bessel-pair Rellich inequality, the classical `L^2` Rellich inequality on `E \ {0}` for `dim E ≥ 5`, and the weighted `L^p` Mitidieri and Okazawa Rellich inequalities with optimal constants.
+   - Pointwise second-order Picone identity `R₁(u, v) = L₁(u, v) ≥ 0` for `1 < p`, `v > 0`, and `Δ v < 0`, together with its smooth regularized complex-valued extensions `piconeSecondRegR_ge` and `piconeSecondRegAbs_ge` avoiding the zero locus `{u = 0}`.
+   - Green's second identity on `𝓓^{2}(Ω, ℝ)` and the weighted `L^p` Rellich inequality with Bessel pairs `(W, H)` for all `u : 𝓓^{2}(Ω, ℂ)` in both literal `|Δ |u||^p` form (`rellich_bessel_lintegral`, `rellich_bessel_abs_of_integrableOn`, `rellich_bessel_abs`) and `‖Δ u‖^p` form (`rellich_bessel`).
+   - Corollaries: the `p = 2` Bessel-pair Rellich inequalities (`rellich_bessel_sq_lintegral`, `rellich_bessel_sq_abs_of_integrableOn`, `rellich_bessel_sq_abs`, `rellich_bessel_sq`), the classical `L^2` Rellich inequalities (`rellich_classical_lintegral`, `rellich_classical_abs_of_integrable`, `rellich_classical_abs`, `rellich_classical`) on `E \ {0}` for `dim E ≥ 5`, and the weighted `L^p` Mitidieri and Okazawa Rellich inequalities with optimal constants.
 
 ### Statement Discrepancies and Formalization Notes
 
@@ -115,18 +115,18 @@ Seven formalization notes and statement discrepancies in `arXiv:2101.07008` are 
 2. Complex-valued (`u = c v` with `c ∈ ℂ \ [0, ∞)`) and `a.e.`-differentiable step-function cases in the equality characterization of the first-order Picone identity.
 3. The `(γ + 1)` scaling factor in the Baouendi–Grushin coefficient matrix `A(x) = diag(I_k, (γ + 1)^2 |ξ|^{2γ} I_l)` and quasi-norm `d_γ(x) = (|ξ|^{2(γ+1)} + |ζ|^2)^{1/(2(γ+1))}`.
 4. The Euclidean dimension bound `3 ≤ n` in Corollary 2.5.
-5. The nonvanishing `0 < |ξ|^2` and homogeneous dimension `2 < Q` hypotheses in Corollaries 2.7–2.9.
-6. The `‖Δ u‖^p` formulation and `C^2` flux regularity (`hq_cd`) in Theorem 3.1 and Corollary 3.2.
-7. The `ContDiffAt ℝ 2` and `u x ≠ 0` guards (and `ε`-regularized `piconeSecondRegR_ge`) in Lemma 3.3.
+5. The homogeneous dimension `2 < Q` hypothesis in Corollaries 2.7–2.9.
+6. The `|Δ |u||^p` (`∫⁻` and integrable Bochner) / `‖Δ u‖^p` formulations and `C^2` flux regularity (`hq_cd`) in Theorem 3.1, Corollary 3.2, and Corollary 3.4.
+7. The `ContDiffAt ℝ 2` and `u x ≠ 0` guards (and `ε`-regularized `piconeSecondRegR_ge`, `piconeSecondRegAbs_ge`) in Lemma 3.3.
 
 ## Module Guide
 
-- [`Papers/arxiv_2101_07008.lean`](Papers/arxiv_2101_07008/): Root export module importing all formalization components.
 - [`AgarwalBohnerLi.lean`](Papers/arxiv_2101_07008/AgarwalBohnerLi.lean): Half-linear ODE positive-solution existence theorem (`exists_positive_halfLinear_sol_of_agarwalBohnerLi`) and tail-integral API (`ablPhi`).
 - [`FirstOrderPicone.lean`](Papers/arxiv_2101_07008/FirstOrderPicone.lean): First-order `A`-weighted Picone identity (`piconeFirstR_eq_piconeFirstL`, `piconeFirstR_nonneg`, `piconeFirstR_eq_zero_iff`) and `C^1` regularity of `‖u‖ ^ p`.
-- [`SecondOrderPicone.lean`](Papers/arxiv_2101_07008/SecondOrderPicone.lean): Second-order Picone identity (`piconeSecondR_eq_piconeSecondL`, `piconeSecondR_nonneg`) and smooth regularized extension (`piconeSecondRegR_ge`, `regModQuotTestFunction`).
+- [`SecondOrderPicone.lean`](Papers/arxiv_2101_07008/SecondOrderPicone.lean): Second-order Picone identity (`piconeSecondR_eq_piconeSecondL`, `piconeSecondR_nonneg`) and smooth regularized extensions (`piconeSecondRegR_ge`, `piconeSecondRegAbs_ge`, `regModQuotTestFunction`).
 - [`HardyBessel.lean`](Papers/arxiv_2101_07008/HardyBessel.lean): Matrix-weighted flux divergence theorem (`setIntegral_inner_gradient_eq_neg_integral_mul_vecDiv`), quasi-norm PDE-to-ODE reduction (`vecDiv_matrixWeightedFlux_comp_quasiNorm`), and weighted `L^p` Hardy inequality (`hardy_bessel`, `hardy_bessel_Ici_of_lt`).
-- [`RellichBessel.lean`](Papers/arxiv_2101_07008/RellichBessel.lean): Green's second identity (`integral_laplacian_mul_eq_integral_mul_laplacian`), weighted `L^p` Rellich inequality (`rellich_bessel`, `rellich_bessel_abs`, `rellich_bessel_sq`), classical `L^2` Rellich inequality (`rellich_classical`), and Mitidieri–Okazawa inequalities (`rellich_mitidieri`, `rellich_okazawa`).
+- [`RellichBessel.lean`](Papers/arxiv_2101_07008/RellichBessel.lean): Green's second identity (`integral_laplacian_mul_eq_integral_mul_laplacian`), weighted `L^p` Rellich inequalities (`rellich_bessel_lintegral`, `rellich_bessel_abs_of_integrableOn`, `rellich_bessel_abs`, `rellich_bessel`, `rellich_bessel_sq_lintegral`, `rellich_bessel_sq_abs_of_integrableOn`, `rellich_bessel_sq_abs`, `rellich_bessel_sq`), classical `L^2` Rellich inequalities (`rellich_classical_lintegral`, `rellich_classical_abs_of_integrable`, `rellich_classical_abs`, `rellich_classical`), and Mitidieri–Okazawa inequalities (`rellich_mitidieri`, `rellich_okazawa`).
+- [`BaouendiGrushinRegularity.lean`](Papers/arxiv_2101_07008/BaouendiGrushinRegularity.lean): `C^1` regularity across `{ξ = 0}`, coordinate-wise cutoff integration by parts (`setIntegral_inner_gradient_bg_split`), and core Baouendi–Grushin Hardy proof (`hardy_bessel_baouendiGrushin_core`) for all `γ > 0`.
 - [`SubellipticExamples.lean`](Papers/arxiv_2101_07008/SubellipticExamples.lean): Weighted `L^2` Bessel-pair Hardy inequalities for Euclidean space (`hardy_bessel_euclidean`), the Heisenberg group $\mathbb{H}^1$ (`hardy_bessel_heisenberg`), and the Baouendi–Grushin operator (`hardy_bessel_baouendiGrushin`).
 - [`SubellipticGroups.lean`](Papers/arxiv_2101_07008/SubellipticGroups.lean): Weighted `L^2` Bessel-pair Hardy inequalities for the Engel group $\mathbb{E}$ (`hardy_bessel_engel`) and the Cartan group $\mathcal{B}_5$ (`hardy_bessel_cartan`).
 - [`ErrataCounterexamples.lean`](Papers/arxiv_2101_07008/ErrataCounterexamples.lean): Compiling counterexamples on genuine canonical carriers for the three source statement discrepancies recorded in `## Formalization Notes`.

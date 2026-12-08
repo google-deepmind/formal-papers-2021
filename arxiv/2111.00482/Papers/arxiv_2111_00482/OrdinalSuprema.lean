@@ -12,8 +12,8 @@ module
 -/
 
 public import Mathlib.SetTheory.Ordinal.Basic
-public import PaperLib.SetTheory.Ordinal.ConstructiveOrdinal.Basic
-public import PaperLib.SetTheory.Ordinal.ConstructiveOrdinal.Arithmetic
+public import Papers.arxiv_2111_00482.Prerequisites.SetTheory.Ordinal.ConstructiveOrdinal.Basic
+public import Papers.arxiv_2111_00482.Prerequisites.SetTheory.Ordinal.ConstructiveOrdinal.Arithmetic
 public import Papers.arxiv_2111_00482.LiftingAndTarski
 public import Papers.arxiv_2111_00482.SetReplacement
 

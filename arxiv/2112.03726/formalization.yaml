@@ -37,6 +37,11 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
+  - id: "https://github.com/b-mehta/unit-fractions"
+    name: "unit-fractions (Lean formalization by Bloom and Mehta)"
+    relationship: "independent"
+    url: "https://github.com/b-mehta/unit-fractions"
+    note: "Authors' original Lean formalization accompanying arXiv:2112.03726."
 
 automation:
   methods:

@@ -89,3 +89,7 @@ Fixed-width MSB-first binary encodings, binary decoding, and binary path increme
   Solidity `size' = count + 1` convention (`depositSolidityPlusOne`, exit condition
   `size' % 2 == 1`) are formalized with an explicit `Option` return (`none` modeling
   `assert(false)`) and proved equal to `some (deposit ...)` whenever `s.count < 2 ^ treeHeight - 1`.
+
+## Related formalizations
+
+- **Original Dafny/F* formalization (Franck Cassez)** — Original Dafny/F* formalization described in arXiv:2105.06009; this Lean 4 package is an independent AI-generated formalization from the paper.

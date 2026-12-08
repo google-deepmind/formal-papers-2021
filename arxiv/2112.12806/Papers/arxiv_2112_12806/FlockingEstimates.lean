@@ -28,8 +28,9 @@ differential inequality (`lem:shrinkage`), the integral estimate for the velocit
 
 ## Source correspondence (`arXiv:2112.12806`, compiled `main.tex`)
 
-* Section 4 (`\label{sec:flocking}`, L962–1195): `\label{def:upsi}` (`psiMin`),
-  `\label{def:D}` (`velDelayDefect`), `\label{otau}` (`maxDelay`), and `\label{lem:crazy}`.
+* Section 4 (`main.tex` L962–1195): Lemma 5 (`psiMin`, `velDelayDefect`,
+  `ae_hasDerivAt_velDiam_le`), Lemma 6 (`maxDelay`, `velDelayDefect_le`), and Lemma 7
+  (`exp_decay_of_algebraic_conditions`, `exp_decay_of_algebraic_conditions_rearrangement`).
 -/
 
 public section
@@ -122,21 +123,22 @@ lemma le_psiMin_of_antitone {N d : ℕ} {ψ : ℝ → ℝ} {Lψ c s t D : ℝ}
 
 /-- Lower bound on `psiMin` in terms of the nonincreasing rearrangement of `ψ`. -/
 lemma le_psiMin_rearrangement {N d : ℕ} {ψ : ℝ → ℝ} {Lψ c s t D : ℝ}
-    {x : Fin N → ℝ → EuclideanSpace ℝ (Fin d)} (hψ : IsInfluenceFn ψ Lψ) (hsc : s < c)
+    {x : Fin N → ℝ → EuclideanSpace ℝ (Fin d)} (hψ : IsInfluenceFn ψ Lψ)
+    (hs0 : 0 ≤ s) (hsc : s < c)
     (hx : ∀ k : Fin N, ∀ u ≤ t, ∀ w ≤ t, ‖x k u - x k w‖ ≤ s * |u - w|)
     (hd : posDiam x t ≤ D) :
     nonincreasingRearrangement ψ ((c / (c - s)) * D) ≤ psiMin ψ c x t := by
+  have harg0 : 0 ≤ (c / (c - s)) * D :=
+    mul_nonneg (div_nonneg (hs0.trans_lt hsc).le (sub_pos.mpr hsc).le)
+      ((posDiam_nonneg x t).trans hd)
   by_cases hN : 0 < N
   · refine (le_psiMin_of_antitone hψ.rearrangement (nonincreasingRearrangement_antitoneOn
-      hψ.continuousOn) (lipConst_nonneg_of_Iic hN hx) hsc hx hd).trans ?_
+      hψ.continuousOn) hs0 hsc hx hd).trans ?_
     rw [psiMin_def, psiMin_def, dite_eq_left hN, dite_eq_left hN]
     exact Finset.le_inf' _ _ fun p _ ↦ (Finset.inf'_le _ (Finset.mem_univ p)).trans
       (nonincreasingRearrangement_le hψ (norm_nonneg _))
   · rw [psiMin_def, dite_eq_right hN]
-    by_cases harg : 0 ≤ (c / (c - s)) * D
-    · exact hψ.rearrangement.le_one harg
-    · rw [nonincreasingRearrangement_def, Icc_eq_empty (not_le.mp harg).not_ge, image_empty,
-        Real.sInf_empty]; exact zero_le_one
+    exact hψ.rearrangement.le_one harg0
 
 /-- Continuity of `t ↦ psiMin ψ c x t` on `S ⊆ (-∞, T]`. -/
 lemma continuousOn_psiMin {N d : ℕ} {ψ : ℝ → ℝ} {Lψ c s T : ℝ} {S : Set ℝ}
@@ -1423,7 +1425,7 @@ theorem exp_decay_of_algebraic_conditions_rearrangement {N d : ℕ} {ψ : ℝ �
           (fun u hu ↦ by
             rw [show c * ((posDiam x₀ 0 + σ / η) / (c - s)) =
               (c / (c - s)) * (posDiam x₀ 0 + σ / η) by ring]
-            exact le_psiMin_rearrangement hψ hsc (hx_lip u hu.1) (hpos_T u hu).le)
+            exact le_psiMin_rearrangement hψ hs0.le hsc (hx_lip u hu.1) (hpos_T u hu).le)
           (fun u hu ↦ (hIcc_le u hu).1)
         have hpart1 : velDiam v 0 * Real.exp (-ψ_star * T) ≤ velDiam v 0 * Real.exp (-η * T) :=
           mul_le_mul_of_nonneg_left (Real.exp_lt_exp.mpr (by nlinarith)).le (velDiam_nonneg v 0)

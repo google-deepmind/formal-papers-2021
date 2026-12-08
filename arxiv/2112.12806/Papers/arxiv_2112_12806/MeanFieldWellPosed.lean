@@ -560,76 +560,6 @@ private lemma isMeanFieldSol_zero {ψ : ℝ → ℝ} {Lψ s c : ℝ} {d : ℕ}
     exact initRestr_charMap hψ hsc le_rfl ρ₀ γ₀
   rw [hid, Measure.map_id]
 
-private lemma timeToUnitVal_add_sub {T T' t : ℝ} :
-    timeToUnitVal T (t + (T - T')) = timeToUnitVal T' t := by
-  by_cases ht : t ≤ T'
-  · rw [timeToUnitVal_of_le (by linarith : t + (T - T') ≤ T), timeToUnitVal_of_le ht]; ring_nf
-  · rw [timeToUnitVal_of_ge (by linarith), timeToUnitVal_of_ge (le_of_not_ge ht)]
-
-private lemma timeToUnit_add_sub (T T' t : ℝ) :
-    timeToUnit T (t + (T - T')) = timeToUnit T' t :=
-  Subtype.ext timeToUnitVal_add_sub
-
-private noncomputable def shiftTime {s T : ℝ} {d : ℕ} (T' : ℝ) (γ : RepPathSpace s T d) :
-    RepPathSpace s T' d :=
-  RepPathSpace.mk γ.posMap γ.velMap <| by
-    have hrep := γ.isRepPath
-    rw [isRepPath_iff] at hrep ⊢
-    refine ⟨hrep.1, hrep.2.1, fun u₁ hu₁ u₂ hu₂ ↦ ?_, fun u₁ hu₁ u₂ hu₂ ↦ ?_⟩
-    · have h := hrep.2.2.1 u₁ hu₁ u₂ hu₂
-      rwa [show unitToTime T' u₁ - unitToTime T' u₂ = unitToTime T u₁ - unitToTime T u₂ by
-        simp only [unitToTime_def]; ring]
-    · have h := hrep.2.2.2 u₁ hu₁ u₂ hu₂
-      have hua : unitToTime T' u₁ = unitToTime T u₁ + (T' - T) := by
-        simp only [unitToTime_def]; ring
-      have hub : unitToTime T' u₂ = unitToTime T u₂ + (T' - T) := by
-        simp only [unitToTime_def]; ring
-      rw [h, hua, hub, ← intervalIntegral.integral_comp_add_right (d := T' - T)]
-      refine intervalIntegral.integral_congr fun t _ ↦ ?_
-      rw [show timeToUnit T' (t + (T' - T)) = timeToUnit T t from timeToUnit_add_sub T' T t]
-
-private lemma shiftTime_pos {s T : ℝ} {d : ℕ} (T' : ℝ) (γ : RepPathSpace s T d) (t : ℝ) :
-    (shiftTime T' γ).pos t = γ.pos (t + (T - T')) := by
-  rw [RepPathSpace.pos_def, RepPathSpace.pos_def, shiftTime, RepPathSpace.posMap_mk,
-    timeToUnit_add_sub]
-
-private lemma shiftTime_vel {s T : ℝ} {d : ℕ} (T' : ℝ) (γ : RepPathSpace s T d) (t : ℝ) :
-    (shiftTime T' γ).vel t = γ.vel (t + (T - T')) := by
-  rw [RepPathSpace.vel_def, RepPathSpace.vel_def, shiftTime, RepPathSpace.velMap_mk,
-    timeToUnit_add_sub]
-
-private lemma lipschitzWith_shiftTime {s T : ℝ} {d : ℕ} (T' : ℝ) :
-    LipschitzWith 1 (shiftTime (s := s) (T := T) (d := d) T') :=
-  LipschitzWith.of_dist_le_mul fun γ ξ ↦ by
-    rw [NNReal.coe_one, one_mul, RepPathSpace.dist_eq, RepPathSpace.dist_eq]
-    dsimp only [shiftTime]
-    rw [RepPathSpace.posMap_mk, RepPathSpace.velMap_mk,
-      RepPathSpace.posMap_mk, RepPathSpace.velMap_mk]
-
-private noncomputable def extendConstVelFrom {s t₁ t₂ : ℝ} {d : ℕ} (h₁₂ : t₁ ≤ t₂)
-    (γ : RepPathSpace s t₁ d) : RepPathSpace s t₂ d :=
-  shiftTime t₂ (RepPathSpace.extendConstVel (sub_nonneg.mpr h₁₂) (shiftTime 0 γ))
-
-private lemma restr_extendConstVelFrom {s t₁ t₂ : ℝ} {d : ℕ} (h₁₂ : t₁ ≤ t₂)
-    (γ : RepPathSpace s t₁ d) : (extendConstVelFrom h₁₂ γ).restr h₁₂ = γ := by
-  refine RepPathSpace.ext_of_Iic (fun t ht ↦ ?_) (fun t ht ↦ ?_)
-  · rw [RepPathSpace.restr_pos h₁₂ _ ht, extendConstVelFrom, shiftTime_pos,
-      show t + (t₂ - t₁ - t₂) = t - t₁ by ring,
-      ← RepPathSpace.initRestr_pos (sub_nonneg.mpr h₁₂) _ (sub_nonpos.mpr ht),
-      RepPathSpace.initRestr_extendConstVel, shiftTime_pos, show t - t₁ + (t₁ - 0) = t by ring]
-  · rw [RepPathSpace.restr_vel h₁₂ _ ht, extendConstVelFrom, shiftTime_vel,
-      show t + (t₂ - t₁ - t₂) = t - t₁ by ring,
-      ← RepPathSpace.initRestr_vel (sub_nonneg.mpr h₁₂) _ (sub_nonpos.mpr ht),
-      RepPathSpace.initRestr_extendConstVel, shiftTime_vel, show t - t₁ + (t₁ - 0) = t by ring]
-
-private lemma lipschitzWith_extendConstVelFrom {s t₁ t₂ : ℝ} {d : ℕ} (h₁₂ : t₁ ≤ t₂) :
-    LipschitzWith (1 + (t₂ - t₁)).toNNReal (extendConstVelFrom (s := s) (d := d) h₁₂) := by
-  have h₁ := lipschitzWith_shiftTime (s := s) (T := t₁) (d := d) 0
-  have h₂ := RepPathSpace.lipschitzWith_extendConstVel (s := s) (d := d) (sub_nonneg.mpr h₁₂)
-  have h₃ := lipschitzWith_shiftTime (s := s) (T := t₂ - t₁) (d := d) t₂
-  have h := h₃.comp (h₂.comp h₁)
-  rwa [one_mul, mul_one] at h
-
 private lemma exists_meanFieldSol_of_eq_zero {ψ : ℝ → ℝ} {Lψ s T c : ℝ} {d : ℕ}
     (hψ : IsInfluenceFn ψ Lψ) (hsc : s < c) (hT : 0 ≤ T) (hT0 : T = 0) (ρ₀ : WT s 0 d) :
     ∃ ρ : WT s T d, IsMeanFieldSol hψ hsc hT ρ₀ ρ := by
@@ -653,17 +583,17 @@ private lemma exists_meanFieldSol_on_nat_mul {ψ : ℝ → ℝ} {Lψ s c δ : �
       let S : Set (WT s t₂ d) := { ρ | WT.restrPush ht₁₂ ρ = ρ₁ }
       have hS_closed : IsClosed S :=
         isClosed_singleton.preimage (WT.lipschitzWith_restrPush ht₁₂).continuous
-      have hLip_ext := lipschitzWith_extendConstVelFrom (s := s) (d := d) ht₁₂
+      have hLip_ext := RepPathSpace.lipschitzWith_extendConstVelFrom (s := s) (d := d) ht₁₂
       let ρ_seed : WT s t₂ d :=
-        WT.map (extendConstVelFrom ht₁₂) hLip_ext.continuous.measurable hLip_ext ρ₁
+        WT.map (RepPathSpace.extendConstVelFrom ht₁₂) hLip_ext.continuous.measurable hLip_ext ρ₁
       have hseed_mem : ρ_seed ∈ S := by
         refine WT.ext (ProbabilityMeasure.toMeasure_injective ?_)
         change (WT.map (RepPathSpace.restr ht₁₂) (RepPathSpace.measurable_restr ht₁₂)
           (RepPathSpace.lipschitzWith_restr ht₁₂) ρ_seed).toMeasure = ρ₁.toMeasure
         rw [WT.toMeasure_map, WT.toMeasure_map,
           Measure.map_map (RepPathSpace.measurable_restr ht₁₂) hLip_ext.continuous.measurable,
-          show RepPathSpace.restr ht₁₂ ∘ extendConstVelFrom ht₁₂ = id from
-            funext (restr_extendConstVelFrom ht₁₂), Measure.map_id]
+          show RepPathSpace.restr ht₁₂ ∘ RepPathSpace.extendConstVelFrom ht₁₂ = id from
+            funext (RepPathSpace.restr_extendConstVelFrom ht₁₂), Measure.map_id]
       let F : WT s t₂ d → WT s t₂ d := fun ρ ↦ charPush hψ hsc ht₂ ρ ρ₀
       have hmaps : MapsTo F S S := fun ρ hρ ↦ by
         change WT.restrPush ht₁₂ (charPush hψ hsc ht₂ ρ ρ₀) = ρ₁

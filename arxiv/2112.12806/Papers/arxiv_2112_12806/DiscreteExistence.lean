@@ -111,7 +111,16 @@ theorem norm_vel_le_of_isDiscreteSolOn {N d : ℕ} {ψ : ℝ → ℝ} {Lψ c s T
       rcases Nat.lt_trichotomy N 1 with hN0 | rfl | hN2
       · omega
       · dsimp only [w]
-        simp only [Nat.cast_one, sub_self, div_zero, zero_smul, inner_zero_right, le_rfl]
+        have hsum : (∑ j : Fin 1,
+            ψ ‖x j (u_star - τ i j u_star) - x i u_star‖ •
+              (v j (u_star - τ i j u_star) - v i u_star)) = 0 := by
+          refine Finset.sum_eq_zero fun j _ ↦ ?_
+          have hji : j = i := Subsingleton.elim j i
+          subst hji
+          have hτ0 : τ j j u_star = 0 :=
+            ((hτ j j u_star hu_mem.1).2.2 0 le_rfl (stateDelayEq_self_zero c (x j) u_star)).symm
+          simp [hτ0]
+        rw [hsum, smul_zero, inner_zero_right]
       · have h2N : (2 : ℝ) ≤ N := by exact_mod_cast hN2
         have hN1 : 0 < (N : ℝ) - 1 := by linarith
         dsimp only [w]

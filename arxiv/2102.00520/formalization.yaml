@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Papers.arxiv_2102_00520"
-  description: "Lean 4 formalization of \"Positive characteristic Darboux-Jouanolou integrability of differential forms\" (arXiv:2102.00520v1)."
+  description: "Lean 4 formalization of \"Positive characteristic Darboux-Jouanolou integrability of differential forms\" (arXiv:2102.00520v4)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -13,21 +13,22 @@ sources:
     authors:
       - "Edileno de Almeida Santos"
       - "Sergio Rodrigues"
-    id: "arxiv:2102.00520v1"
+    id: "arxiv:2102.00520v4"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2023
-    url: "https://arxiv.org/abs/2102.00520v1"
+    url: "https://arxiv.org/abs/2102.00520v4"
     source_category: "arxiv"
     arxiv: "2102.00520"
-    arxiv_version: "v1"
-    submitted_date: "2021-02-01"
+    arxiv_version: "v4"
+    submitted_date: "2021-01-31"
+    updated_date: "2021-10-17"
     doi: "10.1016/j.jpaa.2022.107195"
     venue: "Journal of Pure and Applied Algebra"
-    note: "Formalizes arXiv:2102.00520v1 (submitted 2021-02-01); published in Journal of Pure and Applied Algebra on 2023-02-01 (DOI 10.1016/j.jpaa.2022.107195)."
+    note: "Formalizes arXiv:2102.00520v4 (v1 submitted 2021-01-31, v4 updated 2021-10-17); published in Journal of Pure and Applied Algebra on 2023-02-01 (DOI 10.1016/j.jpaa.2022.107195)."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-papers"

@@ -46,33 +46,52 @@ weighted `L^p` Mitidieri–Okazawa Rellich inequalities.
 * `Papers.arxiv_2101_07008.rellich_bessel`: Theorem 3.1, weighted `L^p` Rellich
   inequality `∫ x in Ω, H x * ‖u x‖ ^ p ∂μ ≤ ∫ x in Ω, W x * ‖Δ u x‖ ^ p ∂μ` for all
   `u : 𝓓^{2}(Ω, ℂ)` without nonvanishing assumptions on `u`.
-* `Papers.arxiv_2101_07008.rellich_bessel_abs`: companion `|Δ |u||^p` formulation when
-  `y ↦ ‖u y‖` is `C^2` on `Ω`.
-* `Papers.arxiv_2101_07008.rellich_bessel_sq`: Corollary 3.2 (`p = 2`).
+* `Papers.arxiv_2101_07008.rellich_bessel_lintegral`: Theorem 3.1 in the literal `|Δ |u||^p`
+  form via the extended Lebesgue integral `∫⁻`, valid unconditionally for all `u : 𝓓^{2}(Ω, ℂ)`.
+* `Papers.arxiv_2101_07008.rellich_bessel_abs_of_integrableOn` and
+  `Papers.arxiv_2101_07008.rellich_bessel_abs`: Bochner-integral `|Δ |u||^p` formulations of
+  Theorem 3.1 under `IntegrableOn` (respectively `ContDiffOn ℝ 2 (fun y ↦ ‖u y‖) Ω`).
+* `Papers.arxiv_2101_07008.rellich_bessel_sq`,
+  `Papers.arxiv_2101_07008.rellich_bessel_sq_lintegral`,
+  `Papers.arxiv_2101_07008.rellich_bessel_sq_abs_of_integrableOn`, and
+  `Papers.arxiv_2101_07008.rellich_bessel_sq_abs`: Corollary 3.2 (`p = 2`) in both `‖Δ u‖^2` and
+  `|Δ |u||^2` forms.
 * `Papers.arxiv_2101_07008.rellich_mitidieri` and `Papers.arxiv_2101_07008.rellich_okazawa`:
-  Corollary 3.5, weighted `L^p` Mitidieri Rellich inequality (3.8) and
-  unweighted `L^p` Okazawa Rellich inequality (3.9) with optimal constants.
-* `Papers.arxiv_2101_07008.rellich_classical`: Classical `L^2` Rellich inequality on `E \ {0}`
-  for `dim E ≥ 5`.
+  Corollary 3.5, weighted `L^p` Mitidieri Rellich inequality (3.9) and
+  unweighted `L^p` Okazawa Rellich inequality (3.10) with optimal constants.
+* `Papers.arxiv_2101_07008.rellich_classical`,
+  `Papers.arxiv_2101_07008.rellich_classical_lintegral`,
+  `Papers.arxiv_2101_07008.rellich_classical_abs_of_integrable`, and
+  `Papers.arxiv_2101_07008.rellich_classical_abs`: Classical `L^2` Rellich inequality
+  (Corollary 3.4) on `E \ {0}` for `dim E ≥ 5` in both `‖Δ u‖^2` and `|Δ |u||^2` forms.
 * `Papers.arxiv_2101_07008.rellich_witness_five`: concrete non-vacuity witness on
   `EuclideanSpace ℝ (Fin 5)`.
 
 ## Source correspondence
 
 * `main.tex`, Section 3, lines 559–677:
-  Theorem 3.1 (`rellich_bessel`, `rellich_bessel_abs`), Corollary
-  3.2 (`rellich_bessel_sq`), Classical Rellich inequality (`rellich_classical`),
+  Theorem 3.1 (`rellich_bessel_lintegral`, `rellich_bessel_abs_of_integrableOn`,
+  `rellich_bessel_abs`, `rellich_bessel`), Corollary 3.2 (`rellich_bessel_sq_lintegral`,
+  `rellich_bessel_sq_abs_of_integrableOn`, `rellich_bessel_sq_abs`, `rellich_bessel_sq`),
+  Classical Rellich inequality / Corollary 3.4 (`rellich_classical_lintegral`,
+  `rellich_classical_abs_of_integrable`, `rellich_classical_abs`, `rellich_classical`),
   and Corollary 3.5 (`rellich_mitidieri`, `rellich_okazawa`).
 
 ## Formalization Notes
 
-* Theorem 3.1 in `main.tex` assumes `W ∈ C^2(Ω)` and `v ∈ C^2(Ω)` while
-  applying `Δ` to `W |Δ v|^{p-2} Δ v`, and states `|Δ |u||^p` on the left-hand side. For general
-  complex-valued `u ∈ C^2_0(Ω)`, `|u|` need not be `C^2` at zeros of `u` (and `Δ |u|` need not
-  lie in `L^p` when `p ≥ 2` and the zero locus has codimension `2`); `rellich_bessel` proves the
-  unconditional `‖Δ u x‖ ^ p` inequality (matching Corollary 3.5) assuming
-  `ContDiffOn ℝ 2 (fun y ↦ W y * |Δ v y| ^ (p - 2) * Δ v y) Ω`, while `rellich_bessel_abs`
-  recovers the `|Δ |u||^p` form whenever `y ↦ ‖u y‖` is `C^2` on `Ω`.
+* Theorem 3.1, Corollary 3.2, and Corollary 3.4 in `main.tex` state `|Δ |u||^p` (or `|Δ |u||^2`) on
+  the left-hand side while Theorem 3.1 assumes `W ∈ C^2(Ω)` and `v ∈ C^2(Ω)` and applies `Δ` to
+  `W |Δ v|^{p-2} Δ v`. For general complex-valued `u ∈ C^2_0(Ω)`, `|u|` need not be `C^2` at zeros
+  of `u` (and `|Δ |u||^p` may have infinite integral when `p ≥ 2` and `{u = 0}` has codimension
+  `2`). Using the extended nonnegative Lebesgue integral `∫⁻`, `rellich_bessel_lintegral`,
+  `rellich_bessel_sq_lintegral`, and `rellich_classical_lintegral` prove the literal `|Δ |u||^p`
+  / `|Δ |u||^2` inequalities unconditionally for all `u : 𝓓^{2}(Ω, ℂ)` (requiring only
+  `ContDiffOn ℝ 2 (fun y ↦ W y * |Δ v y| ^ (p - 2) * Δ v y) Ω` in Theorem 3.1 / Corollary 3.2);
+  `rellich_bessel_abs_of_integrableOn`, `rellich_bessel_sq_abs_of_integrableOn`, and
+  `rellich_classical_abs_of_integrable` give the Bochner-integral `|Δ |u||^p` / `|Δ |u||^2` forms
+  whenever the RHS is integrable (subsuming `rellich_bessel_abs`, `rellich_bessel_sq_abs`, and
+  `rellich_classical_abs`), while `rellich_bessel`, `rellich_bessel_sq`, and `rellich_classical`
+  give the unconditional Bochner-integral `‖Δ u‖^p` / `‖Δ u‖^2` forms (matching Corollary 3.5).
 * In Corollary 3.5, the proof in `main.tex` writes `a` for `γ` on line 659 and omits
   the negative sign on `W |Δ v|^{p-2} Δ v` on line 663; `rellich_mitidieri` and `rellich_okazawa`
   verify the exact identity and inequalities.
@@ -168,22 +187,23 @@ private lemma integrable_restrict_of_support_subset {μ : Measure E} {s t : Set 
     Measure.restrict_restrict hs, Set.inter_eq_self_of_subset_left hst]
   exact hf
 
-/-- **Theorem 3.1 (Weighted `L^p` Rellich inequality with Bessel pair `(W, H)`)**.
-If `1 < p`, `W` is continuous and nonnegative on `Ω`, `H ∈ L^1_{loc}(Ω)` is nonnegative on `Ω`,
-`v ∈ C^2(Ω)` is positive with `-Δ v > 0` a.e. in `Ω`, and `W |Δ v|^{p-2} Δ v ∈ C^2(Ω)` satisfies
-`Δ (W |Δ v|^{p-2} Δ v) ≥ H v^{p-1}` on `Ω`, then for all `u ∈ C^2_0(Ω, ℂ)` (`u : 𝓓^{2}(Ω, ℂ)`),
-`∫ x in Ω, H x * ‖u x‖ ^ p ∂μ ≤ ∫ x in Ω, W x * ‖Δ u x‖ ^ p ∂μ`. -/
-theorem rellich_bessel [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
-    {Ω : TopologicalSpace.Opens E} {W H v : E → ℝ} {p : ℝ} (hp : 1 < p)
-    (hW_cont : ContinuousOn W Ω) (hW_nn : ∀ x ∈ Ω, 0 ≤ W x)
+/-- Shared core for weighted `L^p` Rellich inequalities: given any nonnegative integrable majorant
+`G` on `Ω` satisfying the regularized second-order Picone bound against `W * |Δ v|^{p-2} Δ v`,
+we have `∫ x in Ω, H x * ‖u x‖ ^ p ∂μ ≤ ∫ x in Ω, G x ∂μ`. -/
+private theorem rellich_bessel_of_bound [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
+    {Ω : TopologicalSpace.Opens E} {W H v G : E → ℝ} {p : ℝ} (hp : 1 < p)
+    (hW_cont : ContinuousOn W Ω)
     (hH_loc : LocallyIntegrableOn H Ω μ) (hH_nn : ∀ x ∈ Ω, 0 ≤ H x)
     (hv : ContDiffOn ℝ 2 v Ω) (hv_pos : ∀ x ∈ Ω, 0 < v x)
     (hΔv : ∀ᵐ x ∂(μ.restrict Ω), Δ v x < 0)
     (hq_cd : ContDiffOn ℝ 2 (fun y ↦ W y * |Δ v y| ^ (p - 2) * Δ v y) Ω)
     (hpde : ∀ x ∈ Ω, H x * v x ^ (p - 1) ≤ Δ (fun y ↦ W y * |Δ v y| ^ (p - 2) * Δ v y) x)
-    (u : 𝓓^{2}(Ω, ℂ)) :
-    ∫ x in (Ω : Set E), H x * ‖u x‖ ^ p ∂μ ≤
-      ∫ x in (Ω : Set E), W x * ‖Δ (u : E → ℂ) x‖ ^ p ∂μ := by
+    (u : 𝓓^{2}(Ω, ℂ)) (hG_int : Integrable G (μ.restrict Ω)) (hG_nn : ∀ x ∈ Ω, 0 ≤ G x)
+    (hG_lb : ∀ (ε : ℝ), 0 < ε → ∀ x ∈ Ω, Δ v x < 0 →
+      -(W x * (ε ^ p * |Δ v x| ^ (p - 1) * Δ (fun y ↦ v y ^ (-(p - 1))) x)) ≤
+        G x - Δ (fun y ↦ ((regMod ε u y) ^ p - ε ^ p) / v y ^ (p - 1)) x *
+          (W x * |Δ v x| ^ (p - 2) * Δ v x)) :
+    ∫ x in (Ω : Set E), H x * ‖u x‖ ^ p ∂μ ≤ ∫ x in (Ω : Set E), G x ∂μ := by
   classical
   let K : Set E := tsupport (u : E → ℂ)
   have hK_comp : IsCompact K := u.hasCompactSupport.isCompact
@@ -200,50 +220,16 @@ theorem rellich_bessel [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
     (hW_cont.mul ((hΔv_cont.abs).rpow_const fun _ _ ↦ Or.inr (sub_pos.mpr hp).le)).mul hΔvp_cont
   have herr_int : IntegrableOn err K μ := (herr_cont.mono hK_sub).integrableOn_compact hK_comp
   let C_v : ℝ := ∫ x in K, err x ∂μ
-  have hWΔu_int : Integrable (fun x ↦ W x * ‖Δ (u : E → ℂ) x‖ ^ p) (μ.restrict Ω) := by
-    have hcont : ContinuousOn (fun x ↦ W x * ‖Δ (u : E → ℂ) x‖ ^ p) K :=
-      (hW_cont.mono hK_sub).mul
-        (u.contDiff.continuous_laplacian.norm.rpow_const fun _ ↦ Or.inr hp0).continuousOn
-    have hsupp : Function.support (fun x ↦ W x * ‖Δ (u : E → ℂ) x‖ ^ p) ⊆ K := by
-      intro x hx
-      rw [Function.mem_support, ne_eq] at hx
-      by_contra hxK
-      have hΔ0 : Δ (u : E → ℂ) x = 0 :=
-        image_eq_zero_of_notMem_tsupport fun h ↦ hxK (TauCeti.tsupport_laplacian_subset _ h)
-      apply hx
-      simp [hΔ0, Real.zero_rpow (zero_lt_one.trans hp).ne']
-    exact integrable_restrict_of_support_subset hK_sub hK_comp.measurableSet hsupp
-      (hcont.integrableOn_compact hK_comp)
   have hstep : ∀ k : ℕ,
       let ε : ℝ := (1 : ℝ) / (k + 1 : ℝ)
       ∫ x in (Ω : Set E), H x * ((regMod ε u x) ^ p - ε ^ p) ∂μ ≤
-        ∫ x in (Ω : Set E), W x * ‖Δ (u : E → ℂ) x‖ ^ p ∂μ + ε ^ p * C_v := by
+        ∫ x in (Ω : Set E), G x ∂μ + ε ^ p * C_v := by
     intro k ε
     have hε : 0 < ε := by positivity
     let φ : 𝓓^{2}(Ω, ℝ) :=
       regModQuotTestFunction p ε hε u.contDiff.contDiffOn u.hasCompactSupport u.tsupport_subset
         hv hv_pos
     have hgreen := setIntegral_laplacian_mul_eq_integral_mul_laplacian (μ := μ) hq_cd φ
-    have hWpic_eq : ∀ x, W x * piconeSecondRegR p ε u v x =
-        W x * ‖Δ (u : E → ℂ) x‖ ^ p - Δ (φ : E → ℝ) x * q x := fun x ↦ by
-      rw [piconeSecondRegR_apply]
-      have hφ_fun : (φ : E → ℝ) = fun y ↦ ((regMod ε u y) ^ p - ε ^ p) / v y ^ (p - 1) := rfl
-      rw [hφ_fun]
-      dsimp [q]
-      ring
-    have hWpic_supp : Function.support (fun x ↦ W x * piconeSecondRegR p ε u v x) ⊆ K := by
-      intro x hx
-      rw [Function.mem_support, ne_eq] at hx
-      by_contra hxK
-      have hΔu0 : Δ (u : E → ℂ) x = 0 :=
-        image_eq_zero_of_notMem_tsupport fun h ↦ hxK (TauCeti.tsupport_laplacian_subset _ h)
-      have hΔφ0 : Δ (φ : E → ℝ) x = 0 := by
-        apply image_eq_zero_of_notMem_tsupport
-        intro h
-        exact hxK (tsupport_regMod_quot_subset p hε.le u v (TauCeti.tsupport_laplacian_subset _ h))
-      apply hx
-      rw [hWpic_eq, hΔu0, hΔφ0, norm_zero, Real.zero_rpow (zero_lt_one.trans hp).ne']
-      ring
     have hΔφ_int : Integrable (fun x ↦ Δ (φ : E → ℝ) x * q x) (μ.restrict Ω) := by
       have hcont : ContinuousOn (fun x ↦ Δ (φ : E → ℝ) x * q x) (tsupport (φ : E → ℝ)) :=
         (φ.contDiff.continuous_laplacian.continuousOn.mono φ.tsupport_subset).mul
@@ -258,26 +244,22 @@ theorem rellich_bessel [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
       exact integrable_restrict_of_support_subset φ.tsupport_subset
         φ.hasCompactSupport.isCompact.measurableSet hsupp
         (hcont.integrableOn_compact φ.hasCompactSupport.isCompact)
-    have hWpic_int_K : Integrable (fun x ↦ W x * piconeSecondRegR p ε u v x) (μ.restrict K) := by
-      have hΩ_sub : Integrable ((fun x ↦ W x * ‖Δ (u : E → ℂ) x‖ ^ p) -
-          (fun x ↦ Δ (φ : E → ℝ) x * q x)) (μ.restrict Ω) := hWΔu_int.sub hΔφ_int
-      have hΩ_int : IntegrableOn (fun x ↦ W x * piconeSecondRegR p ε u v x) Ω μ :=
-        hΩ_sub.congr (ae_of_all _ fun x ↦ (hWpic_eq x).symm)
-      exact hΩ_int.mono_set hK_sub
-    have h_err_lb : -(ε ^ p * C_v) ≤ ∫ x in K, W x * piconeSecondRegR p ε u v x ∂μ := by
-      have hint_lb : Integrable (fun x ↦ -(ε ^ p * err x)) (μ.restrict K) :=
+    let lb : E → ℝ := K.indicator fun x ↦ -(ε ^ p * err x)
+    have hlb_int : Integrable lb (μ.restrict Ω) := by
+      have h1 : Integrable (fun x ↦ -(ε ^ p * err x)) (μ.restrict K) :=
         (herr_int.const_mul (ε ^ p)).neg
-      have hae : ∀ᵐ x ∂(μ.restrict K),
-          -(ε ^ p * err x) ≤ W x * piconeSecondRegR p ε u v x := by
-        refine (ae_restrict_iff' hK_comp.measurableSet).mpr ?_
-        filter_upwards [(ae_restrict_iff' Ω.isOpen.measurableSet).mp hΔv] with x hΔvx hxK
-        have hxΩ : x ∈ (Ω : Set E) := hK_sub hxK
-        have hge := piconeSecondRegR_ge hp hε (u.contDiff.contDiffAt (x := x))
-          (hv.contDiffAt (Ω.isOpen.mem_nhds hxΩ)) (hv_pos x hxΩ) (hΔvx hxΩ)
-        have h1 : -(W x * (ε ^ p * |Δ v x| ^ (p - 1) * Δ (fun y ↦ v y ^ (-(p - 1))) x)) ≤
-            W x * piconeSecondRegR p ε u v x := by
-          have := mul_le_mul_of_nonneg_left hge (hW_nn x hxΩ)
-          linarith
+      have h2 : Integrable lb μ := (integrable_indicator_iff hK_comp.measurableSet).mpr h1
+      exact h2.mono_measure Measure.restrict_le_self
+    have hlb_eval : ∫ x in (Ω : Set E), lb x ∂μ = -(ε ^ p * C_v) := by
+      rw [setIntegral_indicator hK_comp.measurableSet, Set.inter_eq_right.mpr hK_sub,
+        integral_neg, integral_const_mul]
+    have hae : ∀ᵐ x ∂(μ.restrict Ω), lb x ≤ G x - Δ (φ : E → ℝ) x * q x := by
+      refine (ae_restrict_iff' Ω.isOpen.measurableSet).mpr ?_
+      filter_upwards [(ae_restrict_iff' Ω.isOpen.measurableSet).mp hΔv] with x hΔvx hxΩ
+      by_cases hxK : x ∈ K
+      · dsimp only [lb]
+        rw [Set.indicator_of_mem hxK]
+        have h1 := hG_lb ε hε x hxΩ (hΔvx hxΩ)
         have h2 : -(ε ^ p * err x) ≤
             -(W x * (ε ^ p * |Δ v x| ^ (p - 1) * Δ (fun y ↦ v y ^ (-(p - 1))) x)) := by
           have habs : W x * |Δ v x| ^ (p - 1) * Δ (fun y ↦ v y ^ (-(p - 1))) x ≤ err x := by
@@ -286,34 +268,25 @@ theorem rellich_bessel [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
           have hmul := mul_le_mul_of_nonneg_left habs (Real.rpow_nonneg hε.le p)
           linarith
         exact h2.trans h1
+      · dsimp only [lb]
+        rw [Set.indicator_of_notMem hxK]
+        have hΔφ0 : Δ (φ : E → ℝ) x = 0 := by
+          apply image_eq_zero_of_notMem_tsupport
+          intro h
+          exact hxK (tsupport_regMod_quot_subset p hε.le u v
+            (TauCeti.tsupport_laplacian_subset _ h))
+        rw [hΔφ0, zero_mul, sub_zero]
+        exact hG_nn x hxΩ
+    have h_err_lb : -(ε ^ p * C_v) ≤
+        ∫ x in (Ω : Set E), G x ∂μ - ∫ x in (Ω : Set E), (φ : E → ℝ) x * Δ q x ∂μ := by
       calc -(ε ^ p * C_v)
-          = ∫ x in K, -(ε ^ p * err x) ∂μ := by rw [integral_neg, integral_const_mul]
-        _ ≤ ∫ x in K, W x * piconeSecondRegR p ε u v x ∂μ :=
-            integral_mono_ae hint_lb hWpic_int_K hae
-    have hK_eq_Ω : ∫ x in K, W x * piconeSecondRegR p ε u v x ∂μ =
-        ∫ x in (Ω : Set E), W x * piconeSecondRegR p ε u v x ∂μ := by
-      have h1 : ∫ x in K, W x * piconeSecondRegR p ε u v x ∂μ =
-          ∫ x, W x * piconeSecondRegR p ε u v x ∂μ :=
-        setIntegral_eq_integral_of_forall_compl_eq_zero fun x hxK ↦ by
-          by_contra hne
-          exact hxK (hWpic_supp (Function.mem_support.mpr hne))
-      have h2 : ∫ x in (Ω : Set E), W x * piconeSecondRegR p ε u v x ∂μ =
-          ∫ x, W x * piconeSecondRegR p ε u v x ∂μ :=
-        setIntegral_eq_integral_of_forall_compl_eq_zero fun x hxΩ ↦ by
-          by_contra hne
-          exact hxΩ (hK_sub (hWpic_supp (Function.mem_support.mpr hne)))
-      rw [h1, h2]
-    have hΩ_split : ∫ x in (Ω : Set E), W x * piconeSecondRegR p ε u v x ∂μ =
-        ∫ x in (Ω : Set E), W x * ‖Δ (u : E → ℂ) x‖ ^ p ∂μ -
-          ∫ x in (Ω : Set E), (φ : E → ℝ) x * Δ q x ∂μ := by
-      calc ∫ x in (Ω : Set E), W x * piconeSecondRegR p ε u v x ∂μ
-          = ∫ x in (Ω : Set E), (W x * ‖Δ (u : E → ℂ) x‖ ^ p - Δ (φ : E → ℝ) x * q x) ∂μ :=
-            setIntegral_congr_fun Ω.isOpen.measurableSet fun x _ ↦ hWpic_eq x
-        _ = ∫ x in (Ω : Set E), W x * ‖Δ (u : E → ℂ) x‖ ^ p ∂μ -
-              ∫ x in (Ω : Set E), Δ (φ : E → ℝ) x * q x ∂μ :=
-            integral_sub hWΔu_int hΔφ_int
-        _ = ∫ x in (Ω : Set E), W x * ‖Δ (u : E → ℂ) x‖ ^ p ∂μ -
-              ∫ x in (Ω : Set E), (φ : E → ℝ) x * Δ q x ∂μ := by rw [hgreen]
+          = ∫ x in (Ω : Set E), lb x ∂μ := hlb_eval.symm
+        _ ≤ ∫ x in (Ω : Set E), (G x - Δ (φ : E → ℝ) x * q x) ∂μ :=
+            integral_mono_ae hlb_int (hG_int.sub hΔφ_int) hae
+        _ = ∫ x in (Ω : Set E), G x ∂μ - ∫ x in (Ω : Set E), Δ (φ : E → ℝ) x * q x ∂μ :=
+            integral_sub hG_int hΔφ_int
+        _ = ∫ x in (Ω : Set E), G x ∂μ - ∫ x in (Ω : Set E), (φ : E → ℝ) x * Δ q x ∂μ := by
+            rw [hgreen]
     have hφ_ge : ∫ x in (Ω : Set E), H x * ((regMod ε u x) ^ p - ε ^ p) ∂μ ≤
         ∫ x in (Ω : Set E), (φ : E → ℝ) x * Δ q x ∂μ := by
       have hHε_int : Integrable (fun x ↦ H x * ((regMod ε u x) ^ p - ε ^ p)) (μ.restrict Ω) := by
@@ -367,10 +340,10 @@ theorem rellich_bessel [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
         field_simp
       rw [hcalc]
       exact mul_le_mul_of_nonneg_left (hpde x hxΩ) hφ_nn
-    linarith [h_err_lb, hK_eq_Ω, hΩ_split, hφ_ge]
+    linarith [h_err_lb, hφ_ge]
   have hRHS_lim : Tendsto (fun k : ℕ ↦
-      ∫ x in (Ω : Set E), W x * ‖Δ (u : E → ℂ) x‖ ^ p ∂μ + ((1 : ℝ) / (k + 1 : ℝ)) ^ p * C_v)
-      atTop (𝓝 (∫ x in (Ω : Set E), W x * ‖Δ (u : E → ℂ) x‖ ^ p ∂μ)) := by
+      ∫ x in (Ω : Set E), G x ∂μ + ((1 : ℝ) / (k + 1 : ℝ)) ^ p * C_v)
+      atTop (𝓝 (∫ x in (Ω : Set E), G x ∂μ)) := by
     have hε0 : Tendsto (fun k : ℕ ↦ (1 : ℝ) / (k + 1 : ℝ)) atTop (𝓝 0) :=
       tendsto_one_div_add_atTop_nhds_zero_nat
     have hp_lim : Tendsto (fun k : ℕ ↦ ((1 : ℝ) / (k + 1 : ℝ)) ^ p) atTop (𝓝 0) := by
@@ -482,6 +455,205 @@ theorem rellich_bessel [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
       simpa [F] using tendsto_const_nhds.mul (hrp1.sub hrp2)
   exact le_of_tendsto_of_tendsto hLHS_lim hRHS_lim (Eventually.of_forall hstep)
 
+omit [FiniteDimensional ℝ E] in
+/-- Integrability of `H x * ‖u x‖ ^ p` on `Ω` for `H ∈ L^1_{loc}(Ω)` and `u : 𝓓^{2}(Ω, ℂ)`. -/
+private lemma integrable_H_mul_norm_rpow [BorelSpace E] {μ : Measure E}
+    {Ω : TopologicalSpace.Opens E} {H : E → ℝ} {p : ℝ} (hp : 1 < p)
+    (hH_loc : LocallyIntegrableOn H Ω μ) (u : 𝓓^{2}(Ω, ℂ)) :
+    Integrable (fun x ↦ H x * ‖u x‖ ^ p) (μ.restrict Ω) := by
+  let K : Set E := tsupport (u : E → ℂ)
+  have hK_comp : IsCompact K := u.hasCompactSupport.isCompact
+  have hK_sub : K ⊆ Ω := u.tsupport_subset
+  have hp0 : 0 ≤ p := zero_le_one.trans hp.le
+  have hH_K : IntegrableOn H K μ := (hH_loc.mono_set hK_sub).integrableOn_isCompact hK_comp
+  obtain ⟨M, hM⟩ := hK_comp.exists_bound_of_continuousOn
+    (u.contDiff.continuous.norm.rpow_const fun _ ↦ Or.inr hp0).continuousOn
+  have hK_mul : Integrable (fun x ↦ ‖u x‖ ^ p * H x) (μ.restrict K) :=
+    hH_K.bdd_mul (c := M)
+      (u.contDiff.continuous.norm.rpow_const fun _ ↦ Or.inr hp0).aestronglyMeasurable
+      (ae_restrict_of_forall_mem hK_comp.measurableSet hM)
+  have hK_int : Integrable (fun x ↦ H x * ‖u x‖ ^ p) (μ.restrict K) := by
+    simpa only [mul_comm] using hK_mul
+  have hsupp : Function.support (fun x ↦ H x * ‖u x‖ ^ p) ⊆ K := by
+    intro x hx
+    rw [Function.mem_support, ne_eq] at hx
+    by_contra hxK
+    have hu0 : u x = 0 := image_eq_zero_of_notMem_tsupport hxK
+    exact hx (by simp [hu0, Real.zero_rpow (zero_lt_one.trans hp).ne'])
+  exact integrable_restrict_of_support_subset hK_sub hK_comp.measurableSet hsupp hK_int
+
+/-- **Theorem 3.1 (Weighted `L^p` Rellich inequality with Bessel pair `(W, H)`)**.
+If `1 < p`, `W` is continuous and nonnegative on `Ω`, `H ∈ L^1_{loc}(Ω)` is nonnegative on `Ω`,
+`v ∈ C^2(Ω)` is positive with `-Δ v > 0` a.e. in `Ω`, and `W |Δ v|^{p-2} Δ v ∈ C^2(Ω)` satisfies
+`Δ (W |Δ v|^{p-2} Δ v) ≥ H v^{p-1}` on `Ω`, then for all `u ∈ C^2_0(Ω, ℂ)` (`u : 𝓓^{2}(Ω, ℂ)`),
+`∫ x in Ω, H x * ‖u x‖ ^ p ∂μ ≤ ∫ x in Ω, W x * ‖Δ u x‖ ^ p ∂μ`. -/
+theorem rellich_bessel [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
+    {Ω : TopologicalSpace.Opens E} {W H v : E → ℝ} {p : ℝ} (hp : 1 < p)
+    (hW_cont : ContinuousOn W Ω) (hW_nn : ∀ x ∈ Ω, 0 ≤ W x)
+    (hH_loc : LocallyIntegrableOn H Ω μ) (hH_nn : ∀ x ∈ Ω, 0 ≤ H x)
+    (hv : ContDiffOn ℝ 2 v Ω) (hv_pos : ∀ x ∈ Ω, 0 < v x)
+    (hΔv : ∀ᵐ x ∂(μ.restrict Ω), Δ v x < 0)
+    (hq_cd : ContDiffOn ℝ 2 (fun y ↦ W y * |Δ v y| ^ (p - 2) * Δ v y) Ω)
+    (hpde : ∀ x ∈ Ω, H x * v x ^ (p - 1) ≤ Δ (fun y ↦ W y * |Δ v y| ^ (p - 2) * Δ v y) x)
+    (u : 𝓓^{2}(Ω, ℂ)) :
+    ∫ x in (Ω : Set E), H x * ‖u x‖ ^ p ∂μ ≤
+      ∫ x in (Ω : Set E), W x * ‖Δ (u : E → ℂ) x‖ ^ p ∂μ := by
+  let K : Set E := tsupport (u : E → ℂ)
+  have hK_comp : IsCompact K := u.hasCompactSupport.isCompact
+  have hK_sub : K ⊆ Ω := u.tsupport_subset
+  have hp0 : 0 ≤ p := zero_le_one.trans hp.le
+  have hWΔu_int : Integrable (fun x ↦ W x * ‖Δ (u : E → ℂ) x‖ ^ p) (μ.restrict Ω) := by
+    have hcont : ContinuousOn (fun x ↦ W x * ‖Δ (u : E → ℂ) x‖ ^ p) K :=
+      (hW_cont.mono hK_sub).mul
+        (u.contDiff.continuous_laplacian.norm.rpow_const fun _ ↦ Or.inr hp0).continuousOn
+    have hsupp : Function.support (fun x ↦ W x * ‖Δ (u : E → ℂ) x‖ ^ p) ⊆ K := by
+      intro x hx
+      rw [Function.mem_support, ne_eq] at hx
+      by_contra hxK
+      have hΔ0 : Δ (u : E → ℂ) x = 0 :=
+        image_eq_zero_of_notMem_tsupport fun h ↦ hxK (TauCeti.tsupport_laplacian_subset _ h)
+      apply hx
+      simp [hΔ0, Real.zero_rpow (zero_lt_one.trans hp).ne']
+    exact integrable_restrict_of_support_subset hK_sub hK_comp.measurableSet hsupp
+      (hcont.integrableOn_compact hK_comp)
+  refine rellich_bessel_of_bound hp hW_cont hH_loc hH_nn hv hv_pos hΔv hq_cd hpde u
+    hWΔu_int (fun x hx ↦ mul_nonneg (hW_nn x hx) (Real.rpow_nonneg (norm_nonneg _) _))
+    fun ε hε x hxΩ hΔvx ↦ ?_
+  have hge := piconeSecondRegR_ge hp hε (u.contDiff.contDiffAt (x := x))
+    (hv.contDiffAt (Ω.isOpen.mem_nhds hxΩ)) (hv_pos x hxΩ) hΔvx
+  have hmul := mul_le_mul_of_nonneg_left hge (hW_nn x hxΩ)
+  rw [piconeSecondRegR_apply] at hmul
+  linarith
+
+/-- **Theorem 3.1 (Literal `|Δ |u||^p` formulation via extended Lebesgue integral `∫⁻`)**:
+valid unconditionally for all complex-valued `u ∈ C^2_0(Ω)` (`u : 𝓓^{2}(Ω, ℂ)`) without
+requiring `‖u‖` to be `C^2` or `W * |Δ |u||^p` to be integrable. -/
+theorem rellich_bessel_lintegral [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
+    {Ω : TopologicalSpace.Opens E} {W H v : E → ℝ} {p : ℝ} (hp : 1 < p)
+    (hW_cont : ContinuousOn W Ω) (hW_nn : ∀ x ∈ Ω, 0 ≤ W x)
+    (hH_loc : LocallyIntegrableOn H Ω μ) (hH_nn : ∀ x ∈ Ω, 0 ≤ H x)
+    (hv : ContDiffOn ℝ 2 v Ω) (hv_pos : ∀ x ∈ Ω, 0 < v x)
+    (hΔv : ∀ᵐ x ∂(μ.restrict Ω), Δ v x < 0)
+    (hq_cd : ContDiffOn ℝ 2 (fun y ↦ W y * |Δ v y| ^ (p - 2) * Δ v y) Ω)
+    (hpde : ∀ x ∈ Ω, H x * v x ^ (p - 1) ≤ Δ (fun y ↦ W y * |Δ v y| ^ (p - 2) * Δ v y) x)
+    (u : 𝓓^{2}(Ω, ℂ)) :
+    ∫⁻ x in (Ω : Set E), ENNReal.ofReal (H x * ‖u x‖ ^ p) ∂μ ≤
+      ∫⁻ x in (Ω : Set E), ENNReal.ofReal (W x * |Δ (fun y ↦ ‖u y‖) x| ^ p) ∂μ := by
+  classical
+  have hp0 : 0 ≤ p := zero_le_one.trans hp.le
+  let g : E → ℝ := fun x ↦ if u x ≠ 0 then W x * |Δ (fun y ↦ ‖u y‖) x| ^ p else 0
+  have hg_nn : ∀ x ∈ Ω, 0 ≤ g x := fun x hx ↦ by
+    dsimp [g]
+    split_ifs
+    · exact le_rfl
+    · exact mul_nonneg (hW_nn x hx) (Real.rpow_nonneg (abs_nonneg _) _)
+  have hg_le_rhs :
+      ∫⁻ x in (Ω : Set E), ENNReal.ofReal (g x) ∂μ ≤
+        ∫⁻ x in (Ω : Set E), ENNReal.ofReal (W x * |Δ (fun y ↦ ‖u y‖) x| ^ p) ∂μ := by
+    refine lintegral_mono_ae ?_
+    refine (ae_restrict_iff' Ω.isOpen.measurableSet).mpr (ae_of_all _ fun x hx ↦ ?_)
+    refine ENNReal.ofReal_le_ofReal ?_
+    dsimp [g]
+    split_ifs
+    · exact mul_nonneg (hW_nn x hx) (Real.rpow_nonneg (abs_nonneg _) _)
+    · exact le_rfl
+  by_cases htop : ∫⁻ x in (Ω : Set E), ENNReal.ofReal (g x) ∂μ = ⊤
+  · exact le_trans le_top (htop.symm.trans_le hg_le_rhs)
+  · have hg_meas : AEStronglyMeasurable g (μ.restrict Ω) := by
+      let U : Set E := {x | u x ≠ 0}
+      have hU_open : IsOpen U := isOpen_ne_fun u.contDiff.continuous continuous_const
+      have hΩU_open : IsOpen ((Ω : Set E) ∩ U) := Ω.isOpen.inter hU_open
+      have hnorm_cd : ContDiffOn ℝ 2 (fun y ↦ ‖u y‖) ((Ω : Set E) ∩ U) := by
+        rw [hΩU_open.contDiffOn_iff]
+        intro x hx
+        have hnsq : ContDiffAt ℝ 2 (fun y ↦ ‖u y‖ ^ 2) x := u.contDiff.contDiffAt.norm_sq ℝ
+        have hsqrt : ContDiffAt ℝ 2 (fun y ↦ Real.sqrt (‖u y‖ ^ 2)) x :=
+          hnsq.sqrt (sq_pos_of_pos (norm_pos_iff.mpr hx.2)).ne'
+        refine hsqrt.congr_of_eventuallyEq (Eventually.of_forall fun y ↦ ?_)
+        exact (Real.sqrt_sq (norm_nonneg (u y))).symm
+      have hf_cont : ContinuousOn (fun x ↦ W x * |Δ (fun y ↦ ‖u y‖) x| ^ p) ((Ω : Set E) ∩ U) :=
+        (hW_cont.mono Set.inter_subset_left).mul
+          ((hnorm_cd.continuousOn_laplacian hΩU_open).abs.rpow_const fun _ _ ↦ Or.inr hp0)
+      have hind_meas : AEStronglyMeasurable
+          (((Ω : Set E) ∩ U).indicator fun x ↦ W x * |Δ (fun y ↦ ‖u y‖) x| ^ p)
+          (μ.restrict Ω) := by
+        rw [aestronglyMeasurable_indicator_iff hΩU_open.measurableSet,
+          Measure.restrict_restrict hΩU_open.measurableSet,
+          Set.inter_eq_left.mpr Set.inter_subset_left]
+        exact hf_cont.aestronglyMeasurable hΩU_open.measurableSet
+      refine hind_meas.congr ?_
+      refine (ae_restrict_iff' Ω.isOpen.measurableSet).mpr (ae_of_all _ fun x hx ↦ ?_)
+      by_cases hux : u x ≠ 0
+      · have hxmem : x ∈ (Ω : Set E) ∩ U := ⟨hx, hux⟩
+        simp [g, hxmem, hux]
+      · have hxnmem : x ∉ (Ω : Set E) ∩ U := fun h ↦ hux h.2
+        simp [g, hxnmem, hux]
+    have hg_fin : HasFiniteIntegral g (μ.restrict Ω) := by
+      rw [HasFiniteIntegral]
+      have hcongr : ∫⁻ x in (Ω : Set E), ‖g x‖ₑ ∂μ =
+          ∫⁻ x in (Ω : Set E), ENNReal.ofReal (g x) ∂μ := by
+        refine lintegral_congr_ae ?_
+        refine (ae_restrict_iff' Ω.isOpen.measurableSet).mpr (ae_of_all _ fun x hx ↦ ?_)
+        exact Real.eNorm_eq_ofReal (hg_nn x hx)
+      rw [hcongr]
+      exact lt_top_iff_ne_top.mpr htop
+    have hg_int : Integrable g (μ.restrict Ω) := ⟨hg_meas, hg_fin⟩
+    have hineq : ∫ x in (Ω : Set E), H x * ‖u x‖ ^ p ∂μ ≤ ∫ x in (Ω : Set E), g x ∂μ := by
+      refine rellich_bessel_of_bound hp hW_cont hH_loc hH_nn hv hv_pos hΔv hq_cd hpde u
+        hg_int hg_nn fun ε hε x hxΩ hΔvx ↦ ?_
+      have hge := piconeSecondRegAbs_ge hp hε (u.contDiff.contDiffAt (x := x))
+        (hv.contDiffAt (Ω.isOpen.mem_nhds hxΩ)) (hv_pos x hxΩ) hΔvx
+      have hmul := mul_le_mul_of_nonneg_left hge (hW_nn x hxΩ)
+      have hWg : W x * (if u x ≠ 0 then |Δ (fun y ↦ ‖u y‖) x| ^ p else 0) = g x := by
+        dsimp [g]
+        split_ifs <;> ring
+      linarith
+    have hLHS_int := integrable_H_mul_norm_rpow hp hH_loc u
+    calc ∫⁻ x in (Ω : Set E), ENNReal.ofReal (H x * ‖u x‖ ^ p) ∂μ
+        = ENNReal.ofReal (∫ x in (Ω : Set E), H x * ‖u x‖ ^ p ∂μ) :=
+          (ofReal_integral_eq_lintegral_ofReal hLHS_int
+            (ae_restrict_of_forall_mem Ω.isOpen.measurableSet fun x hx ↦
+              mul_nonneg (hH_nn x hx) (Real.rpow_nonneg (norm_nonneg _) _))).symm
+      _ ≤ ENNReal.ofReal (∫ x in (Ω : Set E), g x ∂μ) :=
+          ENNReal.ofReal_le_ofReal hineq
+      _ = ∫⁻ x in (Ω : Set E), ENNReal.ofReal (g x) ∂μ :=
+          ofReal_integral_eq_lintegral_ofReal hg_int
+            (ae_restrict_of_forall_mem Ω.isOpen.measurableSet hg_nn)
+      _ ≤ ∫⁻ x in (Ω : Set E), ENNReal.ofReal (W x * |Δ (fun y ↦ ‖u y‖) x| ^ p) ∂μ :=
+          hg_le_rhs
+
+/-- Bochner-integral `|Δ |u||^p` formulation of Theorem 3.1 requiring only integrability of the
+right-hand side (without assuming `‖u‖` is `C^2` on `Ω`). -/
+theorem rellich_bessel_abs_of_integrableOn [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
+    {Ω : TopologicalSpace.Opens E} {W H v : E → ℝ} {p : ℝ} (hp : 1 < p)
+    (hW_cont : ContinuousOn W Ω) (hW_nn : ∀ x ∈ Ω, 0 ≤ W x)
+    (hH_loc : LocallyIntegrableOn H Ω μ) (hH_nn : ∀ x ∈ Ω, 0 ≤ H x)
+    (hv : ContDiffOn ℝ 2 v Ω) (hv_pos : ∀ x ∈ Ω, 0 < v x)
+    (hΔv : ∀ᵐ x ∂(μ.restrict Ω), Δ v x < 0)
+    (hq_cd : ContDiffOn ℝ 2 (fun y ↦ W y * |Δ v y| ^ (p - 2) * Δ v y) Ω)
+    (hpde : ∀ x ∈ Ω, H x * v x ^ (p - 1) ≤ Δ (fun y ↦ W y * |Δ v y| ^ (p - 2) * Δ v y) x)
+    (u : 𝓓^{2}(Ω, ℂ))
+    (hint : IntegrableOn (fun x ↦ W x * |Δ (fun y ↦ ‖u y‖) x| ^ p) Ω μ) :
+    ∫ x in (Ω : Set E), H x * ‖u x‖ ^ p ∂μ ≤
+      ∫ x in (Ω : Set E), W x * |Δ (fun y ↦ ‖u y‖) x| ^ p ∂μ := by
+  have hlin := rellich_bessel_lintegral hp hW_cont hW_nn hH_loc hH_nn hv hv_pos hΔv hq_cd hpde u
+  have hLHS_int := integrable_H_mul_norm_rpow hp hH_loc u
+  have hL_eq : ∫⁻ x in (Ω : Set E), ENNReal.ofReal (H x * ‖u x‖ ^ p) ∂μ =
+      ENNReal.ofReal (∫ x in (Ω : Set E), H x * ‖u x‖ ^ p ∂μ) :=
+    (ofReal_integral_eq_lintegral_ofReal hLHS_int
+      (ae_restrict_of_forall_mem Ω.isOpen.measurableSet fun x hx ↦
+        mul_nonneg (hH_nn x hx) (Real.rpow_nonneg (norm_nonneg _) _))).symm
+  have hR_eq : ∫⁻ x in (Ω : Set E), ENNReal.ofReal (W x * |Δ (fun y ↦ ‖u y‖) x| ^ p) ∂μ =
+      ENNReal.ofReal (∫ x in (Ω : Set E), W x * |Δ (fun y ↦ ‖u y‖) x| ^ p ∂μ) :=
+    (ofReal_integral_eq_lintegral_ofReal hint
+      (ae_restrict_of_forall_mem Ω.isOpen.measurableSet fun x hx ↦
+        mul_nonneg (hW_nn x hx) (Real.rpow_nonneg (abs_nonneg _) _))).symm
+  rw [hL_eq, hR_eq] at hlin
+  have hR_nn : 0 ≤ ∫ x in (Ω : Set E), W x * |Δ (fun y ↦ ‖u y‖) x| ^ p ∂μ :=
+    setIntegral_nonneg Ω.isOpen.measurableSet fun x hx ↦
+      mul_nonneg (hW_nn x hx) (Real.rpow_nonneg (abs_nonneg _) _)
+  exact (ENNReal.ofReal_le_ofReal_iff hR_nn).mp hlin
+
 /-- Companion `|Δ |u||^p` formulation of Theorem 3.1 when `y ↦ ‖u y‖` is `C^2`
 on `Ω` (in particular for nonnegative real-valued `u ∈ C^2_0(Ω)`). -/
 theorem rellich_bessel_abs [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
@@ -531,6 +703,18 @@ theorem rellich_bessel_abs [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   rw [hLHS, hRHS] at hres
   exact hres
 
+omit [MeasurableSpace E] in
+/-- Reduction of `p = 2` hypotheses (`W * Δ v`, `H * v`) to the general-`p` form. -/
+private lemma rellich_bessel_sq_hyp {Ω : TopologicalSpace.Opens E} {W H v : E → ℝ}
+    (hq_cd : ContDiffOn ℝ 2 (fun y ↦ W y * Δ v y) Ω)
+    (hpde : ∀ x ∈ Ω, H x * v x ≤ Δ (fun y ↦ W y * Δ v y) x) :
+    ContDiffOn ℝ 2 (fun y ↦ W y * |Δ v y| ^ ((2 : ℝ) - 2) * Δ v y) Ω ∧
+      ∀ x ∈ Ω, H x * v x ^ ((2 : ℝ) - 1) ≤
+        Δ (fun y ↦ W y * |Δ v y| ^ ((2 : ℝ) - 2) * Δ v y) x :=
+  ⟨by simpa [sub_self, Real.rpow_zero] using hq_cd, fun x hx ↦ by
+    simpa [show (2 : ℝ) - 1 = 1 by norm_num, Real.rpow_one, sub_self, Real.rpow_zero] using
+      hpde x hx⟩
+
 /-- **Corollary 3.2 (`p = 2` weighted Rellich inequality with Bessel pair
 `(W, H)`)**. -/
 theorem rellich_bessel_sq [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
@@ -544,15 +728,63 @@ theorem rellich_bessel_sq [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
     (u : 𝓓^{2}(Ω, ℂ)) :
     ∫ x in (Ω : Set E), H x * ‖u x‖ ^ 2 ∂μ ≤
       ∫ x in (Ω : Set E), W x * ‖Δ (u : E → ℂ) x‖ ^ 2 ∂μ := by
-  have hp : (1 : ℝ) < 2 := by norm_num
-  have hq_cd' : ContDiffOn ℝ 2 (fun y ↦ W y * |Δ v y| ^ ((2 : ℝ) - 2) * Δ v y) Ω := by
-    simpa [sub_self, Real.rpow_zero] using hq_cd
-  have hpde' : ∀ x ∈ Ω, H x * v x ^ ((2 : ℝ) - 1) ≤
-      Δ (fun y ↦ W y * |Δ v y| ^ ((2 : ℝ) - 2) * Δ v y) x := by
-    intro x hx
-    simpa [show (2 : ℝ) - 1 = 1 by norm_num, Real.rpow_one, sub_self, Real.rpow_zero] using
-      hpde x hx
-  simpa using rellich_bessel hp hW_cont hW_nn hH_loc hH_nn hv hv_pos hΔv hq_cd' hpde' u
+  obtain ⟨hq_cd', hpde'⟩ := rellich_bessel_sq_hyp hq_cd hpde
+  simpa using rellich_bessel (by norm_num : (1 : ℝ) < 2) hW_cont hW_nn hH_loc hH_nn hv hv_pos
+    hΔv hq_cd' hpde' u
+
+/-- **Corollary 3.2 (Literal `|Δ |u||^2` formulation via extended Lebesgue integral `∫⁻`)**:
+valid unconditionally for all complex-valued `u ∈ C^2_0(Ω)` (`u : 𝓓^{2}(Ω, ℂ)`). -/
+theorem rellich_bessel_sq_lintegral [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
+    {Ω : TopologicalSpace.Opens E} {W H v : E → ℝ}
+    (hW_cont : ContinuousOn W Ω) (hW_nn : ∀ x ∈ Ω, 0 ≤ W x)
+    (hH_loc : LocallyIntegrableOn H Ω μ) (hH_nn : ∀ x ∈ Ω, 0 ≤ H x)
+    (hv : ContDiffOn ℝ 2 v Ω) (hv_pos : ∀ x ∈ Ω, 0 < v x)
+    (hΔv : ∀ᵐ x ∂(μ.restrict Ω), Δ v x < 0)
+    (hq_cd : ContDiffOn ℝ 2 (fun y ↦ W y * Δ v y) Ω)
+    (hpde : ∀ x ∈ Ω, H x * v x ≤ Δ (fun y ↦ W y * Δ v y) x)
+    (u : 𝓓^{2}(Ω, ℂ)) :
+    ∫⁻ x in (Ω : Set E), ENNReal.ofReal (H x * ‖u x‖ ^ 2) ∂μ ≤
+      ∫⁻ x in (Ω : Set E), ENNReal.ofReal (W x * |Δ (fun y ↦ ‖u y‖) x| ^ 2) ∂μ := by
+  obtain ⟨hq_cd', hpde'⟩ := rellich_bessel_sq_hyp hq_cd hpde
+  simpa using rellich_bessel_lintegral (by norm_num : (1 : ℝ) < 2) hW_cont hW_nn hH_loc hH_nn hv
+    hv_pos hΔv hq_cd' hpde' u
+
+/-- Bochner-integral `|Δ |u||^2` formulation of Corollary 3.2 requiring only integrability of the
+right-hand side (without assuming `‖u‖` is `C^2` on `Ω`). -/
+theorem rellich_bessel_sq_abs_of_integrableOn [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
+    {Ω : TopologicalSpace.Opens E} {W H v : E → ℝ}
+    (hW_cont : ContinuousOn W Ω) (hW_nn : ∀ x ∈ Ω, 0 ≤ W x)
+    (hH_loc : LocallyIntegrableOn H Ω μ) (hH_nn : ∀ x ∈ Ω, 0 ≤ H x)
+    (hv : ContDiffOn ℝ 2 v Ω) (hv_pos : ∀ x ∈ Ω, 0 < v x)
+    (hΔv : ∀ᵐ x ∂(μ.restrict Ω), Δ v x < 0)
+    (hq_cd : ContDiffOn ℝ 2 (fun y ↦ W y * Δ v y) Ω)
+    (hpde : ∀ x ∈ Ω, H x * v x ≤ Δ (fun y ↦ W y * Δ v y) x)
+    (u : 𝓓^{2}(Ω, ℂ))
+    (hint : IntegrableOn (fun x ↦ W x * |Δ (fun y ↦ ‖u y‖) x| ^ 2) Ω μ) :
+    ∫ x in (Ω : Set E), H x * ‖u x‖ ^ 2 ∂μ ≤
+      ∫ x in (Ω : Set E), W x * |Δ (fun y ↦ ‖u y‖) x| ^ 2 ∂μ := by
+  obtain ⟨hq_cd', hpde'⟩ := rellich_bessel_sq_hyp hq_cd hpde
+  have hint' : IntegrableOn (fun x ↦ W x * |Δ (fun y ↦ ‖u y‖) x| ^ (2 : ℝ)) Ω μ := by
+    simpa only [Real.rpow_two] using hint
+  simpa only [Real.rpow_two] using
+    rellich_bessel_abs_of_integrableOn (by norm_num : (1 : ℝ) < 2) hW_cont hW_nn hH_loc hH_nn hv
+      hv_pos hΔv hq_cd' hpde' u hint'
+
+/-- Companion `|Δ |u||^2` formulation of Corollary 3.2 when `y ↦ ‖u y‖` is `C^2` on `Ω`. -/
+theorem rellich_bessel_sq_abs [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
+    {Ω : TopologicalSpace.Opens E} {W H v : E → ℝ}
+    (hW_cont : ContinuousOn W Ω) (hW_nn : ∀ x ∈ Ω, 0 ≤ W x)
+    (hH_loc : LocallyIntegrableOn H Ω μ) (hH_nn : ∀ x ∈ Ω, 0 ≤ H x)
+    (hv : ContDiffOn ℝ 2 v Ω) (hv_pos : ∀ x ∈ Ω, 0 < v x)
+    (hΔv : ∀ᵐ x ∂(μ.restrict Ω), Δ v x < 0)
+    (hq_cd : ContDiffOn ℝ 2 (fun y ↦ W y * Δ v y) Ω)
+    (hpde : ∀ x ∈ Ω, H x * v x ≤ Δ (fun y ↦ W y * Δ v y) x)
+    (u : 𝓓^{2}(Ω, ℂ)) (hnorm_cd : ContDiffOn ℝ 2 (fun y ↦ ‖u y‖) Ω) :
+    ∫ x in (Ω : Set E), H x * ‖u x‖ ^ 2 ∂μ ≤
+      ∫ x in (Ω : Set E), W x * |Δ (fun y ↦ ‖u y‖) x| ^ 2 ∂μ := by
+  obtain ⟨hq_cd', hpde'⟩ := rellich_bessel_sq_hyp hq_cd hpde
+  simpa using rellich_bessel_abs (by norm_num : (1 : ℝ) < 2) hW_cont hW_nn hH_loc hH_nn hv hv_pos
+    hΔv hq_cd' hpde' u hnorm_cd
 
 end RellichBessel
 
@@ -629,7 +861,7 @@ private theorem laplacian_norm_rpow {β : ℝ} {x : E} (hx : x ≠ 0) :
 
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Corollary 3.5 (Mitidieri weighted `L^p` Rellich inequality (3.8))**.
+/-- **Corollary 3.5 (Mitidieri weighted `L^p` Rellich inequality (3.9))**.
 For `dim E ≥ 3`, `1 < p`, `2 - dim E / p < γ < dim E * (p - 1) / p`, and all
 `u ∈ C^2_0(E \ {0}, ℂ)`: `((dim E / p - 2 + γ) ^ p * (dim E * (p - 1) / p - γ) ^ p) *`
 `∫ x, ‖x‖ ^ ((γ - 2) * p) * ‖u x‖ ^ p ∂μ ≤ ∫ x, ‖x‖ ^ (γ * p) * ‖Δ u x‖ ^ p ∂μ`. -/
@@ -760,7 +992,7 @@ theorem rellich_mitidieri {p γ : ℝ} (_hn : 3 ≤ Module.finrank ℝ E) (hp : 
   rw [hL, hR] at hineq
   exact hineq
 
-/-- **Corollary 3.5 (Okazawa unweighted `L^p` Rellich inequality (3.9))**.
+/-- **Corollary 3.5 (Okazawa unweighted `L^p` Rellich inequality (3.10))**.
 For `dim E ≥ 3`, `1 < p < dim E / 2`, and all `u ∈ C^2_0(E \ {0}, ℂ)`,
 `((dim E / p - 2) ^ p * (dim E * (p - 1) / p) ^ p) * ∫ x, ‖x‖ ^ (-2 * p) * ‖u x‖ ^ p ∂μ ≤`
 `∫ x, ‖Δ u x‖ ^ p ∂μ`. -/
@@ -798,6 +1030,188 @@ theorem rellich_classical (hn : 5 ≤ Module.finrank ℝ E) (u : 𝓓^{2}(complZ
   have hpow : ∀ x : E, ‖x‖ ^ (-2 * (2 : ℝ)) = ‖x‖ ^ (-4 : ℝ) := fun x ↦ by norm_num
   rw [hconst] at h
   simpa only [hpow, Real.rpow_two] using h
+
+/-- **Classical `L^2` Rellich inequality (Corollary 3.4, literal `|Δ |u||^2` formulation via
+extended Lebesgue integral `∫⁻`)**: valid unconditionally for all `u ∈ C^2_0(E \ {0}, ℂ)` with
+`dim E ≥ 5`, without requiring `‖u‖` to be `C^2` or `|Δ |u||^2` to be integrable. -/
+theorem rellich_classical_lintegral (hn : 5 ≤ Module.finrank ℝ E)
+    (u : 𝓓^{2}(complZero E, ℂ)) :
+    ENNReal.ofReal ((Module.finrank ℝ E : ℝ) ^ 2 * ((Module.finrank ℝ E : ℝ) - 4) ^ 2 / 16) *
+        ∫⁻ x, ENNReal.ofReal (‖x‖ ^ (-4 : ℝ) * ‖u x‖ ^ 2) ∂μ ≤
+      ∫⁻ x, ENNReal.ofReal (|Δ (fun y ↦ ‖u y‖) x| ^ 2) ∂μ := by
+  let n : ℝ := (Module.finrank ℝ E : ℝ)
+  have hn5 : (5 : ℝ) ≤ n := by dsimp [n]; exact_mod_cast hn
+  let C : ℝ := n ^ 2 * (n - 4) ^ 2 / 16
+  have hC_nn : 0 ≤ C := by positivity
+  let β : ℝ := -(n - 4) / 2
+  let v : E → ℝ := fun x ↦ ‖x‖ ^ β
+  let H : E → ℝ := fun x ↦ C * ‖x‖ ^ (-4 : ℝ)
+  have hv_cd : ContDiffOn ℝ 2 v (complZero E) := contDiffOn_norm_rpow_complZero β
+  have hv_pos : ∀ x ∈ complZero E, 0 < v x := fun x hx ↦
+    Real.rpow_pos_of_pos (norm_pos_iff.mpr hx) _
+  have hΔv_eq : ∀ x ∈ complZero E, Δ v x = -(n * (n - 4) / 4) * ‖x‖ ^ (β - 2) := fun x hx ↦ by
+    rw [laplacian_norm_rpow hx]
+    have hcoeff : β * (β + n - 2) = -(n * (n - 4) / 4) := by dsimp [β]; ring
+    rw [hcoeff]
+  have hΔv_lt : ∀ᵐ x ∂(μ.restrict (complZero E)), Δ v x < 0 := by
+    refine (ae_restrict_iff' (complZero E).isOpen.measurableSet).mpr (ae_of_all _ fun x hx ↦ ?_)
+    rw [hΔv_eq x hx]
+    have h1 : 0 < n * (n - 4) / 4 := by nlinarith
+    have h2 : 0 < ‖x‖ ^ (β - 2) := Real.rpow_pos_of_pos (norm_pos_iff.mpr hx) _
+    nlinarith
+  have hq_eq : EqOn (fun y ↦ (1 : ℝ) * Δ v y)
+      (fun y ↦ -(n * (n - 4) / 4) * ‖y‖ ^ (β - 2)) (complZero E) := fun y hy ↦ by
+    simp [hΔv_eq y hy]
+  have hq_cd : ContDiffOn ℝ 2 (fun y ↦ (1 : ℝ) * Δ v y) (complZero E) :=
+    (contDiffOn_const.mul (contDiffOn_norm_rpow_complZero (β - 2))).congr hq_eq
+  have hpde : ∀ x ∈ complZero E, H x * v x ≤ Δ (fun y ↦ (1 : ℝ) * Δ v y) x := fun x hx ↦ by
+    have hnear : (fun y ↦ (1 : ℝ) * Δ v y) =ᶠ[𝓝 x]
+        fun y ↦ -(n * (n - 4) / 4) * ‖y‖ ^ (β - 2) :=
+      Eventually.mono ((complZero E).isOpen.mem_nhds hx) fun y hy ↦ hq_eq hy
+    rw [(laplacian_congr_nhds hnear).eq_of_nhds]
+    have hcd_at : ContDiffAt ℝ 2 (fun y : E ↦ ‖y‖ ^ (β - 2)) x :=
+      (contDiffOn_norm_rpow_complZero (β - 2)).contDiffAt ((complZero E).isOpen.mem_nhds hx)
+    change _ ≤ Δ ((-(n * (n - 4) / 4)) • fun y : E ↦ ‖y‖ ^ (β - 2)) x
+    rw [laplacian_smul (𝕜 := ℝ) (-(n * (n - 4) / 4)) hcd_at, smul_eq_mul, laplacian_norm_rpow hx]
+    have hcoeff : -(n * (n - 4) / 4) * ((β - 2) * (β - 2 + n - 2)) = C := by
+      dsimp [β, C]; ring
+    have hexp : ‖x‖ ^ (-4 : ℝ) * ‖x‖ ^ β = ‖x‖ ^ (β - 2 - 2) := by
+      rw [← Real.rpow_add (norm_pos_iff.mpr hx)]
+      congr 1; ring
+    dsimp [H, v]
+    rw [mul_assoc, hexp, ← mul_assoc, hcoeff]
+  have hH_loc : LocallyIntegrableOn H (complZero E) μ :=
+    ((continuousOn_const.mul ((continuous_norm.continuousOn.rpow_const fun x hx ↦
+      Or.inl (norm_pos_iff.mpr hx).ne'))).locallyIntegrableOn (complZero E).isOpen.measurableSet)
+  have hH_nn : ∀ x ∈ complZero E, 0 ≤ H x := fun x _ ↦
+    mul_nonneg hC_nn (Real.rpow_nonneg (norm_nonneg _) _)
+  have hineq := rellich_bessel_sq_lintegral (μ := μ) (Ω := complZero E)
+    (W := fun _ ↦ 1) (H := H) (v := v) continuousOn_const (fun _ _ ↦ zero_le_one)
+    hH_loc hH_nn hv_cd hv_pos hΔv_lt hq_cd hpde u
+  have hL_ind :
+      ∫⁻ x in (complZero E : Set E), ENNReal.ofReal (H x * ‖u x‖ ^ 2) ∂μ =
+        ENNReal.ofReal C * ∫⁻ x, ENNReal.ofReal (‖x‖ ^ (-4 : ℝ) * ‖u x‖ ^ 2) ∂μ := by
+    have hmul_eq : ∀ x : E,
+        ENNReal.ofReal (H x * ‖u x‖ ^ 2) =
+          ENNReal.ofReal C * ENNReal.ofReal (‖x‖ ^ (-4 : ℝ) * ‖u x‖ ^ 2) := fun x ↦ by
+      dsimp [H]
+      rw [mul_assoc, ENNReal.ofReal_mul hC_nn]
+    simp_rw [hmul_eq]
+    rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    congr 1
+    rw [← lintegral_indicator (complZero E).isOpen.measurableSet]
+    refine lintegral_congr fun x ↦ ?_
+    by_cases hx : x ∈ complZero E
+    · simp [Set.indicator_of_mem hx]
+    · have hnx : x ∉ tsupport (u : E → ℂ) := fun h ↦ hx (u.tsupport_subset h)
+      have hu0 : (u : E → ℂ) x = 0 := image_eq_zero_of_notMem_tsupport hnx
+      simp [Set.indicator_of_notMem hx, hu0]
+  have hR_ind :
+      ∫⁻ x in (complZero E : Set E), ENNReal.ofReal ((1 : ℝ) * |Δ (fun y ↦ ‖u y‖) x| ^ 2) ∂μ =
+        ∫⁻ x, ENNReal.ofReal (|Δ (fun y ↦ ‖u y‖) x| ^ 2) ∂μ := by
+    simp_rw [one_mul]
+    rw [← lintegral_indicator (complZero E).isOpen.measurableSet]
+    refine lintegral_congr fun x ↦ ?_
+    by_cases hx : x ∈ complZero E
+    · simp [Set.indicator_of_mem hx]
+    · have hnx : x ∈ (tsupport (u : E → ℂ))ᶜ := fun h ↦ hx (u.tsupport_subset h)
+      have heq_norm : (fun y ↦ ‖u y‖) =ᶠ[𝓝 x] 0 := by
+        filter_upwards [(isClosed_tsupport (u : E → ℂ)).isOpen_compl.mem_nhds hnx] with y hy
+        simp [image_eq_zero_of_notMem_tsupport hy]
+      have hΔ0 : Δ (fun y ↦ ‖u y‖) x = 0 := by
+        rw [(laplacian_congr_nhds heq_norm).eq_of_nhds]
+        simp [show (0 : E → ℝ) = fun _ ↦ 0 from rfl]
+      simp [Set.indicator_of_notMem hx, hΔ0]
+  rw [hL_ind, hR_ind] at hineq
+  exact hineq
+
+/-- Bochner-integral `|Δ |u||^2` formulation of the classical `L^2` Rellich inequality
+(Corollary 3.4) requiring only integrability of `|Δ |u||^2` (without assuming `‖u‖` is `C^2`). -/
+theorem rellich_classical_abs_of_integrable (hn : 5 ≤ Module.finrank ℝ E)
+    (u : 𝓓^{2}(complZero E, ℂ))
+    (hint : Integrable (fun x ↦ |Δ (fun y ↦ ‖u y‖) x| ^ 2) μ) :
+    ((Module.finrank ℝ E : ℝ) ^ 2 * ((Module.finrank ℝ E : ℝ) - 4) ^ 2 / 16) *
+        ∫ x, ‖x‖ ^ (-4 : ℝ) * ‖u x‖ ^ 2 ∂μ ≤
+      ∫ x, |Δ (fun y ↦ ‖u y‖) x| ^ 2 ∂μ := by
+  have hlin := rellich_classical_lintegral (μ := μ) hn u
+  let C : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * ((Module.finrank ℝ E : ℝ) - 4) ^ 2 / 16
+  have hC_nn : 0 ≤ C := by positivity
+  have hLHS_int : Integrable (fun x ↦ ‖x‖ ^ (-4 : ℝ) * ‖u x‖ ^ 2) μ := by
+    let K : Set E := tsupport (u : E → ℂ)
+    have hK_comp : IsCompact K := u.hasCompactSupport.isCompact
+    have hcont : ContinuousOn (fun x ↦ ‖x‖ ^ (-4 : ℝ) * ‖u x‖ ^ 2) K :=
+      ((continuous_norm.continuousOn.rpow_const fun x hx ↦
+        Or.inl (norm_pos_iff.mpr (u.tsupport_subset hx)).ne').mul
+        (u.contDiff.continuous.norm.pow 2).continuousOn)
+    have hsupp : Function.support (fun x ↦ ‖x‖ ^ (-4 : ℝ) * ‖u x‖ ^ 2) ⊆ K := fun x hx ↦ by
+      rw [Function.mem_support, ne_eq] at hx
+      by_contra hnx
+      exact hx (by simp [image_eq_zero_of_notMem_tsupport hnx])
+    exact (integrableOn_iff_integrable_of_support_subset hsupp).mp
+      (hcont.integrableOn_compact hK_comp)
+  have hL_eq : ENNReal.ofReal C * ∫⁻ x, ENNReal.ofReal (‖x‖ ^ (-4 : ℝ) * ‖u x‖ ^ 2) ∂μ =
+      ENNReal.ofReal (C * ∫ x, ‖x‖ ^ (-4 : ℝ) * ‖u x‖ ^ 2 ∂μ) := by
+    rw [(ofReal_integral_eq_lintegral_ofReal hLHS_int (ae_of_all _ fun x ↦
+      mul_nonneg (Real.rpow_nonneg (norm_nonneg _) _) (sq_nonneg _))).symm,
+      ENNReal.ofReal_mul hC_nn]
+  have hR_eq : ∫⁻ x, ENNReal.ofReal (|Δ (fun y ↦ ‖u y‖) x| ^ 2) ∂μ =
+      ENNReal.ofReal (∫ x, |Δ (fun y ↦ ‖u y‖) x| ^ 2 ∂μ) :=
+    (ofReal_integral_eq_lintegral_ofReal hint (ae_of_all _ fun _ ↦ sq_nonneg _)).symm
+  rw [hL_eq, hR_eq] at hlin
+  exact (ENNReal.ofReal_le_ofReal_iff (integral_nonneg fun _ ↦ sq_nonneg _)).mp hlin
+
+/-- Companion `|Δ |u||^2` formulation of the classical `L^2` Rellich inequality (Corollary 3.4)
+when `y ↦ ‖u y‖` is `C^2` on `E \ {0}`. -/
+theorem rellich_classical_abs (hn : 5 ≤ Module.finrank ℝ E) (u : 𝓓^{2}(complZero E, ℂ))
+    (hnorm_cd : ContDiffOn ℝ 2 (fun y ↦ ‖u y‖) (complZero E)) :
+    ((Module.finrank ℝ E : ℝ) ^ 2 * ((Module.finrank ℝ E : ℝ) - 4) ^ 2 / 16) *
+        ∫ x, ‖x‖ ^ (-4 : ℝ) * ‖u x‖ ^ 2 ∂μ ≤
+      ∫ x, |Δ (fun y ↦ ‖u y‖) x| ^ 2 ∂μ := by
+  let wFun : E → ℂ := fun y ↦ (‖u y‖ : ℂ)
+  have hw_cd : ContDiff ℝ 2 wFun := by
+    rw [contDiff_iff_contDiffAt]
+    intro x
+    by_cases hx : x ∈ complZero E
+    · exact (Complex.ofRealCLM.contDiff.contDiffOn.comp hnorm_cd (mapsTo_univ _ _)).contDiffAt
+        ((complZero E).isOpen.mem_nhds hx)
+    · have hnx : x ∈ (tsupport (u : E → ℂ))ᶜ := fun h ↦ hx (u.tsupport_subset h)
+      have heq : wFun =ᶠ[𝓝 x] 0 := by
+        filter_upwards [(isClosed_tsupport (u : E → ℂ)).isOpen_compl.mem_nhds hnx] with y hy
+        simp [wFun, image_eq_zero_of_notMem_tsupport hy]
+      exact contDiffAt_const.congr_of_eventuallyEq heq
+  have hw_supp : tsupport wFun ⊆ tsupport (u : E → ℂ) := by
+    refine closure_minimal (Set.Subset.trans ?_ subset_closure)
+      (isClosed_tsupport (u : E → ℂ))
+    intro y hy
+    simpa [wFun] using hy
+  let w : 𝓓^{2}(complZero E, ℂ) :=
+    ⟨wFun, hw_cd, u.hasCompactSupport.mono' ((subset_tsupport _).trans hw_supp),
+      hw_supp.trans u.tsupport_subset⟩
+  have hres := rellich_classical (μ := μ) hn w
+  have hLHS : (fun x ↦ ‖x‖ ^ (-4 : ℝ) * ‖w x‖ ^ 2) = fun x ↦ ‖x‖ ^ (-4 : ℝ) * ‖u x‖ ^ 2 := by
+    ext x
+    simp [w, wFun]
+  have hRHS : (fun x ↦ ‖Δ (w : E → ℂ) x‖ ^ 2) = fun x ↦ |Δ (fun y ↦ ‖u y‖) x| ^ 2 := by
+    ext x
+    by_cases hx : x ∈ complZero E
+    · have hnorm_at : ContDiffAt ℝ 2 (fun y ↦ ‖u y‖) x :=
+        hnorm_cd.contDiffAt ((complZero E).isOpen.mem_nhds hx)
+      have hΔw : Δ (w : E → ℂ) x = (Δ (fun y ↦ ‖u y‖) x : ℂ) := by
+        change Δ (Complex.ofRealCLM ∘ fun y ↦ ‖u y‖) x =
+          (Complex.ofRealCLM ∘ Δ fun y ↦ ‖u y‖) x
+        exact hnorm_at.laplacian_CLM_comp_left (l := Complex.ofRealCLM)
+      rw [hΔw, Complex.norm_real, Real.norm_eq_abs]
+    · have hnx : x ∈ (tsupport (u : E → ℂ))ᶜ := fun h ↦ hx (u.tsupport_subset h)
+      have heq_w : (w : E → ℂ) =ᶠ[𝓝 x] 0 := by
+        filter_upwards [(isClosed_tsupport (u : E → ℂ)).isOpen_compl.mem_nhds hnx] with y hy
+        simp [w, wFun, image_eq_zero_of_notMem_tsupport hy]
+      have heq_norm : (fun y ↦ ‖u y‖) =ᶠ[𝓝 x] 0 := by
+        filter_upwards [(isClosed_tsupport (u : E → ℂ)).isOpen_compl.mem_nhds hnx] with y hy
+        simp [image_eq_zero_of_notMem_tsupport hy]
+      rw [(laplacian_congr_nhds heq_w).eq_of_nhds, (laplacian_congr_nhds heq_norm).eq_of_nhds]
+      simp [show (0 : E → ℂ) = fun _ ↦ 0 from rfl, show (0 : E → ℝ) = fun _ ↦ 0 from rfl]
+  rw [hLHS, hRHS] at hres
+  exact hres
 
 end MitidieriOkazawa
 

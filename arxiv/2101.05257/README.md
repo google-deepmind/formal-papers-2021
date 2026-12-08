@@ -107,3 +107,7 @@ de Bruijn factors, and conclusions.)
    - `counterexA` & `not_forall_gt_one_eventually_ratio_counterexA`: formalization of Section 5.2.2
      showing that the universal `∀ A > 1` intermediate ratio claim fails on `counterexA`, while
      `hancl_rucki_thm_2_1` still applies (`counterexA_transcendental`).
+
+## Related formalizations
+
+- **Companion Isabelle/AFP formalization (Angeliki Koutsoukou-Argyraki, Wenda Li, Lawrence C. Paulson)** ([https://isa-afp.org/entries/Grothendieck_Schemes.html](https://isa-afp.org/entries/Grothendieck_Schemes.html)) — Original Isabelle/AFP formalization referenced in arXiv:2101.05257; this Lean 4 package is an independent AI-generated formalization from the paper.

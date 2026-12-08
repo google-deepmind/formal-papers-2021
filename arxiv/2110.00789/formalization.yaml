@@ -35,6 +35,10 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
+  - id: "prior-mechanization-arxiv-2110.00789-coq"
+    name: "Companion Coq formalization (Allan van Hulst)"
+    relationship: "independent"
+    note: "Authors' companion Coq formalization described in arXiv:2110.00789 (no separate public repository URL); this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

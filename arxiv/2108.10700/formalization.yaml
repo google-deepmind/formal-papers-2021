@@ -34,6 +34,10 @@ classification:
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
+  - id: "prior-mechanization-arxiv-2108.10700"
+    name: "Original Lean formalization (Eric Wieser)"
+    relationship: "independent"
+    note: "Original Lean formalization described in arXiv:2108.10700; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

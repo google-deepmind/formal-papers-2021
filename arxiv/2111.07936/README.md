@@ -47,3 +47,7 @@ This package formalizes the full universe-polymorphic, infinitary-arity developm
 - **Independent variable-context universe**: Whereas the Agda standard library's `FreeMonad` restricted variable contexts and operators to share a single universe level (Section 4), `IndexedContainer.addVars` keeps the variable universe `uV` independent of the operator universe `uO`.
 - **Constructive core and classical quotient extension**: The `SetoidModel` development (`Defs.lean`, `Semantics.lean`, `Completeness.lean`) closely follows Abel's constructive argument (including the raw variable constructor `Tm.var'` and the `Derives.base` rule). In addition, `SetModels.lean` uses Lean's `Quotient` and `Quotient.out` to establish Birkhoff's soundness and completeness for ordinary multi-sorted `SetModel` algebras with propositional equality `=` and arbitrary (possibly infinitary) arities.
 - No mathematical discrepancies were encountered in `arXiv:2111.07936`.
+
+## Related formalizations
+
+- **Original Agda formalization (Andreas Abel)** — Original Agda formalization described in arXiv:2111.07936; this Lean 4 package is an independent AI-generated formalization from the paper.

@@ -13,7 +13,7 @@ module
 public import Papers.arxiv_2102_12275.Defs
 public import Papers.arxiv_2102_12275.AnalyticContinuation
 public import Papers.arxiv_2102_12275.DegreeUpperBound
-public import PaperLib.Analysis.RadonTransform.RadicalPolynomial
+public import Papers.arxiv_2102_12275.Prerequisites.Analysis.RadonTransform.RadicalPolynomial
 public import PaperLib.Geometry.Convex.EllipsoidSections
 public import PaperLib.Geometry.Euclidean.SmoothBoundary
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex

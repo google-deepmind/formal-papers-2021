@@ -451,7 +451,7 @@ private lemma integrable_dist_of_isCoupling {s t : ℝ} {d : ℕ} {ρ ν : WT s 
         rw [NNReal.coe_one, one_mul, Real.dist_eq, dist_comm γ₀ a, dist_comm γ₀ b]
         exact abs_dist_sub_le a b γ₀)
   refine ((hπ.integrable_comp_fst hi1).add (hπ.integrable_comp_snd hi2)).mono'
-    continuous_dist.aestronglyMeasurable (.of_forall fun z ↦ ?_)
+    (measurable_dist_repPathSpace s t d).aestronglyMeasurable (.of_forall fun z ↦ ?_)
   rw [Real.norm_eq_abs, abs_of_nonneg dist_nonneg]
   exact dist_triangle z.1 γ₀ z.2
 

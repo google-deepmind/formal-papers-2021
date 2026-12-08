@@ -89,11 +89,11 @@ All entries below reference the compiled LaTeX source
 
 Every formalizable mathematical definition, construction, intermediate lemma, and theorem across Sections 2–6 of `AmosovMokeevPechen_QEC_JC_System.tex` (`arXiv:2104.11937v1`) is formalized and verified **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no custom axioms or external conjecture assumptions.
 
-Several local statement discrepancies in the source preprint (concerning the ground-state eigenenergy $E_{0,g}$, dressed mixing-angle branch and resonant normalization, open vs. closed interval $[0, R)$ in Section 5, the $R^{-1}$ weight and $\mathbb{I}_{\mathcal{H}_2}$ / cross-term typos in the proof of Theorem 1, the exact dimension $\dim \mathcal{H}_3(K_0) = K_0$ vs. $K_0 - 1$, non-resonant $\gamma_s$-monotonicity, resonant extremality, and the numerical endpoint in Fig. 2) are formally witnessed by disproof theorems and amended; see `## Formalization Notes`. Section 1 is an introductory literature overview, and Section 7 summarizes the proved main results while noting applicability to general Hamiltonians admitting a direct-sum decomposition into two strictly increasing eigenenergy sequences (captured abstractly by the general Gazeau–Klauder and isometry-pushforward API in `PaperLib/Analysis/InnerProductSpace/GazeauKlauder.lean`).
+Several local statement discrepancies in the source preprint (concerning the ground-state eigenenergy $E_{0,g}$, dressed mixing-angle branch and resonant normalization, open vs. closed interval $[0, R)$ in Section 5, the $R^{-1}$ weight and $\mathbb{I}_{\mathcal{H}_2}$ / cross-term typos in the proof of Theorem 1, the exact dimension $\dim \mathcal{H}_3(K_0) = K_0$ vs. $K_0 - 1$, non-resonant $\gamma_s$-monotonicity, resonant extremality, and the numerical endpoint in Fig. 2) are formally witnessed by disproof theorems and amended; see `## Formalization Notes`. Section 1 is an introductory literature overview, and Section 7 summarizes the proved main results while noting applicability to general Hamiltonians admitting a direct-sum decomposition into two strictly increasing eigenenergy sequences (captured abstractly by the general Gazeau–Klauder and isometry-pushforward API in `Papers/arxiv_2104_11937/Prerequisites/Analysis/InnerProductSpace/GazeauKlauder.lean`).
 
 ## Canonical Carriers and Library Architecture
 
-1. **General Gazeau–Klauder Theory (`PaperLib/Analysis/InnerProductSpace/GazeauKlauder.lean`, `namespace InnerProductSpace`)**:
+1. **General Gazeau–Klauder Theory (`Papers/arxiv_2104_11937/Prerequisites/Analysis/InnerProductSpace/GazeauKlauder.lean`, `namespace InnerProductSpace`)**:
    Paper-independent development of Gazeau–Klauder coherent states on an arbitrary complex Hilbert space `H` with `HilbertBasis ℕ ℂ H`, strictly increasing real eigenvalues `h : ℕ → ℝ`, and strictly positive integrable weight `ρ` on `(0, R)`:
    - Power moments and $k$-th root limit: `gazeauKlauderMoment`, `gazeauKlauderMoment_pos`, `gazeauKlauderMoment_le`, `le_gazeauKlauderMoment`, `tendsto_gazeauKlauderMoment_root`.
    - Normalization series, positivity, continuity on $[0, R)$, and local integrability of $\tau$: `gazeauKlauderNormSq`, `gazeauKlauderNorm`, `gazeauKlauderTau`, `summable_gazeauKlauderNormSq`, `continuousOn_gazeauKlauderNorm`, `integrableOn_gazeauKlauderTau`.
@@ -111,9 +111,9 @@ Several local statement discrepancies in the source preprint (concerning the gro
 ## Verification Commands
 
 ```bash
-lake build PaperLib.Analysis.InnerProductSpace.GazeauKlauder
-lake exe runLinter --no-build PaperLib.Analysis.InnerProductSpace.GazeauKlauder
-lake exe module-system Papers.arxiv_2104_11937 PaperLib.Analysis.InnerProductSpace.GazeauKlauder
+lake build Papers.arxiv_2104_11937.Prerequisites.Analysis.InnerProductSpace.GazeauKlauder
+lake exe runLinter --no-build Papers.arxiv_2104_11937.Prerequisites.Analysis.InnerProductSpace.GazeauKlauder
+lake exe module-system Papers.arxiv_2104_11937 Papers.arxiv_2104_11937.Prerequisites.Analysis.InnerProductSpace.GazeauKlauder
 lake exe axioms --module Papers.arxiv_2104_11937
-lake exe axioms --module PaperLib.Analysis.InnerProductSpace.GazeauKlauder
+lake exe axioms --module Papers.arxiv_2104_11937.Prerequisites.Analysis.InnerProductSpace.GazeauKlauder
 ```

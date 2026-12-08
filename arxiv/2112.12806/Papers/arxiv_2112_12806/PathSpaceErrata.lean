@@ -4,53 +4,53 @@ public import Papers.arxiv_2112_12806.PathSpace
 
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
-# Counterexamples for the Literal Path Space and Norm
+# Counterexamples for the Literal Path Space and Exact Characterization of `RepPathSpace`
 
 Formal counterexamples demonstrating that the literal trajectory space
 $\Omega_{\mathfrak{s}}^T = C_b^1((-\infty, T]; \mathbb{R}^d) \cap C_{\mathfrak{s}}((-\infty, T];
-$\mathbb{R}^d) \cap \{\dot\gamma|_{[0, T]} \in C_{2\mathfrak{s}}([0, T]; \mathbb{R}^d)\}$ equipped
+\mathbb{R}^d) \cap \{\dot\gamma|_{[0, T]} \in C_{2\mathfrak{s}}([0, T]; \mathbb{R}^d)\}$ equipped
 with the norm $\lVert \gamma \rVert_{L^\infty(-\infty, T)} +
 \lVert \dot\gamma \rVert_{L^\infty(0, T)}$ from `arXiv:2112.12806` is neither complete nor
-separable.
+separable, together with an exact characterization showing that `RepPathSpace s T d` imposes
+only the mathematically necessary global $2\mathfrak{s}$-Lipschitz velocity condition on
+$(-\infty, T]$ (with no asymptotic decay or limit assumption as $t \to -\infty$) and is therefore
+complete but genuinely non-separable.
 
 ## Main declarations
 
-* `InLiteralOmega`: literal membership predicate `\eqref{def:OmegasT}` from
-  `arXiv:2112.12806`.
+* `InLiteralOmega`: literal membership predicate (15) from `arXiv:2112.12806`.
 * `RepPathSpace.inLiteralOmega`: every represented path in `RepPathSpace s T d`
   satisfies `InLiteralOmega s T`.
+* `exists_repPathSpace_iff_inLiteralOmega_and_vel_lip`: exact equivalence characterizing
+  `RepPathSpace s T d` as `InLiteralOmega s T` plus global $2\mathfrak{s}$-Lipschitz velocity on
+  $(-\infty, T]$, with zero asymptotic decay at $-\infty$.
 * `literal_omega_not_complete`: explicit smooth sequence in `InLiteralOmega s T`
-  that is uniformly Cauchy in `\eqref{def:norm}` whose uniform limit has a corner at $t = -1 < T$.
+  that is uniformly Cauchy in the literal norm whose uniform limit has a corner at $t = -1 < T$.
 * `literal_omega_not_separable`: uncountable family in `InLiteralOmega s T`
   indexed by `ℕ → Bool` pairwise separated by $\mathfrak{s}/\pi > 0$ in $L^\infty(-\infty, T)$.
+* `repPathSpace_not_separable`: `RepPathSpace s T d` is itself genuinely non-separable for
+  $s > 0, d > 0$ (retaining bounded persistent oscillations as $t \to -\infty$).
 
 ## Source correspondence (`arXiv:2112.12806`, compiled `main.tex`)
 
-* Section 2: `\label{def:OmegasT}` (`InLiteralOmega`), `\label{def:norm}`.
-
-## Formalization Notes
-
-Under the literal definition `\eqref{def:OmegasT}` and norm `\eqref{def:norm}` in `arXiv:2112.12806`
-(`main.tex` L452–465, L1352), the space $\Omega_{\mathfrak{s}}^T$ is neither complete (since the
-norm omits $\lVert \dot\gamma \rVert_{L^\infty(-\infty, 0)}$) nor separable (since
-$\gamma \in C^1_b$ lacks asymptotic velocity decay at $-\infty$). `RepPathSpace`
-repairs both issues by working on the $[0, 1]$ compactification with $v(0) = 0$.
+* Section 2: equation (15) (`InLiteralOmega`) and equation (16) (literal norm).
 -/
 
-@[expose] public section
+public section
 
-open Filter Set Topology
+open Filter MeasureTheory Set Topology
 
 namespace Papers.arxiv_2112_12806
 
 section LiteralErrata
 
-/-- Literal path space `\Omega_s^T` from `\eqref{def:OmegasT}` in `arXiv:2112.12806`:
+/-- Literal path space `\Omega_s^T` from (15) in `arXiv:2112.12806`:
 bounded `C^1` trajectories on `(-∞, T]` that are globally `s`-Lipschitz on `(-∞, T]` with
 `2s`-Lipschitz derivative on `[0, T]`. -/
-def InLiteralOmega (s T : ℝ) {d : ℕ} (γ : ℝ → EuclideanSpace ℝ (Fin d)) : Prop :=
+@[expose] def InLiteralOmega (s T : ℝ) {d : ℕ} (γ : ℝ → EuclideanSpace ℝ (Fin d)) : Prop :=
   (∃ B : ℝ, ∀ t ≤ T, ‖γ t‖ ≤ B) ∧
     (∀ t₁ ≤ T, ∀ t₂ ≤ T, ‖γ t₁ - γ t₂‖ ≤ s * |t₁ - t₂|) ∧
     ∃ v : ℝ → EuclideanSpace ℝ (Fin d),
@@ -61,14 +61,103 @@ def InLiteralOmega (s T : ℝ) {d : ℕ} (γ : ℝ → EuclideanSpace ℝ (Fin d
 /-- Every represented path in `RepPathSpace s T d` satisfies the literal membership predicate
 `InLiteralOmega s T`. -/
 lemma RepPathSpace.inLiteralOmega {s T : ℝ} {d : ℕ} (γ : RepPathSpace s T d) :
-    InLiteralOmega s T γ.pos := by
-  obtain ⟨u, _, hu_max⟩ := isCompact_univ.exists_isMaxOn
-    ⟨⟨0, left_mem_Icc.mpr zero_le_one⟩, mem_univ _⟩
-    (continuous_norm.comp γ.posMap.continuous).continuousOn
-  refine ⟨⟨‖γ.posMap u‖, fun t _ ↦ hu_max (mem_univ (timeToUnit T t))⟩,
+    InLiteralOmega s T γ.pos :=
+  ⟨⟨‖γ.posMap‖, fun t ht ↦ by
+      rw [RepPathSpace.pos_def, clampIic_of_le ht]
+      exact γ.posMap.norm_coe_le_norm ⟨t, ht⟩⟩,
     fun t₁ ht₁ t₂ ht₂ ↦ γ.norm_pos_sub_le ht₁ ht₂,
     γ.vel, γ.continuousOn_vel, fun _ ht ↦ γ.hasDerivWithinAt_pos ht,
     fun _ ht₁ _ ht₂ ↦ γ.norm_vel_sub_le ht₁.2 ht₂.2⟩
+
+/-- Exact characterization of `RepPathSpace s T d`: a trajectory on `(-∞, T]` is represented by
+an element of `RepPathSpace s T d` if and only if it satisfies `InLiteralOmega s T` and its
+velocity is globally `2s`-Lipschitz on `(-∞, T]`. In particular, no limit or decay as
+`t → -∞` is assumed. -/
+theorem exists_repPathSpace_iff_inLiteralOmega_and_vel_lip {s T : ℝ} {d : ℕ}
+    {γ : ℝ → EuclideanSpace ℝ (Fin d)} :
+    (∃ ξ : RepPathSpace s T d, ∀ t ≤ T, ξ.pos t = γ t) ↔
+      InLiteralOmega s T γ ∧
+      ∃ v : ℝ → EuclideanSpace ℝ (Fin d),
+        ContinuousOn v (Iic T) ∧
+        (∀ t ≤ T, HasDerivWithinAt γ (v t) (Iic T) t) ∧
+        ∀ t₁ ≤ T, ∀ t₂ ≤ T, ‖v t₁ - v t₂‖ ≤ 2 * s * |t₁ - t₂| := by
+  constructor
+  · rintro ⟨ξ, hξ⟩
+    have hγ_om : InLiteralOmega s T γ := by
+      have hξ_om := ξ.inLiteralOmega
+      refine ⟨?_, ?_, ξ.vel, ξ.continuousOn_vel, ?_, ?_⟩
+      · obtain ⟨B, hB⟩ := hξ_om.1
+        exact ⟨B, fun t ht ↦ by rw [← hξ t ht]; exact hB t ht⟩
+      · intro t₁ ht₁ t₂ ht₂
+        rw [← hξ t₁ ht₁, ← hξ t₂ ht₂]
+        exact hξ_om.2.1 t₁ ht₁ t₂ ht₂
+      · intro t ht
+        exact (ξ.hasDerivWithinAt_pos ht).congr (fun u hu ↦ (hξ u hu).symm) (hξ t ht).symm
+      · intro t₁ ht₁ t₂ ht₂
+        exact ξ.norm_vel_sub_le ht₁.2 ht₂.2
+    refine ⟨hγ_om, ξ.vel, ξ.continuousOn_vel, fun t ht ↦ ?_,
+      fun t₁ ht₁ t₂ ht₂ ↦ ξ.norm_vel_sub_le ht₁ ht₂⟩
+    exact (ξ.hasDerivWithinAt_pos ht).congr (fun u hu ↦ (hξ u hu).symm) (hξ t ht).symm
+  · rintro ⟨⟨⟨B, hB⟩, hγ_lip, _⟩, v, hv_cont, hv_der, hv_lip⟩
+    have hv_bd : ∀ t ≤ T, ‖v t‖ ≤ s := fun t ht ↦ by
+      have htend : Tendsto (fun k : ℕ ↦
+          slope γ t (t - ((k : ℝ) + 1)⁻¹)) atTop (𝓝 (v t)) := by
+        refine (hasDerivWithinAt_iff_tendsto_slope.mp (hv_der t ht)).comp ?_
+        rw [tendsto_nhdsWithin_iff]
+        refine ⟨?_, Eventually.of_forall fun k ↦ ?_⟩
+        · simpa using (tendsto_const_nhds (x := t)).sub
+            (tendsto_inv_atTop_zero.comp
+              (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds))
+        · have hk : (0 : ℝ) < ((k : ℝ) + 1)⁻¹ := inv_pos.mpr (by positivity)
+          exact ⟨show t - ((k : ℝ) + 1)⁻¹ ≤ T by linarith,
+            show t - ((k : ℝ) + 1)⁻¹ ≠ t by linarith⟩
+      refine le_of_tendsto htend.norm (Eventually.of_forall fun k ↦ ?_)
+      have hk : (0 : ℝ) < ((k : ℝ) + 1)⁻¹ := inv_pos.mpr (by positivity)
+      rw [slope_def_module, norm_smul, Real.norm_eq_abs, abs_inv,
+        show (t - ((k : ℝ) + 1)⁻¹) - t = -((k : ℝ) + 1)⁻¹ by ring, abs_neg, abs_of_pos hk]
+      have hlip := hγ_lip (t - ((k : ℝ) + 1)⁻¹) (by linarith) t ht
+      rw [show (t - ((k : ℝ) + 1)⁻¹) - t = -((k : ℝ) + 1)⁻¹ by ring, abs_neg, abs_of_pos hk] at hlip
+      have hmul := mul_le_mul_of_nonneg_left hlip (inv_nonneg.mpr hk.le)
+      refine hmul.trans_eq ?_
+      field_simp [hk.ne']
+    have hγ_cont : ContinuousOn γ (Iic T) :=
+      fun t ht ↦ (hv_der t ht).continuousWithinAt
+    let xM : BoundedPath T d :=
+      BoundedContinuousFunction.ofNormedAddCommGroup (fun t : Iic T ↦ γ t)
+        (continuousOn_iff_continuous_domRestrict.mp hγ_cont)
+        (max B 0) fun t ↦ (hB t t.2).trans (le_max_left B 0)
+    let vM : BoundedPath T d :=
+      BoundedContinuousFunction.ofNormedAddCommGroup (fun t : Iic T ↦ v t)
+        (continuousOn_iff_continuous_domRestrict.mp hv_cont)
+        s fun t ↦ hv_bd t t.2
+    refine ⟨RepPathSpace.mk xM vM ((isRepPath_iff s T (xM, vM)).mpr ⟨fun t ↦ hv_bd t t.2,
+        fun t₁ t₂ ↦ hv_lip t₁ t₁.2 t₂ t₂.2, fun t₁ t₂ ↦ ?_⟩), fun t ht ↦ ?_⟩
+    · have hftc : ∀ a b : ℝ, a ≤ b → b ≤ T → γ b - γ a = ∫ u in a..b, v u := fun a b hab hbT ↦ by
+        have hint : IntervalIntegrable v volume a b := by
+          refine (hv_cont.mono ?_).intervalIntegrable
+          rw [uIcc_of_le hab]
+          exact fun u hu ↦ hu.2.trans hbT
+        have hcont_ab : ContinuousOn γ (Icc a b) :=
+          hγ_cont.mono fun u hu ↦ hu.2.trans hbT
+        have hder_oo : ∀ u ∈ Ioo a b, HasDerivAt γ (v u) u := fun u hu ↦
+          (hv_der u (hu.2.le.trans hbT)).hasDerivAt (Iic_mem_nhds (hu.2.trans_le hbT))
+        exact (intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hab hcont_ab hder_oo hint).symm
+      have heq_int : ∫ u in (t₁ : ℝ)..(t₂ : ℝ), vM (clampIic T u) =
+          ∫ u in (t₁ : ℝ)..(t₂ : ℝ), v u := by
+        refine intervalIntegral.integral_congr fun u hu ↦ ?_
+        have huT : u ≤ T := by
+          rcases mem_uIcc.mp hu with ⟨_, h⟩ | ⟨_, h⟩
+          · exact h.trans t₂.2
+          · exact h.trans t₁.2
+        change v (clampIic T u) = v u
+        rw [clampIic_of_le huT]
+      change γ t₂ - γ t₁ = ∫ u in (t₁ : ℝ)..(t₂ : ℝ), vM (clampIic T u)
+      rw [heq_int]
+      rcases le_total (t₁ : ℝ) (t₂ : ℝ) with h12 | h21
+      · exact hftc t₁ t₂ h12 t₂.2
+      · rw [intervalIntegral.integral_symm, ← hftc t₂ t₁ h21 t₁.2, neg_sub]
+    · rw [RepPathSpace.pos_def, clampIic_of_le ht]
+      rfl
 
 private lemma sqrt_sq_add_sq_sub_abs_le (u ε : ℝ) (hε : 0 ≤ ε) :
     0 ≤ √(u ^ 2 + ε ^ 2) - |u| ∧ √(u ^ 2 + ε ^ 2) - |u| ≤ ε := by
@@ -631,6 +720,276 @@ theorem literal_omega_not_separable {T s : ℝ} {d : ℕ}
     · have ha : a k = false := decide_eq_false hc
       rw [ha, ite_eq_right Bool.false_ne_true, zero_smul, zero_sub, norm_neg] at hlt
       exact hc hlt
+
+private lemma abs_sin_sub_sin_le (x y : ℝ) : |Real.sin x - Real.sin y| ≤ |x - y| := by
+  have h := convex_univ.norm_image_sub_le_of_norm_hasDerivWithin_le
+    (f := Real.sin) (f' := Real.cos) (C := 1)
+    (fun t _ ↦ (Real.hasDerivAt_sin t).hasDerivWithinAt)
+    (fun t _ ↦ by simpa [Real.norm_eq_abs] using Real.abs_cos_le_one t)
+    (mem_univ y) (mem_univ x)
+  simpa [Real.norm_eq_abs, one_mul] using h
+
+/-- `RepPathSpace s T d` is genuinely non-separable whenever `s > 0` and `d > 0`: unlike a
+compactified path space forcing velocity decay as `t → -∞`, `RepPathSpace s T d` retains an
+uncountable `s`-separated family of bounded `C^1` paths with `2s`-Lipschitz velocity on
+`(-∞, T]`. -/
+theorem repPathSpace_not_separable {s T : ℝ} {d : ℕ} (hs : 0 < s) (hd : 0 < d) :
+    ¬ TopologicalSpace.SeparableSpace (RepPathSpace s T d) := by
+  intro hsep
+  let e₀ : EuclideanSpace ℝ (Fin d) := EuclideanSpace.single ⟨0, hd⟩ 1
+  have he₀ : ‖e₀‖ = 1 := by simp [e₀, PiLp.norm_single]
+  have h2pi : 0 < 2 * Real.pi := by positivity
+  let φ : (ℕ → Bool) → ℝ → ℝ := fun a t ↦
+    if t < T ∧ a (Nat.floor ((T - t) / (2 * Real.pi))) then
+      (s / 2) * (1 - Real.cos (t - T))
+    else 0
+  let φ' : (ℕ → Bool) → ℝ → ℝ := fun a t ↦
+    if t < T ∧ a (Nat.floor ((T - t) / (2 * Real.pi))) then
+      (s / 2) * Real.sin (t - T)
+    else 0
+  have hφ_mem : ∀ a : ℕ → Bool, ∃ ξ : RepPathSpace s T d, ∀ t ≤ T, ξ.pos t = (φ a t) • e₀ := by
+    intro a
+    have hφ'_lip : ∀ t₁ t₂ : ℝ, |φ' a t₁ - φ' a t₂| ≤ (s / 2) * |t₁ - t₂| := by
+      have hle : ∀ t₁ t₂ : ℝ, t₁ ≤ t₂ → |φ' a t₁ - φ' a t₂| ≤ (s / 2) * (t₂ - t₁) := by
+        intro t₁ t₂ h12
+        by_cases ht₂ : T ≤ t₂
+        · have h2 : φ' a t₂ = 0 := by
+            dsimp [φ']; rw [ite_eq_right fun h ↦ by linarith [h.1]]
+          rw [h2, sub_zero]
+          by_cases ht₁ : T ≤ t₁
+          · have h1 : φ' a t₁ = 0 := by
+              dsimp [φ']; rw [ite_eq_right fun h ↦ by linarith [h.1]]
+            rw [h1, abs_zero]; exact mul_nonneg (half_pos hs).le (sub_nonneg.mpr h12)
+          · push Not at ht₁
+            dsimp [φ']
+            split_ifs
+            · rw [abs_mul, abs_of_pos (half_pos hs)]
+              have hsin : |Real.sin (t₁ - T)| ≤ T - t₁ := by
+                have h1 : |t₁ - T| = T - t₁ := by
+                  rw [abs_of_nonpos (by linarith), neg_sub]
+                exact (Real.abs_sin_le_abs (x := t₁ - T)).trans_eq h1
+              exact mul_le_mul_of_nonneg_left (hsin.trans (by linarith)) (half_pos hs).le
+            · rw [abs_zero]; exact mul_nonneg (half_pos hs).le (sub_nonneg.mpr h12)
+        · push Not at ht₂
+          have ht₁ : t₁ < T := h12.trans_lt ht₂
+          set n₁ := Nat.floor ((T - t₁) / (2 * Real.pi))
+          set n₂ := Nat.floor ((T - t₂) / (2 * Real.pi))
+          have hn21 : n₂ ≤ n₁ := Nat.floor_mono (div_le_div_of_nonneg_right (by linarith) h2pi.le)
+          rcases eq_or_lt_of_le hn21 with heq | hlt
+          · simp only [φ', ht₁, ht₂, true_and]
+            change |(if a n₁ = true then s / 2 * Real.sin (t₁ - T) else 0) -
+              (if a n₂ = true then s / 2 * Real.sin (t₂ - T) else 0)| ≤ s / 2 * (t₂ - t₁)
+            rw [heq]
+            split_ifs
+            · rw [← mul_sub, abs_mul, abs_of_pos (half_pos hs)]
+              have hsin := abs_sin_sub_sin_le (t₁ - T) (t₂ - T)
+              rw [show (t₁ - T) - (t₂ - T) = -(t₂ - t₁) by ring, abs_neg,
+                abs_of_nonneg (sub_nonneg.mpr h12)] at hsin
+              exact mul_le_mul_of_nonneg_left hsin (half_pos hs).le
+            · rw [sub_self, abs_zero]
+              exact mul_nonneg (half_pos hs).le (sub_nonneg.mpr h12)
+          · let m : ℕ := n₂ + 1
+            let b : ℝ := T - 2 * Real.pi * (m : ℝ)
+            have hm_le : (m : ℝ) ≤ (T - t₁) / (2 * Real.pi) :=
+              (show (m : ℝ) ≤ (n₁ : ℝ) by exact_mod_cast hlt).trans
+                (Nat.floor_le (div_nonneg (by linarith) h2pi.le))
+            have hlt_m : (T - t₂) / (2 * Real.pi) < (m : ℝ) := by
+              simpa [m] using Nat.lt_floor_add_one ((T - t₂) / (2 * Real.pi))
+            have h1b : t₁ ≤ b := by
+              have := (le_div_iff₀ h2pi).mp hm_le
+              dsimp [b]; linarith
+            have hb2 : b ≤ t₂ := by
+              have := (div_lt_iff₀ h2pi).mp hlt_m
+              dsimp [b]; linarith
+            have hbd_b : ∀ u : ℝ, |φ' a u| ≤ (s / 2) * |u - b| := fun u ↦ by
+              dsimp [φ']
+              split_ifs
+              · rw [abs_mul, abs_of_pos (half_pos hs)]
+                have hsin : |Real.sin (u - T)| ≤ |u - b| := by
+                  have harg : u - T = (u - b) + ((-(m : ℤ) : ℤ) : ℝ) * (2 * Real.pi) := by
+                    dsimp [b]; push_cast; ring
+                  rw [harg, Real.sin_add_int_mul_two_pi (u - b) (-(m : ℤ))]
+                  exact Real.abs_sin_le_abs
+                exact mul_le_mul_of_nonneg_left hsin (half_pos hs).le
+              · rw [abs_zero]; positivity
+            have h1 := hbd_b t₁
+            have h2 := hbd_b t₂
+            rw [abs_of_nonpos (sub_nonpos.mpr h1b), neg_sub] at h1
+            rw [abs_of_nonneg (sub_nonneg.mpr hb2)] at h2
+            calc
+              |φ' a t₁ - φ' a t₂| ≤ |φ' a t₁| + |φ' a t₂| := abs_sub _ _
+              _ ≤ (s / 2) * (b - t₁) + (s / 2) * (t₂ - b) := add_le_add h1 h2
+              _ = (s / 2) * (t₂ - t₁) := by ring
+      intro t₁ t₂
+      rcases le_total t₁ t₂ with h12 | h21
+      · rw [abs_of_nonpos (sub_nonpos.mpr h12), neg_sub]
+        exact hle t₁ t₂ h12
+      · rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr h21)]
+        exact hle t₂ t₁ h21
+    have hcont_φ' : Continuous (φ' a) :=
+      (LipschitzWith.of_dist_le_mul (K := (s / 2).toNNReal) fun t₁ t₂ ↦ by
+        rw [Real.coe_toNNReal _ (half_pos hs).le, Real.dist_eq, Real.dist_eq]
+        exact hφ'_lip t₁ t₂).continuous
+    have hder_φ : ∀ t : ℝ, HasDerivAt (φ a) (φ' a t) t := fun t ↦ by
+      by_cases hm : ∃ m : ℤ, t = T + (m : ℝ) * (2 * Real.pi)
+      · obtain ⟨m, rfl⟩ := hm
+        have hcos1 : Real.cos ((T + (m : ℝ) * (2 * Real.pi)) - T) = 1 := by
+          rw [show T + (m : ℝ) * (2 * Real.pi) - T = (m : ℝ) * (2 * Real.pi) by ring]
+          exact Real.cos_int_mul_two_pi m
+        have hsin0 : Real.sin ((T + (m : ℝ) * (2 * Real.pi)) - T) = 0 := by
+          rw [show T + (m : ℝ) * (2 * Real.pi) - T = (m : ℝ) * (2 * Real.pi) by ring]
+          simpa using (Real.sin_periodic.int_mul m 0).trans Real.sin_zero
+        have hφ0 : φ a (T + (m : ℝ) * (2 * Real.pi)) = 0 := by
+          dsimp [φ]; split_ifs
+          · rw [hcos1]; ring
+          · rfl
+        have hφ'0 : φ' a (T + (m : ℝ) * (2 * Real.pi)) = 0 := by
+          dsimp [φ']; split_ifs
+          · rw [hsin0]; ring
+          · rfl
+        rw [hφ'0, hasDerivAt_iff_tendsto]
+        have hdom : Tendsto (fun y : ℝ ↦ (s / 4) * |y - (T + (m : ℝ) * (2 * Real.pi))|)
+            (𝓝 (T + (m : ℝ) * (2 * Real.pi))) (𝓝 0) := by
+          have hc : Continuous (fun y : ℝ ↦ (s / 4) * |y - (T + (m : ℝ) * (2 * Real.pi))|) := by
+            fun_prop
+          simpa using hc.tendsto (T + (m : ℝ) * (2 * Real.pi))
+        refine squeeze_zero (fun _ ↦ by positivity) (fun y ↦ ?_) hdom
+        rw [hφ0, sub_zero, smul_zero, sub_zero, Real.norm_eq_abs, Real.norm_eq_abs]
+        rcases eq_or_ne (y - (T + (m : ℝ) * (2 * Real.pi))) 0 with hy0 | hy0
+        · simp [hy0]
+        · have hquad : |φ a y| ≤ (s / 4) * |y - (T + (m : ℝ) * (2 * Real.pi))| ^ 2 := by
+            dsimp [φ]
+            split_ifs
+            · have h1sc : 1 - Real.cos (y - T) = 2 * Real.sin ((y - T) / 2) ^ 2 := by
+                have := Real.sin_sq_eq_half_sub ((y - T) / 2)
+                rw [show 2 * ((y - T) / 2) = y - T by ring] at this
+                linarith
+              have hsin_le : |Real.sin ((y - T) / 2)| ≤
+                  |y - (T + (m : ℝ) * (2 * Real.pi))| / 2 := by
+                have harg : (y - T) / 2 =
+                    (y - (T + (m : ℝ) * (2 * Real.pi))) / 2 + (m : ℝ) * Real.pi := by ring
+                rw [harg, Real.sin_add_int_mul_pi, abs_mul, abs_zpow, abs_neg, abs_one,
+                  one_zpow, one_mul]
+                exact Real.abs_sin_le_abs.trans_eq
+                  (by rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2)])
+              rw [h1sc, abs_mul, abs_of_pos (half_pos hs), abs_mul, abs_of_pos zero_lt_two,
+                abs_pow]
+              have hsq : |Real.sin ((y - T) / 2)| ^ 2 ≤
+                  (|y - (T + (m : ℝ) * (2 * Real.pi))| / 2) ^ 2 :=
+                pow_le_pow_left₀ (abs_nonneg _) hsin_le 2
+              nlinarith [hs]
+            · rw [abs_zero]; positivity
+          rw [sq, ← mul_assoc] at hquad
+          exact (inv_mul_le_iff₀ (abs_pos.mpr hy0)).mpr (by linarith [hquad])
+      · push Not at hm
+        have htT : t ≠ T := by simpa using hm 0
+        rcases lt_or_gt_of_ne htT with hlt | hgt
+        · let n := Nat.floor ((T - t) / (2 * Real.pi))
+          have hn_le : (n : ℝ) ≤ (T - t) / (2 * Real.pi) :=
+            Nat.floor_le (div_nonneg (by linarith) h2pi.le)
+          have hn_lt : (n : ℝ) < (T - t) / (2 * Real.pi) := lt_of_le_of_ne hn_le fun heq ↦ by
+            have := (eq_div_iff h2pi.ne').mp heq
+            exact hm (-(n : ℤ)) (by push_cast; linarith)
+          have hn_succ : (T - t) / (2 * Real.pi) < (n : ℝ) + 1 := Nat.lt_floor_add_one _
+          have hmem : Ioo (T - 2 * Real.pi * ((n : ℝ) + 1)) (T - 2 * Real.pi * (n : ℝ)) ∈ 𝓝 t :=
+            Ioo_mem_nhds
+              (by have := (div_lt_iff₀ h2pi).mp hn_succ; linarith)
+              (by have := (lt_div_iff₀ h2pi).mp hn_lt; linarith)
+          have hev_φ : φ a =ᶠ[𝓝 t] fun y ↦
+              if a n then (s / 2) * (1 - Real.cos (y - T)) else 0 :=
+            Eventually.mono hmem fun y hy ↦ by
+              have hyT : y < T := by
+                have : (0 : ℝ) ≤ 2 * Real.pi * (n : ℝ) := by positivity
+                linarith [hy.2]
+              have hfl : Nat.floor ((T - y) / (2 * Real.pi)) = n :=
+                (Nat.floor_eq_iff (div_nonneg (by linarith) h2pi.le)).mpr
+                  ⟨(le_div_iff₀ h2pi).mpr (by linarith [hy.2]),
+                   (div_lt_iff₀ h2pi).mpr (by linarith [hy.1])⟩
+              simp [φ, hyT, hfl]
+          have hself : φ' a t = if a n then (s / 2) * Real.sin (t - T) else 0 := by
+            simp [φ', hlt, n]
+          rw [hself]
+          refine HasDerivAt.congr_of_eventuallyEq ?_ hev_φ
+          cases ha : a n
+          · simpa [ha] using hasDerivAt_const t (0 : ℝ)
+          · simp only [↓reduceIte]
+            have hd_cos : HasDerivAt (fun y ↦ Real.cos (y - T)) (-Real.sin (t - T)) t :=
+              (((hasDerivAt_id t).sub_const T).cos).congr_deriv (by simp [id])
+            exact (((hasDerivAt_const t (1 : ℝ)).sub hd_cos).const_mul (s / 2)).congr_deriv
+              (by ring)
+        · have hmem : Ioi T ∈ 𝓝 t := Ioi_mem_nhds hgt
+          have hev_φ : φ a =ᶠ[𝓝 t] 0 := Eventually.mono hmem fun y hy ↦ by
+            dsimp [φ]; rw [ite_eq_right fun h ↦ by linarith [hy, h.1]]
+          have hself : φ' a t = 0 := by
+            dsimp [φ']; rw [ite_eq_right fun h ↦ by linarith [hgt, h.1]]
+          rw [hself]
+          exact (hasDerivAt_const t (0 : ℝ)).congr_of_eventuallyEq hev_φ
+    have hder : ∀ t : ℝ, HasDerivAt (fun u ↦ (φ a u) • e₀) ((φ' a t) • e₀) t :=
+      fun t ↦ (hder_φ t).smul_const e₀
+    have hv_bd : ∀ t : ℝ, ‖(φ' a t) • e₀‖ ≤ s := fun t ↦ by
+      rw [norm_smul, he₀, mul_one, Real.norm_eq_abs]
+      dsimp [φ']
+      split_ifs
+      · rw [abs_mul, abs_of_pos (half_pos hs)]
+        have := mul_le_of_le_one_right (half_pos hs).le (Real.abs_sin_le_one (t - T))
+        linarith
+      · rw [abs_zero]; exact hs.le
+    have hv_lip : ∀ t₁ ≤ T, ∀ t₂ ≤ T, ‖(φ' a t₁) • e₀ - (φ' a t₂) • e₀‖ ≤ 2 * s * |t₁ - t₂| :=
+      fun t₁ _ t₂ _ ↦ by
+        rw [← sub_smul, norm_smul, he₀, mul_one, Real.norm_eq_abs]
+        exact (hφ'_lip t₁ t₂).trans (by nlinarith [hs, abs_nonneg (t₁ - t₂)])
+    refine (exists_repPathSpace_iff_inLiteralOmega_and_vel_lip (s := s) (T := T)).mpr ⟨?_, ?_⟩
+    · refine ⟨⟨s, fun t _ ↦ ?_⟩, fun t₁ _ t₂ _ ↦ ?_,
+          fun t ↦ (φ' a t) • e₀, hcont_φ'.continuousOn.smul continuousOn_const,
+          fun t _ ↦ (hder t).hasDerivWithinAt, fun t₁ ht₁ t₂ ht₂ ↦ hv_lip t₁ ht₁.2 t₂ ht₂.2⟩
+      · rw [norm_smul, he₀, mul_one, Real.norm_eq_abs]
+        dsimp [φ]
+        split_ifs
+        · rw [abs_mul, abs_of_pos (half_pos hs), abs_of_nonneg (sub_nonneg.mpr (Real.cos_le_one _))]
+          nlinarith [Real.neg_one_le_cos (t - T), hs]
+        · rw [abs_zero]; exact hs.le
+      · exact convex_univ.norm_image_sub_le_of_norm_hasDerivWithin_le
+          (fun t _ ↦ (hder t).hasDerivWithinAt) (fun t _ ↦ hv_bd t) (mem_univ t₂) (mem_univ t₁)
+    · exact ⟨fun t ↦ (φ' a t) • e₀, hcont_φ'.continuousOn.smul continuousOn_const,
+        fun t _ ↦ (hder t).hasDerivWithinAt, hv_lip⟩
+  have : Nonempty (RepPathSpace s T d) := ⟨RepPathSpace.const hs.le 0⟩
+  obtain ⟨f, hf⟩ := TopologicalSpace.exists_dense_seq (RepPathSpace s T d)
+  let tpt : ℕ → ℝ := fun k ↦ T - (2 * (k : ℝ) + 1) * Real.pi
+  let a : ℕ → Bool := fun k ↦ decide (‖(f k).pos (tpt k)‖ < s / 2)
+  obtain ⟨γ, hγ⟩ := hφ_mem a
+  obtain ⟨k, hk⟩ := Metric.denseRange_iff.mp hf γ (s / 2) (half_pos hs)
+  have htpt_le : tpt k ≤ T := by dsimp [tpt]; nlinarith [Real.pi_pos]
+  have htpt_lt : tpt k < T := by dsimp [tpt]; nlinarith [Real.pi_pos]
+  have hfl : Nat.floor ((T - tpt k) / (2 * Real.pi)) = k := by
+    have hq : (T - tpt k) / (2 * Real.pi) = (k : ℝ) + 1 / 2 := by
+      dsimp [tpt]; field_simp [Real.pi_ne_zero]; ring
+    rw [hq, Nat.floor_eq_iff (by positivity)]
+    constructor <;> linarith
+  have hcos : Real.cos (tpt k - T) = -1 := by
+    have harg : tpt k - T = (((-(k : ℤ) : ℤ) : ℝ) * (2 * Real.pi)) - Real.pi := by
+      dsimp [tpt]; push_cast; ring
+    rw [harg, Real.cos_int_mul_two_pi_sub_pi (-(k : ℤ))]
+  have hγ_val : γ.pos (tpt k) = (if a k then s else 0) • e₀ := by
+    rw [hγ (tpt k) htpt_le]
+    simp only [φ, htpt_lt, hfl, true_and, hcos]
+    split_ifs
+    · congr 1; ring
+    · rfl
+  have hdist : ‖γ.pos (tpt k) - (f k).pos (tpt k)‖ < s / 2 :=
+    (RepPathSpace.norm_pos_sub_le_dist γ (f k) (tpt k)).trans_lt
+      ((le_add_of_nonneg_right dist_nonneg).trans_lt (by rwa [← RepPathSpace.dist_eq]))
+  rw [hγ_val] at hdist
+  by_cases hc : ‖(f k).pos (tpt k)‖ < s / 2
+  · have ha : a k = true := decide_eq_true hc
+    rw [ha, ite_eq_left rfl] at hdist
+    have hnorm : ‖s • e₀‖ = s := by
+      rw [norm_smul, he₀, mul_one, Real.norm_eq_abs, abs_of_pos hs]
+    have htri := norm_sub_norm_le (s • e₀) ((f k).pos (tpt k))
+    rw [hnorm] at htri
+    linarith
+  · have ha : a k = false := decide_eq_false hc
+    rw [ha, ite_eq_right Bool.false_ne_true, zero_smul, zero_sub, norm_neg] at hdist
+    exact hc hdist
 
 end LiteralErrata
 

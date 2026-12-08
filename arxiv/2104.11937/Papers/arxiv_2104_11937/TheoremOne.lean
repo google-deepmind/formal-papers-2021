@@ -12,7 +12,7 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.Analysis.InnerProductSpace.GazeauKlauder
+public import Papers.arxiv_2104_11937.Prerequisites.Analysis.InnerProductSpace.GazeauKlauder
 public import Papers.arxiv_2104_11937.QuantumGraphs
 public import Papers.arxiv_2104_11937.JaynesCummings
 

@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
 version: "v0.4"
 
 project:
@@ -41,6 +42,11 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
+  - id: "https://github.com/Coq-Polyhedra/Coq-Polyhedra"
+    name: "Companion Rocq/Coq/HOL4/HOL-Light formalization (Xavier Allamigeon, Ricardo D. Katz, Pierre-Yves Strub)"
+    relationship: "independent"
+    url: "https://github.com/Coq-Polyhedra/Coq-Polyhedra"
+    note: "Original Rocq/Coq/HOL4/HOL-Light formalization referenced in arXiv:2104.15021; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:
@@ -50,9 +56,9 @@ automation:
 
 status:
   axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
   sorry_count: 0
   sorry_in_definitions: 0
 

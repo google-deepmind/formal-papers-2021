@@ -109,3 +109,7 @@ The formalization states its theorems on upstream canonical carriers:
 | `ShortInterval.lean` | Proposition 3 (L467–527) | `ShortIntervalDivAt`, `eventually_short_interval_div_prop_tech_param`, `eventually_short_interval_div_of_sum_primePowersIn_le`, `eventually_exists_pruned_or_short_interval_div` |
 | `Iterative.lean` | Proposition 1 (L147–157, L565–579) | `eventually_exists_subset_recSum_eq_one_div_mem_Icc` |
 | `MainResults.lean` | Theorem 1 (L62–64); Theorem 2 (L70–76, L262–278, L624–627); Theorem 3 & $\lambda(N)$ bounds (L77–84, L215–240, L634–638); Corollary 1 (L181–198) | `eventually_exists_subset_recSum_eq_one_of_prime_div`, `exists_const_eventually_exists_subset_recSum_eq_one`, `exists_const_forall_sixteen_le_exists_subset_recSum_eq_one`, `exists_const_eventually_maxUnitFracAvoid_le`, `exists_consts_eventually_maxUnitFracAvoid_bounds`, `exists_finset_recSum_eq_one_of_upperNaturalDensity_pos`, `exists_finset_recSum_eq_one_of_hasAsymptoticDensity_pos`, `exists_finset_recSum_eq_one_of_upperLogarithmicDensity_pos`, `hasAsymptoticDensity_Ici_two`, `lowerAsymptoticDensity_Ici_two_eq_one`, `upperNaturalDensity_Ici_two_eq_one`, `exists_monochromatic_finset_recSum_eq_one`, `exists_monochromatic_finset_recSum_eq_one_on_Ici` |
+
+## Related formalizations
+
+- **unit-fractions (Lean formalization by Bloom and Mehta)** ([https://github.com/b-mehta/unit-fractions](https://github.com/b-mehta/unit-fractions)) — Authors' original Lean formalization accompanying arXiv:2112.03726.

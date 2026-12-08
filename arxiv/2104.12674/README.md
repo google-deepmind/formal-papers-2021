@@ -58,3 +58,7 @@ The formalization faithfully reproduces all four parts of Paulson's development 
 ## Formalization Notes
 
 **Paper**: Lawrence C. Paulson, *"The Relative Consistency of the Axiom of Choice Mechanized Using Isabelle/ZF"*, LMS Journal of Computation and Mathematics, Volume 6, 2003, pp. 198–248 (`arXiv:2104.12674`, version `arXiv:2104.12674v1`, DOI: https://doi.org/10.1112/S1461157000000449).
+
+## Related formalizations
+
+- **Original Isabelle/AFP formalization (Lawrence C. Paulson)** — Original Isabelle/AFP formalization described in arXiv:2104.12674; this Lean 4 package is an independent AI-generated formalization from the paper.

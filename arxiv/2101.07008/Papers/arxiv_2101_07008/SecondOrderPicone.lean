@@ -43,8 +43,10 @@ locus of `u`.
 * `Papers.arxiv_2101_07008.regModSq`, `Papers.arxiv_2101_07008.regMod`,
   `Papers.arxiv_2101_07008.piconeSecondRegR`: smooth regularized modulus
   `\sqrt{\|u\|^2 + \varepsilon^2}` and regularized second-order Picone expression.
-* `Papers.arxiv_2101_07008.piconeSecondRegR_ge`: global lower bound everywhere on `E` (without
-  `u x ≠ 0`) when `1 < p`, `0 < \varepsilon`, `0 < v x`, and `Δ v x < 0`.
+* `Papers.arxiv_2101_07008.piconeSecondRegR_ge`,
+  `Papers.arxiv_2101_07008.piconeSecondRegAbs_ge`: global lower bounds everywhere on `E` (without
+  `u x ≠ 0`) when `1 < p`, `0 < \varepsilon`, `0 < v x`, and `Δ v x < 0` (against both `‖Δ u‖^p`
+  and `|Δ |u||^p`).
 * `Papers.arxiv_2101_07008.contDiffOn_regMod_quot`,
   `Papers.arxiv_2101_07008.regModQuotTestFunction`: `C^2` regularity on `Ω` and construction of
   `((regMod ε u)^p - ε^p) / v^{p-1}` in `𝓓^{2}(Ω, ℝ)` when `u` is `C^2` with compact support
@@ -485,15 +487,140 @@ private theorem neg_norm_laplacian_le_laplacian_regMod {ε : ℝ} (hε : 0 < ε)
   have hmul : w x * (-‖Δ u x‖) ≤ w x * Δ w x := by linarith
   exact le_of_mul_le_mul_left hmul hwx
 
-/-- Smooth regularized complex-valued second-order Picone inequality: for `1 < p`, `0 < ε`,
-`ContDiffAt ℝ 2 u x`, `ContDiffAt ℝ 2 v x`, `0 < v x`, and `Δ v x < 0`, we have
-`-(ε ^ p * |Δ v x| ^ (p - 1) * Δ (fun y ↦ v y ^ (-(p - 1))) x) ≤ piconeSecondRegR p ε u v x`
-everywhere on `E`, without assuming `u x ≠ 0`. -/
-theorem piconeSecondRegR_ge {p ε : ℝ} (hp : 1 < p) (hε : 0 < ε) {u : E → ℂ} {v : E → ℝ}
-    {x : E} (hu : ContDiffAt ℝ 2 u x) (hv : ContDiffAt ℝ 2 v x) (hvx : 0 < v x)
-    (hΔv : Δ v x < 0) :
+/-- At a zero of a `C^2` complex-valued function `u`, `regMod ε u` attains a global minimum, hence
+`0 ≤ Δ (regMod ε u) x` for `0 < ε`. -/
+private theorem zero_le_laplacian_regMod_of_eq_zero {ε : ℝ} (hε : 0 < ε)
+    {u : E → ℂ} {x : E} (hu : ContDiffAt ℝ 2 u x) (hux : u x = 0) :
+    0 ≤ Δ (regMod ε u) x := by
+  let w : E → ℝ := regMod ε u
+  have hsq : ContDiffAt ℝ 2 (regModSq ε u) x := (hu.norm_sq ℝ).add contDiffAt_const
+  have hw : ContDiffAt ℝ 2 w x := hsq.sqrt (regModSq_pos hε u x).ne'
+  have hwx : 0 < w x := regMod_pos hε u x
+  have hw_sq_eq : (fun y ↦ w y * w y) = fun y ↦ ‖u y‖ ^ 2 + ε ^ 2 := by
+    funext y
+    rw [← sq, regMod_sq, regModSq_apply]
+  have hΔ_left : Δ (fun y ↦ w y * w y) x = 2 * w x * Δ w x + 2 * ‖gradient w x‖ ^ 2 := by
+    rw [hw.laplacian_fun_mul hw, real_inner_self_eq_norm_sq]
+    ring
+  let b := stdOrthonormalBasis ℝ E
+  have hΔ_right : Δ (fun y ↦ w y * w y) x =
+      2 * ∑ i, ‖fderiv ℝ u x (b i)‖ ^ 2 + 2 * ⟪u x, Δ u x⟫_ℝ := by
+    have hadd : (fun y ↦ ‖u y‖ ^ 2 + ε ^ 2) = (fun y ↦ ‖u y‖ ^ 2) + fun _ ↦ ε ^ 2 := rfl
+    rw [hw_sq_eq, hadd, (hu.norm_sq ℝ).laplacian_add contDiffAt_const]
+    simp only [laplacian_const, Pi.zero_apply, add_zero]
+    exact hu.laplacian_norm_sq b
+  have hgrad_zero : ‖gradient w x‖ ^ 2 = 0 := by
+    have hnorm : ‖gradient w x‖ ^ 2 = ∑ i, ⟪gradient w x, b i⟫_ℝ ^ 2 := by
+      rw [← b.sum_sq_inner_left (gradient w x)]
+    rw [hnorm]
+    refine Finset.sum_eq_zero fun i _ ↦ ?_
+    have hfd_eq : fderiv ℝ (fun y ↦ w y * w y) x (b i) =
+        fderiv ℝ (fun y ↦ ‖u y‖ ^ 2 + ε ^ 2) x (b i) := by
+      rw [hw_sq_eq]
+    have hwd : DifferentiableAt ℝ w x := hw.differentiableAt (by norm_num)
+    have hud : DifferentiableAt ℝ u x := hu.differentiableAt (by norm_num)
+    have hfd1 : fderiv ℝ (fun y ↦ w y * w y) x (b i) = 2 * w x * ⟪gradient w x, b i⟫_ℝ := by
+      rw [fderiv_fun_mul hwd hwd]
+      simp only [add_apply, smul_apply, smul_eq_mul, inner_gradient_left]
+      ring
+    have hfd2 : fderiv ℝ (fun y ↦ ‖u y‖ ^ 2 + ε ^ 2) x (b i) =
+        2 * ⟪u x, fderiv ℝ u x (b i)⟫_ℝ := by
+      rw [fderiv_add_const, hud.hasFDerivAt.norm_sq.fderiv]
+      simp
+      ring
+    rw [hfd1, hfd2, hux, inner_zero_left, mul_zero] at hfd_eq
+    have hinner0 : ⟪gradient w x, b i⟫_ℝ = 0 := by
+      rcases mul_eq_zero.mp hfd_eq with h2w | h0
+      · linarith
+      · exact h0
+    simp [hinner0]
+  have hsum_nn : 0 ≤ ∑ i, ‖fderiv ℝ u x (b i)‖ ^ 2 := Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
+  rw [hux, inner_zero_left, mul_zero, add_zero] at hΔ_right
+  have hprod : 0 ≤ w x * Δ w x := by linarith
+  exact nonneg_of_mul_nonneg_right hprod hwx
+
+/-- Pointwise comparison `- |Δ |u| x| ≤ Δ (regMod ε u) x` at any point where `u` is `C^2` and
+`u x ≠ 0`, proved via `Δ (regMod ε u ^ 2) = Δ (‖u‖ ^ 2)` and `‖∇(regMod ε u)‖ ≤ ‖∇‖u‖‖`. -/
+private theorem neg_abs_laplacian_norm_le_laplacian_regMod {ε : ℝ} (hε : 0 < ε)
+    {u : E → ℂ} {x : E} (hu : ContDiffAt ℝ 2 u x) (hux : u x ≠ 0) :
+    -|Δ (fun y ↦ ‖u y‖) x| ≤ Δ (regMod ε u) x := by
+  let w : E → ℝ := regMod ε u
+  let r : E → ℝ := fun y ↦ ‖u y‖
+  have hsq : ContDiffAt ℝ 2 (regModSq ε u) x := (hu.norm_sq ℝ).add contDiffAt_const
+  have hw : ContDiffAt ℝ 2 w x := hsq.sqrt (regModSq_pos hε u x).ne'
+  have hr : ContDiffAt ℝ 2 r x := by
+    have hnsq : ContDiffAt ℝ 2 (fun y ↦ ‖u y‖ ^ 2) x := hu.norm_sq ℝ
+    have hsqrt : ContDiffAt ℝ 2 (fun y ↦ Real.sqrt (‖u y‖ ^ 2)) x :=
+      hnsq.sqrt (sq_pos_of_pos (norm_pos_iff.mpr hux)).ne'
+    refine hsqrt.congr_of_eventuallyEq (Filter.Eventually.of_forall fun y ↦ ?_)
+    exact (Real.sqrt_sq (norm_nonneg (u y))).symm
+  have hwx : 0 < w x := regMod_pos hε u x
+  have hrx_nn : 0 ≤ r x := norm_nonneg (u x)
+  have hw_sq_eq : (fun y ↦ w y * w y) = (fun y ↦ r y * r y) + fun _ ↦ ε ^ 2 := by
+    funext y
+    simp only [Pi.add_apply, ← sq, w, r, regMod_sq, regModSq_apply]
+  have hΔ_left : Δ (fun y ↦ w y * w y) x = 2 * w x * Δ w x + 2 * ‖gradient w x‖ ^ 2 := by
+    rw [hw.laplacian_fun_mul hw, real_inner_self_eq_norm_sq]
+    ring
+  have hΔ_right : Δ (fun y ↦ w y * w y) x = 2 * r x * Δ r x + 2 * ‖gradient r x‖ ^ 2 := by
+    rw [hw_sq_eq, (hr.mul hr).laplacian_add contDiffAt_const]
+    simp only [laplacian_const, Pi.zero_apply, add_zero]
+    rw [hr.laplacian_fun_mul hr, real_inner_self_eq_norm_sq]
+    ring
+  let b := stdOrthonormalBasis ℝ E
+  have hgrad_le : ‖gradient w x‖ ^ 2 ≤ ‖gradient r x‖ ^ 2 := by
+    rw [← b.sum_sq_inner_left (gradient w x), ← b.sum_sq_inner_left (gradient r x)]
+    refine Finset.sum_le_sum fun i _ ↦ ?_
+    have hfd_eq : fderiv ℝ (fun y ↦ w y * w y) x (b i) =
+        fderiv ℝ (fun y ↦ r y * r y + ε ^ 2) x (b i) := by
+      change fderiv ℝ (fun y ↦ w y * w y) x (b i) =
+        fderiv ℝ ((fun y ↦ r y * r y) + fun _ ↦ ε ^ 2) x (b i)
+      rw [hw_sq_eq]
+    have hwd : DifferentiableAt ℝ w x := hw.differentiableAt (by norm_num)
+    have hrd : DifferentiableAt ℝ r x := hr.differentiableAt (by norm_num)
+    have hfd1 : fderiv ℝ (fun y ↦ w y * w y) x (b i) = 2 * w x * ⟪gradient w x, b i⟫_ℝ := by
+      rw [fderiv_fun_mul hwd hwd]
+      simp only [add_apply, smul_apply, smul_eq_mul, inner_gradient_left]
+      ring
+    have hfd2 : fderiv ℝ (fun y ↦ r y * r y + ε ^ 2) x (b i) =
+        2 * r x * ⟪gradient r x, b i⟫_ℝ := by
+      rw [fderiv_add_const, fderiv_fun_mul hrd hrd]
+      simp only [add_apply, smul_apply, smul_eq_mul, inner_gradient_left]
+      ring
+    rw [hfd1, hfd2] at hfd_eq
+    have hmul : w x * ⟪gradient w x, b i⟫_ℝ = r x * ⟪gradient r x, b i⟫_ℝ := by linarith
+    have hsq_le : w x ^ 2 * ⟪gradient w x, b i⟫_ℝ ^ 2 ≤
+        w x ^ 2 * ⟪gradient r x, b i⟫_ℝ ^ 2 := by
+      calc w x ^ 2 * ⟪gradient w x, b i⟫_ℝ ^ 2
+          = (w x * ⟪gradient w x, b i⟫_ℝ) ^ 2 := by ring
+        _ = (r x * ⟪gradient r x, b i⟫_ℝ) ^ 2 := by rw [hmul]
+        _ = r x ^ 2 * ⟪gradient r x, b i⟫_ℝ ^ 2 := by ring
+        _ ≤ (r x ^ 2 + ε ^ 2) * ⟪gradient r x, b i⟫_ℝ ^ 2 := by
+          gcongr
+          exact le_add_of_nonneg_right (sq_nonneg ε)
+        _ = w x ^ 2 * ⟪gradient r x, b i⟫_ℝ ^ 2 := by
+          simp only [w, r, regMod_sq, regModSq_apply]
+    exact le_of_mul_le_mul_left hsq_le (sq_pos_of_pos hwx)
+  have hr_le_w : r x ≤ w x := norm_le_regMod ε u x
+  have hrx_Δr : -(w x * |Δ r x|) ≤ r x * Δ r x := by
+    have h1 : -(r x * |Δ r x|) ≤ r x * Δ r x := by
+      have := mul_le_mul_of_nonneg_left (neg_abs_le (Δ r x)) hrx_nn
+      linarith
+    have h2 : r x * |Δ r x| ≤ w x * |Δ r x| :=
+      mul_le_mul_of_nonneg_right hr_le_w (abs_nonneg _)
+    linarith
+  have hprod : w x * (-|Δ r x|) ≤ w x * Δ w x := by linarith
+  exact le_of_mul_le_mul_left hprod hwx
+
+/-- Shared regularized second-order Picone lower bound given any nonnegative `a` satisfying
+`-a ≤ Δ (regMod ε u) x`. -/
+private theorem piconeSecondReg_ge_of_lower_bound {p ε a : ℝ} (hp : 1 < p) (hε : 0 < ε)
+    (ha : 0 ≤ a) {u : E → ℂ} {v : E → ℝ} {x : E} (hu : ContDiffAt ℝ 2 u x)
+    (hv : ContDiffAt ℝ 2 v x) (hvx : 0 < v x) (hΔv : Δ v x < 0)
+    (hΔ : -a ≤ Δ (regMod ε u) x) :
     -(ε ^ p * |Δ v x| ^ (p - 1) * Δ (fun y ↦ v y ^ (-(p - 1))) x) ≤
-      piconeSecondRegR p ε u v x := by
+      a ^ p - Δ (fun y ↦ ((regMod ε u y) ^ p - ε ^ p) / v y ^ (p - 1)) x *
+        |Δ v x| ^ (p - 2) * Δ v x := by
   let w : E → ℝ := regMod ε u
   have hw : ContDiffAt ℝ 2 w x :=
     ((hu.norm_sq ℝ).add contDiffAt_const).sqrt (regModSq_pos hε u x).ne'
@@ -514,14 +641,21 @@ theorem piconeSecondRegR_ge {p ε : ℝ} (hp : 1 < p) (hε : 0 < ε) {u : E → 
       hnum.laplacian_sub (hvp.const_smul (ε ^ p))]
     change Δ (fun y ↦ w y ^ p / v y ^ (p - 1)) x - Δ (ε ^ p • fun y ↦ v y ^ (-(p - 1))) x = _
     rw [laplacian_smul (𝕜 := ℝ) (ε ^ p) hvp, smul_eq_mul]
-  rw [piconeSecondRegR_apply, hΔsplit, abs_rpow_sub_two_mul_of_neg hΔv]
+  rw [hΔsplit]
+  have hprod_dv :
+      (Δ (fun y ↦ w y ^ p / v y ^ (p - 1)) x - ε ^ p * Δ (fun y ↦ v y ^ (-(p - 1))) x) *
+          |Δ v x| ^ (p - 2) * Δ v x =
+        -((Δ (fun y ↦ w y ^ p / v y ^ (p - 1)) x - ε ^ p * Δ (fun y ↦ v y ^ (-(p - 1))) x) *
+          |Δ v x| ^ (p - 1)) := by
+    rw [mul_assoc, abs_rpow_sub_two_mul_of_neg hΔv, mul_neg]
+  rw [hprod_dv]
   have hΔw := laplacian_rpow_div_rpow (p := p) hw hwx hv hvx
   have hdv_pos : -Δ v x * |Δ v x| ^ (p - 1) = |Δ v x| ^ p := by
     have habs : |Δ v x| = -Δ v x := abs_of_neg hΔv
     have hpos : 0 < |Δ v x| := abs_pos.mpr hΔv.ne
     rw [← habs, ← Real.rpow_one_add' hpos.le (by linarith : (1 : ℝ) + (p - 1) ≠ 0)]
     ring_nf
-  have hmain : 0 ≤ ‖Δ u x‖ ^ p + Δ (fun y ↦ w y ^ p / v y ^ (p - 1)) x * |Δ v x| ^ (p - 1) := by
+  have hmain : 0 ≤ a ^ p + Δ (fun y ↦ w y ^ p / v y ^ (p - 1)) x * |Δ v x| ^ (p - 1) := by
     rw [hΔw]
     have hp0 : 0 ≤ p := zero_le_one.trans hp.le
     have hp1 : 0 ≤ p - 1 := sub_nonneg.mpr hp.le
@@ -531,12 +665,11 @@ theorem piconeSecondRegR_ge {p ε : ℝ} (hp : 1 < p) (hε : 0 < ε) {u : E → 
       refine mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hp0 hp1) ?_) ?_) (sq_nonneg _)
       · exact div_nonneg (Real.rpow_nonneg hwx.le _) (Real.rpow_nonneg hvx.le _)
       · exact Real.rpow_nonneg (abs_nonneg _) _
-    have hYoung := young_picone_ineq (norm_nonneg (Δ u x))
-      (mul_nonneg hr (abs_nonneg (Δ v x))) hp
+    have hYoung := young_picone_ineq ha (mul_nonneg hr (abs_nonneg (Δ v x))) hp
     rw [Real.mul_rpow hr (abs_nonneg _), Real.mul_rpow hr (abs_nonneg _)] at hYoung
     have hc : 0 ≤ p * (w x / v x) ^ (p - 1) * |Δ v x| ^ (p - 1) :=
       mul_nonneg (mul_nonneg hp0 (Real.rpow_nonneg hr _)) (Real.rpow_nonneg (abs_nonneg _) _)
-    have hΔu := mul_le_mul_of_nonneg_left (neg_norm_laplacian_le_laplacian_regMod hε hu) hc
+    have hΔu := mul_le_mul_of_nonneg_left hΔ hc
     have hcomb :
         (p * (w x / v x) ^ (p - 1) * Δ w x - (p - 1) * (w x / v x) ^ p * Δ v x +
             p * (p - 1) * (w x ^ (p - 2) / v x ^ (p - 1)) *
@@ -549,6 +682,36 @@ theorem piconeSecondRegR_ge {p ε : ℝ} (hp : 1 < p) (hε : 0 < ε) {u : E → 
     rw [hcomb, hdv_pos]
     linarith
   linarith
+
+/-- Smooth regularized complex-valued second-order Picone inequality: for `1 < p`, `0 < ε`,
+`ContDiffAt ℝ 2 u x`, `ContDiffAt ℝ 2 v x`, `0 < v x`, and `Δ v x < 0`, we have
+`-(ε ^ p * |Δ v x| ^ (p - 1) * Δ (fun y ↦ v y ^ (-(p - 1))) x) ≤ piconeSecondRegR p ε u v x`
+everywhere on `E`, without assuming `u x ≠ 0`. -/
+theorem piconeSecondRegR_ge {p ε : ℝ} (hp : 1 < p) (hε : 0 < ε) {u : E → ℂ} {v : E → ℝ}
+    {x : E} (hu : ContDiffAt ℝ 2 u x) (hv : ContDiffAt ℝ 2 v x) (hvx : 0 < v x)
+    (hΔv : Δ v x < 0) :
+    -(ε ^ p * |Δ v x| ^ (p - 1) * Δ (fun y ↦ v y ^ (-(p - 1))) x) ≤
+      piconeSecondRegR p ε u v x := by
+  rw [piconeSecondRegR_apply]
+  have h := piconeSecondReg_ge_of_lower_bound hp hε (norm_nonneg (Δ u x)) hu hv hvx hΔv
+    (neg_norm_laplacian_le_laplacian_regMod hε hu)
+  linarith
+
+/-- Smooth regularized second-order Picone lower bound against `|Δ |u||^p` (zeroed on `{u = 0}`),
+valid at every `x : E` without assuming `u x ≠ 0` or `C^2` regularity of `‖u‖`. -/
+theorem piconeSecondRegAbs_ge {p ε : ℝ} (hp : 1 < p) (hε : 0 < ε) {u : E → ℂ} {v : E → ℝ}
+    {x : E} (hu : ContDiffAt ℝ 2 u x) (hv : ContDiffAt ℝ 2 v x) (hvx : 0 < v x)
+    (hΔv : Δ v x < 0) :
+    -(ε ^ p * |Δ v x| ^ (p - 1) * Δ (fun y ↦ v y ^ (-(p - 1))) x) ≤
+      (if u x ≠ 0 then |Δ (fun y ↦ ‖u y‖) x| ^ p else 0) -
+        Δ (fun y ↦ ((regMod ε u y) ^ p - ε ^ p) / v y ^ (p - 1)) x *
+          |Δ v x| ^ (p - 2) * Δ v x := by
+  split_ifs with hux
+  · exact piconeSecondReg_ge_of_lower_bound hp hε (abs_nonneg _) hu hv hvx hΔv
+      (neg_abs_laplacian_norm_le_laplacian_regMod hε hu hux)
+  · have h0 := piconeSecondReg_ge_of_lower_bound (a := 0) hp hε le_rfl hu hv hvx hΔv
+      (by simpa using zero_le_laplacian_regMod_of_eq_zero hε hu (not_ne_iff.mp hux))
+    simpa [Real.zero_rpow (zero_lt_one.trans hp).ne'] using h0
 
 end PiconeTheorems
 
