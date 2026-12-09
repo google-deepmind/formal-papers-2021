@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "bonilla-nadal-2021"
+  description: "Lean 4 formalization of Chapter 5 of \"Dependent Typing through Closed Cartesian Categories\" (Pedro Bonilla Nadal, UAM Master's Thesis, 2021)."
+  authors:
+    - "Pedro Bonilla Nadal"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Dependent Typing through Closed Cartesian Categories"
+    authors:
+      - "Pedro Bonilla Nadal"
+    id: "bonilla-nadal-2021"
+    type: "other"
+    relationship: "formalizes"
+    license: "Apache-2.0"
+    license_url: "https://www.apache.org/licenses/LICENSE-2.0"
+    author_endorsement: "participated"
+    year: 2021
+    url: "https://github.com/pedrobn23/Master-thesis"
+    source_category: "other"
+    venue: "Master's Thesis, Universidad Autónoma de Madrid (September 2021)"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"
