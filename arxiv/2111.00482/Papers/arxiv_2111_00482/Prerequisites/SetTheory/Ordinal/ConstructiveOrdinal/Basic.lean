@@ -1,10 +1,14 @@
 module
 
 /- Source paper attribution (adapted work):
-   Adapted (AI-generated Lean 4 formalization) from: Tom de Jong, Nicolai Kraus, Fredrik Nordvall Forsberg, Chuangjie Xu, "Constructive Ordinal Exponentiation", arXiv:2501.14542, https://arxiv.org/abs/2501.14542.
-   Original paper copyright (c) 2025 the author(s), licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties.
-   Modifications: mathematical statements and proofs formalized in Lean 4; no endorsement
-   by the original authors is implied. See README.md.
+   Adapted (AI-generated Lean 4 formalization; shared prerequisite from arXiv:2501.14542
+   imported by arxiv:2111.00482) from: Tom de Jong, Nicolai Kraus, Fredrik Nordvall Forsberg,
+   Chuangjie Xu, "Constructive Ordinal Exponentiation", arXiv:2501.14542,
+   https://arxiv.org/abs/2501.14542v6.
+   Original paper copyright (c) 2025 the author(s), licensed under CC BY 4.0
+   (https://creativecommons.org/licenses/by/4.0/), provided without warranties.
+   Modifications: mathematical statements and proofs formalized in Lean 4; no endorsement by
+   the original authors is implied. See README.md.
 -/
 
 public import Mathlib.Order.InitialSeg

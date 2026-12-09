@@ -1,10 +1,13 @@
 module
 
 /- Source paper attribution (adapted work):
-   Adapted (AI-generated Lean 4 formalization) from: Ernie Croot, Vsevolod F. Lev, Péter Pál Pach, "Past and future of the cap set problem", arXiv:2408.02328, https://arxiv.org/abs/2408.02328.
-   Original paper copyright (c) 2024 the author(s), licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties.
-   Modifications: mathematical statements and proofs formalized in Lean 4; no endorsement
-   by the original authors is implied. See README.md.
+   Adapted (AI-generated Lean 4 formalization; shared prerequisite from arXiv:2408.02328
+   imported by arxiv:2112.12620) from: Ernie Croot, Vsevolod F. Lev, Péter Pál Pach, "Past and
+   future of the cap set problem", arXiv:2408.02328, https://arxiv.org/abs/2408.02328v1.
+   Original paper copyright (c) 2024 the author(s), licensed under CC BY 4.0
+   (https://creativecommons.org/licenses/by/4.0/), provided without warranties.
+   Modifications: mathematical statements and proofs formalized in Lean 4; no endorsement by
+   the original authors is implied. See README.md.
 -/
 
 public import PaperLib.Combinatorics.Additive.CapSet
