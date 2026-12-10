@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Papers.arxiv_2108_03735"
+  description: "Lean 4 formalization of \"Constructing deterministic omega-automata from examples by an extension of the RPNI algorithm\" (arxiv:2108.03735): consistency algorithms, the Sprout algorithm, and the core statement of Theorem 9."
+  authors:
+    - "León Bohn"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Constructing deterministic $\\omega$-automata from examples by an extension of the RPNI algorithm"
+    authors:
+      - "León Bohn"
+      - "Christof Löding"
+    id: "arxiv:2108.03735"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "participated"
+    year: 2021
+    url: "https://arxiv.org/abs/2108.03735"
+    source_category: "arxiv"
+    arxiv: "2108.03735"
+    arxiv_version: "v1"
+    submitted_date: "2021-08-08"
+    updated_date: "2021-08-08"
+
+classification:
+  arxiv:
+    - "cs.FL"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-sonnet-5-5"
+      framework: "pi coding agent"
+
+status:
+  scope: "Sections 2-4 up to the core statement of Theorem 9 (Sprout learns every IRC language from a finite characteristic sample); complexity bounds, Propositions 10-11 and Section 5 are not formalized (see README.md)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.arxiv_2108_03735.Sprout.theorem9_core"
+      file: "Papers/arxiv_2108_03735/ThmMain.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2108_03735.Sprout.sprout_consistent"
+      file: "Papers/arxiv_2108_03735/SproutProp8.lean"
+      sorry_count: 0
+
+review:
+  status: "agent-reviewed"
