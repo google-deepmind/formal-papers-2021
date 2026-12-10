@@ -99,6 +99,10 @@ bound (`main.tex:237`; see `## Formalization Notes`).
 | Section 4 (Godsil–Newman) | Laplacian coclique bound `α ≤ n(1 - δ / φ)`, regular reduction, repaired `L`-equitability, disproof & `(K₃ ⊔ P₃)ᶜ` counterexample | [`GodsilNewman.lean`](Papers/arxiv_2102_05529/GodsilNewman.lean): `godsil_newman_quotient_coclique`, `godsil_newman_bound`, `godsil_newman_regular_eq_hoffman`, `godsil_newman_eq_lapEquitable`, `godsil_newman_eq_regular_adjEquitable`, `godsilNewmanCounterexample_spec`, `not_godsil_newman_eq_adjEquitable` |
 | Non-vacuity & sharpness | Witnesses on `C₄`, `⊥` (`Fin 2`), `C₅`, non-regular `K_{2,3}` (`completeBipartiteGraph (Fin 2) (Fin 3)`), `K₃ ⊕ K₂`, `-A_{K₂}` | [`Examples.lean`](Papers/arxiv_2102_05529/Examples.lean) & [`WeightedHoffman.lean`](Papers/arxiv_2102_05529/WeightedHoffman.lean) |
 
+## Related formalizations
+
+- [https://github.com/mattppal/hoffman-ratio](https://github.com/mattppal/hoffman-ratio) — Independent Lean 4 formalization referencing arXiv:2102.05529.
+
 ## Verification
 
 Built and checked from `Papers.arxiv_2102_05529` (imports `Papers.arxiv_2102_05529.{HoffmanBound,HistoryAndSRG,WeightedHoffman,InterlacingApplications,GodsilNewman,Examples}`):
