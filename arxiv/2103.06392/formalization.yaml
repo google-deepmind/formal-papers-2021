@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Papers.arxiv_2103_06392"
+  description: "Lean 4 formalization of \"Design and Analysis of Bipartite Experiments under a Linear Exposure-Response Model\" (arxiv:2103.06392): unbiasedness, mean squared error bound, consistency and asymptotic normality (via Ross's Wasserstein bound, Lemma A.4) for the exposure-reweighted linear (ERL) estimator under independent cluster designs; the variance estimator and Wald interval under corrected growth conditions; the Exposure-Design / Corr-Clust correspondence; and counterexamples with sharp repairs for the source discrepancies listed in README.md."
+  authors:
+    - "Jeffrey Arnold"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Design and Analysis of Bipartite Experiments under a Linear Exposure-Response Model"
+    authors:
+      - "Christopher Harshaw"
+      - "Fredrik Sävje"
+      - "David Eisenstat"
+      - "Vahab Mirrokni"
+      - "Jean Pouget-Abadie"
+    id: "arxiv:2103.06392"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2021
+    url: "https://arxiv.org/abs/2103.06392v3"
+    source_category: "arxiv"
+    arxiv: "2103.06392"
+    arxiv_version: "v3"
+    submitted_date: "2021-03-11"
+    updated_date: "2021-12-01"
+
+classification:
+  arxiv:
+    - "stat.ME"
+    - "math.ST"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/Jiyuan-Tan/CausalSmith"
+    relationship: "adapts"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Claude Code"
+      prompting_notes: "Written with Claude (an AI coding assistant) under Jeffrey Arnold's direction; the statements and source discrepancies were checked by separate AI review agents and by exact-arithmetic tests; Jeffrey Arnold is responsible for the submission."
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: >-
+    Thm 5.1 is false for general designs (the section 5.1 zero-covariance rule
+    fails when uncorrelated exposures are dependent; counterexample under
+    complete randomization) and is proved for independent cluster designs. The
+    printed b_ii in Appendix B.1 has the wrong sign. Prop 5.2's excess is
+    O(|E| d_out/n), not O(|E|/n), and its fallback is not conservative term by
+    term. Thm 5.3 and Cor 5.4 (with Lemma B.5) are proved under stronger or
+    corrected growth conditions; the printed conditions are not disproved.
+    Lemma A.4 is proved under the pair-dependency-neighborhood condition,
+    which independent cluster designs satisfy, with PaperLib's constant
+    √26 ≤ √28. See
+    README.md#formalization-notes.
+
+review:
+  status: "agent-reviewed"
