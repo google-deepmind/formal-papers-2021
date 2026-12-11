@@ -1,0 +1,173 @@
+module
+
+/- Source paper attribution (adapted work):
+   Adapted (AI-generated Lean 4 formalization) from: Peter J. Cameron, Pallabi Manna, Ranjit
+   Mehatari, "On finite groups whose power graph is a cograph", arXiv:2106.14217 (v3),
+   https://arxiv.org/abs/2106.14217, DOI: https://doi.org/10.1016/j.jalgebra.2021.09.034.
+   Original paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
+   (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
+   https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   statements and proofs translated and formalized in Lean 4; no endorsement by the original
+   authors is implied. See README.md.
+-/
+
+public import Papers.arxiv_2106_14217.Minimal
+public import Papers.arxiv_2106_14217.EPPO
+public import Mathlib.GroupTheory.SpecificGroups.Dihedral
+import Papers.arxiv_2106_14217.Symmetric
+import Papers.arxiv_2106_14217.Examples
+
+/-!
+# Non-vacuity witnesses
+
+The custom predicates and the joint hypotheses of the headline theorems are satisfiable by
+non-degenerate examples:
+
+- `isCographWitness_nonvacuous`: `S₆` has a Theorem 3.1 witness, so both sides of `thm_3_1` and
+  `cor_3_3` occur (`S₆` is not a power-cograph group, `D₁₂` is: `isPCG_D12`).
+- `isEPPO_nonvacuous`: the dihedral group of order `8` is EPPO and non-cyclic.
+- `hasGKEdge_nonvacuous`: `C₁₂` has an edge in its Gruenberg–Kegel graph.
+- `thm_4_1_hyps`: in `D₆` (`DihedralGroup 3`), there are distinct maximal cyclic subgroups
+  (`⟨r 1⟩` of order `3` and `⟨sr 0⟩` of order `2`), any two distinct maximal cyclic subgroups
+  intersect trivially, and `D₆` is a power-cograph group.
+-/
+
+public section
+
+open Subgroup
+
+namespace Papers.arxiv_2106_14217
+
+/-- **Non-vacuity of `IsCographWitness`.** -/
+theorem isCographWitness_nonvacuous :
+    ∃ (g h : Equiv.Perm (Fin 6)) (p q r : ℕ), IsCographWitness g h p q r :=
+  ⟨g6, h6, 2, 3, 3, isCographWitness_g6_h6⟩
+
+/-- **Non-vacuity of `IsEPPO`.** The dihedral group of order `8` is EPPO and not cyclic. -/
+theorem isEPPO_nonvacuous :
+    IsEPPO (DihedralGroup 4) ∧ ¬IsCyclic (DihedralGroup 4) := by
+  refine ⟨isEPPO_of_isPrimePow_card ?_, fun h ↦ ?_⟩
+  · rw [DihedralGroup.nat_card]
+    exact ⟨2, 3, Nat.prime_two.prime, by norm_num, by norm_num⟩
+  · have := (DihedralGroup.isCyclic_iff (n := 4)).mp h
+    omega
+
+/-- **Non-vacuity of `HasGKEdge`.** -/
+theorem hasGKEdge_nonvacuous : HasGKEdge (Multiplicative (ZMod 12)) := by
+  obtain ⟨h12, -⟩ := hasGKEdge_C12_D12
+  exact hasGKEdge_iff.mpr ⟨2, 3, Nat.prime_two, Nat.prime_three, by decide, h12⟩
+
+private theorem not_isCyclic_dihedral3 : ¬IsCyclic (DihedralGroup 3) := by
+  intro h
+  have := (DihedralGroup.isCyclic_iff (n := 3)).mp h
+  omega
+
+private theorem isMaximalCyclicSubgroup_of_prime_order_dihedral3 {x : DihedralGroup 3}
+    (hx : (orderOf x).Prime) : Group.IsMaximalCyclicSubgroup (zpowers x) := by
+  refine Group.isMaximalCyclicSubgroup_def.mpr ⟨isCyclic_zpowers x, fun C hC hle ↦ ?_⟩
+  have hcard3 : Nat.card (DihedralGroup 3) = 6 := by rw [DihedralGroup.nat_card]
+  have hdvd : Nat.card C ∣ 6 := by
+    rw [← hcard3]; exact Subgroup.card_subgroup_dvd_card C
+  have hne : Nat.card C ≠ 6 := by
+    intro h6
+    have htop : C = ⊤ := Subgroup.eq_top_of_card_eq C (by rw [hcard3]; exact h6)
+    rw [htop] at hC
+    exact not_isCyclic_dihedral3 (isCyclic_of_surjective _ Subgroup.topEquiv.surjective)
+  have hxdvd : orderOf x ∣ Nat.card C := by
+    rw [← Nat.card_zpowers]
+    exact Subgroup.card_dvd_of_le hle
+  have hle6 : Nat.card C ≤ 6 := Nat.le_of_dvd (by norm_num) hdvd
+  have hx6 : orderOf x ∣ 6 := by
+    rw [← hcard3]; exact orderOf_dvd_natCard x
+  have hxeq : Nat.card C = orderOf x := by
+    have hCpos : 0 < Nat.card C := Nat.card_pos
+    rcases hx.eq_two_or_odd with h2 | hodd
+    · rw [h2] at hxdvd ⊢
+      have : Nat.card C = 2 ∨ Nat.card C = 4 ∨ Nat.card C = 6 := by omega
+      rcases this with h | h | h
+      · exact h
+      · exfalso; rw [h] at hdvd; revert hdvd; decide
+      · exact absurd h hne
+    · have hle_x : orderOf x ≤ 6 := Nat.le_of_dvd (by norm_num) hx6
+      have hge_x : 2 ≤ orderOf x := hx.two_le
+      have h3 : orderOf x = 3 := by
+        rcases (show orderOf x = 2 ∨ orderOf x = 3 ∨ orderOf x = 4 ∨ orderOf x = 5 ∨
+            orderOf x = 6 by omega) with h | h | h | h | h
+        · omega
+        · exact h
+        · exfalso; rw [h] at hx6; revert hx6; decide
+        · exfalso; rw [h] at hx6; revert hx6; decide
+        · exfalso; rw [h] at hx; revert hx; decide
+      rw [h3] at hxdvd ⊢
+      have : Nat.card C = 3 ∨ Nat.card C = 6 := by omega
+      rcases this with h | h
+      · exact h
+      · exact absurd h hne
+  exact SetLike.coe_injective (Set.eq_of_subset_of_ncard_le hle
+    (by
+      change Nat.card C ≤ Nat.card (zpowers x)
+      rw [Nat.card_zpowers, hxeq])
+    (Set.toFinite _))
+
+/-- **Non-vacuity of `thm_4_1`.** In `D₆` (`DihedralGroup 3`), distinct maximal cyclic subgroups
+exist (`⟨r 1⟩` and `⟨sr 0⟩`) and intersect trivially, and `D₆` is a power-cograph group. -/
+theorem thm_4_1_hyps :
+    (∃ M M' : Subgroup (DihedralGroup 3),
+      Group.IsMaximalCyclicSubgroup M ∧ Group.IsMaximalCyclicSubgroup M' ∧ M ≠ M') ∧
+    (∀ M M' : Subgroup (DihedralGroup 3), Group.IsMaximalCyclicSubgroup M →
+      Group.IsMaximalCyclicSubgroup M' → M ≠ M' → M ⊓ M' = ⊥) ∧
+    IsPCG (DihedralGroup 3) := by
+  have hr1 : orderOf (DihedralGroup.r 1 : DihedralGroup 3) = 3 :=
+    orderOf_eq_iff (by norm_num) |>.mpr ⟨by decide, by decide⟩
+  have hsr0 : orderOf (DihedralGroup.sr 0 : DihedralGroup 3) = 2 :=
+    orderOf_eq_iff (by norm_num) |>.mpr ⟨by decide, by decide⟩
+  refine ⟨⟨zpowers (DihedralGroup.r 1), zpowers (DihedralGroup.sr 0),
+    isMaximalCyclicSubgroup_of_prime_order_dihedral3 (by rw [hr1]; exact Nat.prime_three),
+    isMaximalCyclicSubgroup_of_prime_order_dihedral3 (by rw [hsr0]; exact Nat.prime_two), ?_⟩,
+    ?_, ?_⟩
+  · intro heq
+    have hmem : DihedralGroup.r 1 ∈ zpowers (DihedralGroup.sr 0 : DihedralGroup 3) := by
+      rw [← heq]; exact mem_zpowers _
+    have := orderOf_dvd_of_mem_zpowers hmem
+    rw [hr1, hsr0] at this
+    omega
+  · intro M M' hM hM' hne
+    rw [Subgroup.eq_bot_iff_forall]
+    intro x hx
+    by_contra hx1
+    obtain ⟨hxM, hxM'⟩ := hx
+    have hcard3 : Nat.card (DihedralGroup 3) = 6 := by rw [DihedralGroup.nat_card]
+    have hxo : 1 < orderOf x := Nat.one_lt_iff_ne_zero_and_ne_one.mpr
+      ⟨(orderOf_pos x).ne', mt orderOf_eq_one_iff.mp hx1⟩
+    have hdvd6 : orderOf x ∣ 6 := by
+      rw [← hcard3]; exact orderOf_dvd_natCard x
+    have hne6 : orderOf x ≠ 6 := by
+      intro h6
+      have htop : zpowers x = ⊤ :=
+        Subgroup.eq_top_of_card_eq _ (by rw [hcard3, Nat.card_zpowers]; exact h6)
+      have hcyc := isCyclic_zpowers x
+      rw [htop] at hcyc
+      exact not_isCyclic_dihedral3 (isCyclic_of_surjective _ Subgroup.topEquiv.surjective)
+    have hprime : (orderOf x).Prime := by
+      have hle6 : orderOf x ≤ 6 := Nat.le_of_dvd (by norm_num) hdvd6
+      have : orderOf x = 2 ∨ orderOf x = 3 := by
+        rcases (show orderOf x = 2 ∨ orderOf x = 3 ∨ orderOf x = 4 ∨ orderOf x = 5 by omega) with
+          h | h | h | h
+        · exact Or.inl h
+        · exact Or.inr h
+        · exfalso; rw [h] at hdvd6; revert hdvd6; decide
+        · exfalso; rw [h] at hdvd6; revert hdvd6; decide
+      rcases this with h | h <;> rw [h]
+      · exact Nat.prime_two
+      · exact Nat.prime_three
+    have hzx := isMaximalCyclicSubgroup_of_prime_order_dihedral3 hprime
+    have hzxM : zpowers x = M :=
+      (Group.isMaximalCyclicSubgroup_def.mp hzx).2 M (Group.isMaximalCyclicSubgroup_def.mp hM).1
+        (zpowers_le.mpr hxM)
+    have hzxM' : zpowers x = M' :=
+      (Group.isMaximalCyclicSubgroup_def.mp hzx).2 M' (Group.isMaximalCyclicSubgroup_def.mp hM').1
+        (zpowers_le.mpr hxM')
+    exact hne (hzxM.symm.trans hzxM')
+  · exact dihedral_isPCG_iff.mpr (Or.inr (Or.inl Nat.prime_three.isPrimePow))
+
+end Papers.arxiv_2106_14217
