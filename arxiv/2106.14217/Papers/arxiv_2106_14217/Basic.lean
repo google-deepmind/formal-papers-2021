@@ -12,12 +12,13 @@ module
 -/
 
 public import PaperLib.GroupTheory.PowerGraph.CographSimple
+import Mathlib.Data.Nat.Factorization.PrimePow
 
 /-!
 # Power-cograph groups: definitions and basic facts
 
 Cameron–Manna–Mehatari, *On finite groups whose power graph is a cograph*, Section 1
-(`main.tex:54–130`).
+(`main.tex:72–135`).
 
 The power graph `Group.powerGraph G` joins distinct elements `x, y` when one is a power of the
 other, and a graph is a *cograph* (`SimpleGraph.IsCograph`) if it has no induced path on four
@@ -29,7 +30,7 @@ element has prime power order.
 
 - `IsPCG`, `IsEPPO`.
 - `IsPCG.subgroup`, `IsPCG.of_injective`: the class of power-cograph groups is subgroup-closed
-  (`main.tex:83–86`).
+  (`main.tex:131–132`).
 - `mem_zpowers_of_orderOf_dvd`: in a cyclic subgroup, `x` is a power of `y` as soon as
   `o(x) ∣ o(y)`.
 -/
@@ -76,5 +77,18 @@ theorem mem_zpowers_of_orderOf_dvd [Finite G] {c x y : G} (hx : x ∈ zpowers c)
 
 theorem zpowers_le_of_mem {x y : G} (h : x ∈ zpowers y) : zpowers x ≤ zpowers y :=
   (zpowers_le (H := zpowers y)).mpr h
+
+/-- In a cyclic group `⟨c⟩` of prime power order, any two elements are comparable for the power
+relation. -/
+theorem mem_zpowers_or_of_isPrimePow [Finite G] {c x y : G} (hc : IsPrimePow (orderOf c))
+    (hx : x ∈ zpowers c) (hy : y ∈ zpowers c) : x ∈ zpowers y ∨ y ∈ zpowers x := by
+  obtain ⟨p, k, hp, -, hpk⟩ := (isPrimePow_nat_iff _).mp hc
+  have hx' : orderOf x ∣ p ^ k := by rw [hpk]; exact orderOf_dvd_of_mem_zpowers hx
+  have hy' : orderOf y ∣ p ^ k := by rw [hpk]; exact orderOf_dvd_of_mem_zpowers hy
+  obtain ⟨i, -, hi⟩ := (Nat.dvd_prime_pow hp).mp hx'
+  obtain ⟨j, -, hj⟩ := (Nat.dvd_prime_pow hp).mp hy'
+  rcases le_total i j with hij | hji
+  · exact Or.inl (mem_zpowers_of_orderOf_dvd hx hy (by rw [hi, hj]; exact Nat.pow_dvd_pow p hij))
+  · exact Or.inr (mem_zpowers_of_orderOf_dvd hy hx (by rw [hi, hj]; exact Nat.pow_dvd_pow p hji))
 
 end Papers.arxiv_2106_14217

@@ -11,7 +11,8 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2106_14217.Minimal
+public import Papers.arxiv_2106_14217.Basic
+import Papers.arxiv_2106_14217.Minimal
 
 import Mathlib.Data.Nat.Factorization.PrimePow
 
@@ -65,19 +66,6 @@ theorem not_isPrimePow_mul {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p �
   intro h
   obtain ⟨s, -, hs⟩ := isPrimePow_iff_unique_prime_dvd.mp h
   exact hpq ((hs p ⟨hp, dvd_mul_right p q⟩).trans (hs q ⟨hq, dvd_mul_left q p⟩).symm)
-
-/-- In a cyclic group `⟨c⟩` of prime power order, any two elements are comparable for the power
-relation. -/
-theorem mem_zpowers_or_of_isPrimePow [Finite G] {c x y : G} (hc : IsPrimePow (orderOf c))
-    (hx : x ∈ zpowers c) (hy : y ∈ zpowers c) : x ∈ zpowers y ∨ y ∈ zpowers x := by
-  obtain ⟨p, k, hp, -, hpk⟩ := (isPrimePow_nat_iff _).mp hc
-  have hx' : orderOf x ∣ p ^ k := by rw [hpk]; exact orderOf_dvd_of_mem_zpowers hx
-  have hy' : orderOf y ∣ p ^ k := by rw [hpk]; exact orderOf_dvd_of_mem_zpowers hy
-  obtain ⟨i, -, hi⟩ := (Nat.dvd_prime_pow hp).mp hx'
-  obtain ⟨j, -, hj⟩ := (Nat.dvd_prime_pow hp).mp hy'
-  rcases le_total i j with hij | hji
-  · exact Or.inl (mem_zpowers_of_orderOf_dvd hx hy (by rw [hi, hj]; exact Nat.pow_dvd_pow p hij))
-  · exact Or.inr (mem_zpowers_of_orderOf_dvd hy hx (by rw [hi, hj]; exact Nat.pow_dvd_pow p hji))
 
 /-- Two elements of distinct prime orders `p ≠ q` inside some cyclic subgroup `⟨g⟩` of order
 divisible by `p q`. -/

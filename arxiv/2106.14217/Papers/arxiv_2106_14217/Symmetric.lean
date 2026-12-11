@@ -11,14 +11,14 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2106_14217.Products
+public import Papers.arxiv_2106_14217.Minimal
 public import Mathlib.GroupTheory.SpecificGroups.Alternating
 
 /-!
 # Symmetric and alternating groups (Theorems 4.2 and 5.1)
 
 Cameron–Manna–Mehatari, *On finite groups whose power graph is a cograph*, Theorem 4.2
-(`symm:cograph`, `main.tex:402–418`) and Theorem 5.1 (`alter:cograph`, `main.tex:494–509`).
+(`symm:cograph`, `main.tex:412–426`) and Theorem 5.1 (`alter:cograph`, `main.tex:494–508`).
 
 Points are numbered from `0`, so the paper's symbols `1, …, 7` become `0, …, 6`.
 
@@ -124,11 +124,13 @@ it does not belong to `A_n`. -/
 theorem cyc4_not_mem_alternatingGroup : cyc4 ∉ alternatingGroup (Fin 7) := by
   simp [cyc4, mem_alternatingGroup, sign_swap']
 
+theorem orderOf_b7 : orderOf b7 = 6 :=
+  orderOf_eq_iff (by norm_num) |>.mpr ⟨by decide, by decide⟩
+
 /-- The paper's pair still satisfies the order and power conditions of the `4`-`6` test in `S₇`:
 `o((0 1 2 3)) = 4`, `o(b) = 6` and `(0 1 2 3)² = b³`. -/
 theorem cyc4_b7 : orderOf cyc4 = 4 ∧ orderOf b7 = 6 ∧ cyc4 ^ 2 = b7 ^ 3 :=
-  ⟨orderOf_eq_iff (by norm_num) |>.mpr ⟨by decide, by decide⟩,
-    orderOf_eq_iff (by norm_num) |>.mpr ⟨by decide, by decide⟩, by decide⟩
+  ⟨orderOf_eq_iff (by norm_num) |>.mpr ⟨by decide, by decide⟩, orderOf_b7, by decide⟩
 
 theorem orderOf_a7 : orderOf a7 = 4 :=
   orderOf_eq_iff (by norm_num) |>.mpr ⟨by decide, by decide⟩
@@ -139,7 +141,7 @@ theorem a7_sq_eq_b7_cube : a7 ^ 2 = b7 ^ 3 := by decide
 theorem not_isPCG_alternatingGroup_seven : ¬IsPCG (alternatingGroup (Fin 7)) := by
   refine not_isPCG_of_four_six_eq (a := ⟨a7, a7_mem⟩) (b := ⟨b7, b7_mem⟩) ?_ ?_ ?_
   · rw [Subgroup.orderOf_mk, orderOf_a7]
-  · rw [Subgroup.orderOf_mk, cyc4_b7.2.1]
+  · rw [Subgroup.orderOf_mk, orderOf_b7]
   · exact Subtype.ext a7_sq_eq_b7_cube
 
 /-- **Theorem 5.1, "only if" direction.** For `n ≥ 7`, the alternating group `A_n` is not a

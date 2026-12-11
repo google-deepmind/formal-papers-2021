@@ -17,7 +17,7 @@ public import Papers.arxiv_2106_14217.Basic
 # Minimal non-power-cograph groups (Theorem 3.1)
 
 Cameron–Manna–Mehatari, *On finite groups whose power graph is a cograph*, Section 3
-(`main.tex:255–355`).
+(`main.tex:305–390`).
 
 ## Main declarations
 
@@ -27,7 +27,7 @@ Cameron–Manna–Mehatari, *On finite groups whose power graph is a cograph*, S
 - `thm_3_1`: **Theorem 3.1**: `P(G)` is not a cograph iff such `g, h` exist.
 - `cor_3_3`: **Corollary 3.3**: `P(G)` is a cograph iff its induced subgraph on the elements
   whose order is a prime or a product of two primes is a cograph.
-- `not_isPCG_of_four_six`: the *4-6 test* (`main.tex:356–366`).
+- `not_isPCG_of_four_six`: the *4-6 test* (`main.tex:382–389`).
 -/
 
 public section
@@ -149,6 +149,29 @@ theorem IsCographWitness.subgroup (hw : IsCographWitness g h p q r) (K : Subgrou
 
 end Witness
 
+/-- Elements in the same cyclic subgroup `⟨c⟩` commute. -/
+private theorem commute_of_mem_zpowers {c x y : G} (hx : x ∈ zpowers c) (hy : y ∈ zpowers c) :
+    Commute x y := by
+  obtain ⟨i, rfl⟩ := mem_zpowers_iff.mp hx
+  obtain ⟨j, rfl⟩ := mem_zpowers_iff.mp hy
+  exact Commute.zpow_zpow_self c i j
+
+/-- In a cyclic group of prime order `p ≠ q`, every element `x` has a `q`-th root `u` of order
+`p` (namely `u = x ^ (q ^ (p - 2))`). -/
+private theorem exists_pow_eq_of_orderOf_prime {x : G} {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hpq : p ≠ q) (hx : orderOf x = p) :
+    ∃ u : G, u ∈ zpowers x ∧ orderOf u = p ∧ u ^ q = x := by
+  have hcop : Nat.Coprime p q := (Nat.coprime_primes hp hq).mpr hpq
+  refine ⟨x ^ (q ^ (p - 2)), pow_mem (mem_zpowers x) _, ?_, ?_⟩
+  · rw [Nat.Coprime.orderOf_pow (by rw [hx]; exact Nat.Coprime.pow_right _ hcop), hx]
+  · rw [← pow_mul, ← pow_succ]
+    have hp2 : p - 2 + 1 = p - 1 := by have := hp.two_le; omega
+    rw [hp2]
+    conv_rhs => rw [← pow_one x]
+    rw [pow_eq_pow_iff_modEq, hx]
+    have := Nat.ModEq.pow_totient hcop.symm
+    rwa [Nat.totient_prime hp] at this
+
 /-- The configuration produced in the main case of the proof of Theorem 3.1: `o(b) = p`,
 `o(d) = q`, `b ∈ ⟨a⟩ ∩ ⟨c⟩`, `d ∈ ⟨c⟩ \ ⟨a⟩` and `a ∉ ⟨c⟩`. -/
 theorem exists_witness_of_pq [Finite G] {a b c d : G} {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
@@ -180,23 +203,9 @@ theorem exists_witness_of_pq [Finite G] {a b c d : G} {p q : ℕ} (hp : p.Prime)
     mem_zpowers_of_orderOf_dvd (pow_mem hwa r) hba (by rw [hwr, hob])
   have hwrc : w ^ r ∈ zpowers c := zpowers_le_of_mem hbc hwrb
   have hcop : Nat.Coprime p q := (Nat.coprime_primes hp hq).mpr hpq
-  set u := (w ^ r) ^ (q ^ (p - 2)) with hu
-  have huo : orderOf u = p := by
-    rw [hu, Nat.Coprime.orderOf_pow (by rw [hwr]; exact Nat.Coprime.pow_right _ hcop), hwr]
-  have huq : u ^ q = w ^ r := by
-    rw [hu, ← pow_mul, ← pow_succ]
-    have hp2 : p - 2 + 1 = p - 1 := by have := hp.two_le; omega
-    rw [hp2]
-    conv_rhs => rw [← pow_one (w ^ r)]
-    rw [pow_eq_pow_iff_modEq, hwr]
-    have := Nat.ModEq.pow_totient hcop.symm
-    rwa [Nat.totient_prime hp] at this
-  have huc : u ∈ zpowers c := pow_mem hwrc _
-  have hcomm : Commute u d := by
-    obtain ⟨i, hi⟩ := mem_zpowers_iff.mp huc
-    obtain ⟨j, hj⟩ := mem_zpowers_iff.mp hdc
-    rw [← hi, ← hj]
-    exact Commute.zpow_zpow_self c i j
+  obtain ⟨u, hux, huo, huq⟩ := exists_pow_eq_of_orderOf_prime hp hq hpq hwr
+  have huc : u ∈ zpowers c := zpowers_le_of_mem hwrc hux
+  have hcomm : Commute u d := commute_of_mem_zpowers huc hdc
   have hup : u ^ p = 1 := by rw [← huo]; exact pow_orderOf_eq_one u
   have hdq : d ^ q = 1 := by rw [← hod]; exact pow_orderOf_eq_one d
   refine ⟨w, u * d, p, q, r, hp, hq, hr, hpq, hwo, ?_, ?_, ?_⟩
@@ -215,13 +224,34 @@ theorem eq_or_eq_of_dvd_mul_primes {m p q : ℕ} (hp : p.Prime) (hq : q.Prime) (
   rcases (Nat.dvd_prime hp).mp hy with rfl | rfl <;>
     rcases (Nat.dvd_prime hq).mp hz with rfl | rfl <;> simp_all
 
+/-- Witness construction when `orderOf c` is neither a prime power nor a semiprime. -/
+private theorem exists_witness_of_not_isPrimePowOrSemiprime [Finite G] {c : G}
+    (hn : ¬(orderOf c).IsPrimePowOrSemiprime) :
+    ∃ (g h : G) (p q r : ℕ), IsCographWitness g h p q r := by
+  have hn0 : 0 < orderOf c := orderOf_pos c
+  rcases (Nat.not_isPrimePowOrSemiprime_iff hn0).mp hn with
+    ⟨p, q, r, hp, hq, hr, hpq, hpr, hqr, hdvd⟩ | ⟨p, q, hp, hq, hpq, hdvd⟩
+  · set y := c ^ (orderOf c / (p * q * r))
+    have hy : orderOf y = p * q * r := orderOf_pow_div hn0 hdvd
+    refine ⟨y ^ q, y ^ r, p, q, r, hp, hq, hr, hpq, ?_, ?_, ?_, fun h ↦ absurd h hqr⟩
+    · rw [orderOf_pow_eq_div hy hq.ne_zero ⟨p * r, by ring⟩,
+        show p * q * r = p * r * q by ring, Nat.mul_div_cancel _ hq.pos]
+    · rw [orderOf_pow_eq_div hy hr.ne_zero (dvd_mul_left r _), Nat.mul_div_cancel _ hr.pos]
+    · exact pow_right_comm _ _ _
+  · set y := c ^ (orderOf c / (p ^ 2 * q))
+    have hy : orderOf y = p ^ 2 * q := orderOf_pow_div hn0 hdvd
+    refine ⟨y ^ q, y ^ p, p, q, p, hp, hq, hp, hpq, ?_, ?_, ?_, fun h ↦ absurd h hpq.symm⟩
+    · rw [orderOf_pow_eq_div hy hq.ne_zero (dvd_mul_left q _), Nat.mul_div_cancel _ hq.pos, sq]
+    · rw [orderOf_pow_eq_div hy hp.ne_zero (Dvd.intro (p * q) (by ring)),
+        show p ^ 2 * q = p * (p * q) by ring, Nat.mul_div_cancel_left _ hp.pos]
+    · exact pow_right_comm _ _ _
+
 /-- The core of the proof of Theorem 3.1: a configuration `b ∈ ⟨a⟩ ∩ ⟨c⟩`, `d ∈ ⟨c⟩`, with
 `a ∉ ⟨c⟩`, `d ∉ ⟨a⟩` and `b, d` incomparable, yields a witness. -/
 theorem exists_witness_of_config [Finite G] {a b c d : G} (hba : b ∈ zpowers a)
     (hbc : b ∈ zpowers c) (hdc : d ∈ zpowers c) (hac : a ∉ zpowers c) (hda : d ∉ zpowers a)
     (hbd : b ∉ zpowers d) (hdb : d ∉ zpowers b) :
     ∃ (g h : G) (p q r : ℕ), IsCographWitness g h p q r := by
-  have hn0 : 0 < orderOf c := orderOf_pos c
   have hbo : orderOf b ∣ orderOf c := orderOf_dvd_of_mem_zpowers hbc
   have hdo : orderOf d ∣ orderOf c := orderOf_dvd_of_mem_zpowers hdc
   by_cases hn : (orderOf c).IsPrimePowOrSemiprime
@@ -231,16 +261,8 @@ theorem exists_witness_of_config [Finite G] {a b c d : G} (hba : b ∈ zpowers a
       rw [zpowers_one_eq_bot, mem_bot] at hbc hdc
       subst hbc hdc
       exact absurd (one_mem _) hbd
-    · obtain ⟨p, k, hp, -, hpk⟩ := (isPrimePow_nat_iff _).mp hpp
-      have hb' : orderOf b ∣ p ^ k := by rw [hpk]; exact hbo
-      have hd' : orderOf d ∣ p ^ k := by rw [hpk]; exact hdo
-      obtain ⟨i, -, hi⟩ := (Nat.dvd_prime_pow hp).mp hb'
-      obtain ⟨j, -, hj⟩ := (Nat.dvd_prime_pow hp).mp hd'
-      rcases le_total i j with hij | hji
-      · exact absurd (mem_zpowers_of_orderOf_dvd hbc hdc
-          (by rw [hi, hj]; exact Nat.pow_dvd_pow p hij)) hbd
-      · exact absurd (mem_zpowers_of_orderOf_dvd hdc hbc
-          (by rw [hi, hj]; exact Nat.pow_dvd_pow p hji)) hdb
+    · exact (mem_zpowers_or_of_isPrimePow hpp hbc hdc).elim
+        (fun h ↦ absurd h hbd) (fun h ↦ absurd h hdb)
     · have hb1 : orderOf b ≠ 1 := fun h1 ↦ hbd (orderOf_eq_one_iff.mp h1 ▸ one_mem _)
       have hd1 : orderOf d ≠ 1 := fun h1 ↦ hdb (orderOf_eq_one_iff.mp h1 ▸ one_mem _)
       have hbn : orderOf b ≠ p * q := fun h1 ↦ hdb (zpowers_le_of_mem
@@ -255,26 +277,10 @@ theorem exists_witness_of_config [Finite G] {a b c d : G} (hba : b ∈ zpowers a
       · exact exists_witness_of_pq hp hq hpq hb hd hba hbc hdc hac hda
       · exact exists_witness_of_pq hq hp hpq.symm hb hd hba hbc hdc hac hda
       · exact absurd (hb.trans hd.symm) hbd'
-  · rcases (Nat.not_isPrimePowOrSemiprime_iff hn0).mp hn with
-      ⟨p, q, r, hp, hq, hr, hpq, hpr, hqr, hdvd⟩ | ⟨p, q, hp, hq, hpq, hdvd⟩
-    · set y := c ^ (orderOf c / (p * q * r))
-      have hy : orderOf y = p * q * r := orderOf_pow_div hn0 hdvd
-      refine ⟨y ^ q, y ^ r, p, q, r, hp, hq, hr, hpq, ?_, ?_, ?_, fun h ↦ absurd h hqr⟩
-      · rw [orderOf_pow_eq_div hy hq.ne_zero ⟨p * r, by ring⟩,
-          show p * q * r = p * r * q by ring, Nat.mul_div_cancel _ hq.pos]
-      · rw [orderOf_pow_eq_div hy hr.ne_zero (dvd_mul_left r _), Nat.mul_div_cancel _ hr.pos]
-      · exact pow_right_comm _ _ _
-    · set y := c ^ (orderOf c / (p ^ 2 * q))
-      have hy : orderOf y = p ^ 2 * q := orderOf_pow_div hn0 hdvd
-      refine ⟨y ^ q, y ^ p, p, q, p, hp, hq, hp, hpq, ?_, ?_, ?_, fun h ↦ absurd h hpq.symm⟩
-      · rw [orderOf_pow_eq_div hy hq.ne_zero (dvd_mul_left q _), Nat.mul_div_cancel _ hq.pos,
-          sq]
-      · rw [orderOf_pow_eq_div hy hp.ne_zero (Dvd.intro (p * q) (by ring)),
-          show p ^ 2 * q = p * (p * q) by ring, Nat.mul_div_cancel_left _ hp.pos]
-      · exact pow_right_comm _ _ _
+  · exact exists_witness_of_not_isPrimePowOrSemiprime hn
 
 /-- From an induced path `a - b - c - d` with `b ∈ ⟨c⟩`, the orientation `a → b ← c → d` of the
-proof of Theorem 3.2 yields a witness. -/
+proof of Theorem 3.1 yields a witness. -/
 theorem exists_witness_of_p4 [Finite G] {a b c d : G} (hab : (Group.powerGraph G).Adj a b)
     (hcd : (Group.powerGraph G).Adj c d) (hnac : ¬(Group.powerGraph G).Adj a c)
     (hnad : ¬(Group.powerGraph G).Adj a d) (hnbd : ¬(Group.powerGraph G).Adj b d)
@@ -353,7 +359,7 @@ theorem not_isPCG_of_four_six_eq [Finite G] {a b : G} (ha : orderOf a = 4) (hb :
     ⟨Nat.prime_two, Nat.prime_three, Nat.prime_two, by decide, ha, hb, hab,
       fun h ↦ absurd h (by decide)⟩
 
-/-- **The 4-6 test** (`main.tex:356–366`). If `G` has elements `a` of order `4` and `b` of order
+/-- **The 4-6 test** (`main.tex:382–389`). If `G` has elements `a` of order `4` and `b` of order
 `6` such that `a^2` and `b^3` are conjugate, then `P(G)` is not a cograph. -/
 theorem not_isPCG_of_four_six [Finite G] {a b : G} (ha : orderOf a = 4) (hb : orderOf b = 6)
     (hab : IsConj (a ^ 2) (b ^ 3)) : ¬IsPCG G := by

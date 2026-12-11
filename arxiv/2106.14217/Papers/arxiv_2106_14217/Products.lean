@@ -12,12 +12,13 @@ module
 -/
 
 public import Papers.arxiv_2106_14217.Examples
+import Papers.arxiv_2106_14217.EPPO
 
 /-!
 # Direct products (Section 2)
 
 Cameron–Manna–Mehatari, *On finite groups whose power graph is a cograph*, Section 2
-(`main.tex:229–303`, Theorem 2.1 `product:cographs` and the following remark).
+(`main.tex:218–303`, Theorem 2.1 `product:cographs` and the following remark).
 
 ## Main declarations
 

@@ -42,7 +42,7 @@ This is a **partial** formalization. The power graph and cographs are the canoni
 carriers `Group.powerGraph`, `Group.enhancedPowerGraph` and `SimpleGraph.IsCograph`. The following
 are **out of scope**:
 
-- the classification of non-abelian finite simple power-cograph groups (Theorem 1.3 and §5.2–§5.5).
+- the classification of non-abelian finite simple power-cograph groups (Theorem 1.3 and §5.1–§5.4).
   It depends on the Classification of Finite Simple Groups and on ATLAS data. `PaperLib` records
   it as the `megatheorem` `Group.cameronMannaMehatari_isCograph_powerGraph_iff`, which is **not**
   used here;

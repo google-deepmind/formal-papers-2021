@@ -11,14 +11,15 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2106_14217.EPPO
+public import Papers.arxiv_2106_14217.Minimal
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
+import Papers.arxiv_2106_14217.EPPO
 
 /-!
 # Maximal cyclic subgroups and dihedral groups (Section 4)
 
 Cameron–Manna–Mehatari, *On finite groups whose power graph is a cograph*, Section 4
-(`main.tex:383–437`) and the remark after Theorem 1.2 (`main.tex:177–180`).
+(`main.tex:391–444`) and the remark after Theorem 1.2 (`main.tex:174–176`).
 
 ## Main declarations
 
