@@ -11,11 +11,11 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2106_14217.Symmetric
+public import Papers.arxiv_2106_14217.Minimal
 public import Papers.arxiv_2106_14217.EPPO
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
+import Papers.arxiv_2106_14217.Symmetric
 import Papers.arxiv_2106_14217.Examples
-import Papers.arxiv_2106_14217.Products
 
 /-!
 # Non-vacuity witnesses

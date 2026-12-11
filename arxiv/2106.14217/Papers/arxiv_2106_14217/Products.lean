@@ -11,7 +11,9 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2106_14217.Examples
+public import Papers.arxiv_2106_14217.Basic
+public import Mathlib.Data.ZMod.Defs
+import Papers.arxiv_2106_14217.Examples
 import Papers.arxiv_2106_14217.EPPO
 
 /-!
