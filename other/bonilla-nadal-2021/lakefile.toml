@@ -1,0 +1,30 @@
+name = "bonilla-nadal-2021"
+defaultTargets = ["Papers_bonilla_nadal_2021"]
+platformIndependent = true
+enableArtifactCache = true
+restoreAllArtifacts = true
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+warn.sorry = true
+warningAsError = true
+weak.linter.flexible = true
+weak.linter.mathlibStandardSet = true
+weak.linter.sorryStatement = true
+weak.linter.structurePropField = true
+weak.linter.style.header = false
+weak.linter.style.longFile = 1500
+weak.linter.style.longFileDefValue = 1500
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "367d5ee4350dc65ae75749fa136e9b87b0edb438"
+
+[[lean_lib]]
+name = "Papers_bonilla_nadal_2021"
+roots = []
+globs = ["Papers.bonilla_nadal_2021.+"]
