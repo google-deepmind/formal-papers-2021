@@ -5,668 +5,1001 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 module
 
-public import Papers.bonilla_nadal_2021.Basic
+public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+public import Papers.bonilla_nadal_2021.LCCC
+public import Papers.bonilla_nadal_2021.MLTT
 
 /-!
-# Master Thesis Ch. 5 (Seely 1984): The Syntactic Locally Cartesian Closed Category `C(M)`
+# Syntactic Locally Cartesian Closed Category `C(M)` and Slice Equivalence
 
-Construction and properties of the syntactic category `C(M)` of an extensional
-Martin-Löf theory `M`:
+This module proves that the syntactic category `ClosedObj M` (`C(M)`) of a democratic extensional
+category with families `M` is locally Cartesian closed (Seely 1984, §2; Bonilla Nadal 2021, §5.3).
 
-* `Theory.CM`: the syntactic category `C(M)` of closed types and closed function terms.
-* `Theory.cartesianCM`: `C(M)` is Cartesian (terminal object `1` and binary products).
-* `Theory.pullbacksCM`: pullbacks `Σ x:a. Σ y:c. I(f(x), g(y))` in `C(M)`.
-* `Theory.cccCM`: `C(M)` is Cartesian closed, with explicit currying `phi`, `phiInv`, `evalArr`.
-* `Theory.PM` and `Theory.cccPM`: the strict `C(M)`-indexed category `P(M)` of dependent
-  families and its fiberwise Cartesian closed structure.
-* `Theory.lemma531`, `Theory.lemma532`, `Theory.prop535`: the equivalence `C(M)/a ≃ P(M)(a)`.
-* `Theory.lccCM`: `C(M)` is locally Cartesian closed (every slice is Cartesian closed),
-  together with strict reindexing compatibility `Theory.beck_obj` and `Theory.beck_map`.
+## Main definitions and results
+
+* `Papers.bonilla_nadal_2021.pbObj`, `pbFst`, `pbSnd`, `pbLift`, `pbIsLimit`: explicit syntactic
+  pullbacks `Σ x:a. Σ y:c. I(f x, g y)` in `ClosedObj M` (Proposition 5.3.2).
+* `Papers.bonilla_nadal_2021.instChosenPullbacksClosedObj`, `instHasPullbacksClosedObj`,
+  `instHasFiniteLimitsClosedObj`: finite completeness and chosen pullbacks of `ClosedObj M`.
+* `Papers.bonilla_nadal_2021.pmIndexed`: strict indexed category `P(M)` with Cartesian closed
+  fibers `PMObj M a` and reindex functors `fiberReindex` (Definition 5.3.2, Proposition 5.3.4).
+* `Papers.bonilla_nadal_2021.seelyPhi`, `seelyPsi`, `prop535Equiv`: explicit equivalence
+  `Over a ≌ PMObj M a` (Lemmas 5.3.1–5.3.2, Proposition 5.3.5).
+* `Papers.bonilla_nadal_2021.overMonoidalClosedClosedObj`, `expMorphClosedObj`,
+  `isLocallyCartesianClosed_closedObj`, `cmLCCC`: Cartesian closed slices, exponentiable
+  morphisms, local Cartesian closure, and bundled `LCCC` for `C(M)` (Theorem 5.3.3).
 -/
 
 public section
 
+open CategoryTheory CategoryTheory.Limits
+open PaperLib.CategoryTheory
+
+universe w₁ w₂ v u
+
 namespace Papers.bonilla_nadal_2021
 
-universe u u' w₁ w₂ w₃
-
-namespace Theory
-
-variable {M : Theory.{u}}
-
-/-! ## Def. 5.3.1: the category `C(M)` -/
-
-/-- `1_a := λ x^a. x`. -/
-@[expose] def idArr (A : M.Ty) : M.Tm (M.Arr A A) := M.lam (fun x => x)
-
-/-- `g ∘ f := λ x^a. g(f(x))`. -/
-@[expose] def comp {A B C : M.Ty} (g : M.Tm (M.Arr B C)) (f : M.Tm (M.Arr A B)) :
-    M.Tm (M.Arr A C) :=
-  M.lam (fun x => M.app g (M.app f x))
-
-@[simp] theorem app_idArr {A : M.Ty} (x : M.Tm A) : M.app (idArr A) x = x := M.beta _ _
-
-@[simp] theorem app_comp {A B C : M.Ty} (g : M.Tm (M.Arr B C)) (f : M.Tm (M.Arr A B))
-    (x : M.Tm A) : M.app (comp g f) x = M.app g (M.app f x) := M.beta _ _
-
-theorem app_eq_of_comp_eq {A B C D : M.Ty} {f : M.Tm (M.Arr B D)} {u : M.Tm (M.Arr A B)}
-    {g : M.Tm (M.Arr C D)} {w : M.Tm (M.Arr A C)} (h : comp f u = comp g w) (x : M.Tm A) :
-    M.app f (M.app u x) = M.app g (M.app w x) := by
-  have := congrArg (fun k => M.app k x) h
-  simpa using this
-
-variable (M)
-
-/-- Def. 5.3.1: objects of `C(M)` are the closed types, arrows `a → b` are the
-    closed terms of type `a → b`. -/
-@[expose, reducible] def CM : Cat.{u} where
-  Obj := M.Ty
-  Hom a b := M.Tm (M.Arr a b)
-  id := idArr
-  comp := comp
-  id_comp f := fun_ext (fun x => by simp)
-  comp_id f := fun_ext (fun x => by simp)
-  assoc h g f := fun_ext (fun x => by simp)
-
-variable {M}
-
-@[simp] theorem CM_id (A : M.Ty) : (CM M).id A = idArr A := rfl
-
-theorem CM_comp {A B C : M.Ty} (g : (CM M).Hom B C) (f : (CM M).Hom A B) :
-    (CM M).comp g f = comp g f := rfl
-
-/-! ## Prop. 5.3.1: `C(M)` is Cartesian -/
-
-/-- The unique arrow `λ x^a. ∗ : a → 1`. -/
-def toUnit (A : M.Ty) : M.Tm (M.Arr A M.Unit) := M.lam (fun _ => M.star)
-
-def fstArr {A B : M.Ty} : M.Tm (M.Arr (M.Prod A B) A) := M.lam (fun c => M.fst c)
-def sndArr {A B : M.Ty} : M.Tm (M.Arr (M.Prod A B) B) := M.lam (fun c => M.snd c)
-def pairArr {Q A B : M.Ty} (f : M.Tm (M.Arr Q A)) (g : M.Tm (M.Arr Q B)) :
-    M.Tm (M.Arr Q (M.Prod A B)) :=
-  M.lam (fun q => M.pair (B := fun _ => B) (M.app f q) (M.app g q))
-
-@[simp] theorem app_fstArr {A B : M.Ty} (c : M.Tm (M.Prod A B)) :
-    M.app (fstArr (A := A) (B := B)) c = M.fst c := M.beta _ _
-@[simp] theorem app_sndArr {A B : M.Ty} (c : M.Tm (M.Prod A B)) :
-    M.app (sndArr (A := A) (B := B)) c = M.snd c := M.beta _ _
-@[simp] theorem app_pairArr {Q A B : M.Ty} (f : M.Tm (M.Arr Q A)) (g : M.Tm (M.Arr Q B))
-    (q : M.Tm Q) : M.app (pairArr f g) q = M.pair (B := fun _ => B) (M.app f q) (M.app g q) :=
-  M.beta _ _
-
-theorem toUnit_uniq {A : M.Ty} (f : M.Tm (M.Arr A M.Unit)) : f = toUnit A :=
-  fun_ext (fun x => by unfold toUnit; rw [app_lam]; exact M.unit_eta _)
-
-theorem fstArr_pairArr {Q A B : M.Ty} (f : M.Tm (M.Arr Q A)) (g : M.Tm (M.Arr Q B)) :
-    comp fstArr (pairArr f g) = f := fun_ext (fun q => by simp)
-
-theorem sndArr_pairArr {Q A B : M.Ty} (f : M.Tm (M.Arr Q A)) (g : M.Tm (M.Arr Q B)) :
-    comp sndArr (pairArr f g) = g := fun_ext (fun q => by simp)
-
-theorem pairArr_uniq {Q A B : M.Ty} (h : M.Tm (M.Arr Q (M.Prod A B))) :
-    h = pairArr (comp fstArr h) (comp sndArr h) := fun_ext (fun q => by simp [M.sigma_eta])
-
-/-- Prop. 5.3.1: `1` is terminal (`t : 1` implies `t = ∗`, so `λ x^a. ∗` is the
-    only arrow `a → 1`) and `a × b` with `π`, `π'` is a product. -/
-def cartesianCM : Cartesian (CM M) where
-  term := M.Unit
-  toTerm := toUnit
-  toTerm_uniq f := toUnit_uniq f
-  prod := M.Prod
-  fst := fstArr
-  snd := sndArr
-  pair := pairArr
-  fst_pair f g := fstArr_pairArr f g
-  snd_pair f g := sndArr_pairArr f g
-  pair_uniq h := pairArr_uniq h
-
-/-! ## Prop. 5.3.2: pullbacks `a ×_b c := Σ x^a. Σ y^c. I(f(x), g(y))` -/
-
-/-- The pullback object. -/
-abbrev PbTy {A B C : M.Ty} (f : M.Tm (M.Arr A C)) (g : M.Tm (M.Arr B C)) : M.Ty :=
-  M.Sigma A (fun x => M.Sigma B (fun y => M.Id (M.app f x) (M.app g y)))
-
-/-- `p1 = π`. -/
-@[expose] def pbP1 {A B C : M.Ty} (f : M.Tm (M.Arr A C)) (g : M.Tm (M.Arr B C)) :
-    M.Tm (M.Arr (PbTy f g) A) := M.lam (fun w => M.fst w)
-
-/-- `p2 = π ∘ π'`. -/
-def pbP2 {A B C : M.Ty} (f : M.Tm (M.Arr A C)) (g : M.Tm (M.Arr B C)) :
-    M.Tm (M.Arr (PbTy f g) B) := M.lam (fun w => M.fst (M.snd w))
-
-/-- The mediating arrow `u = λ x^q. ⟨f'(x), ⟨g'(x), ρ(x)⟩⟩`. -/
-def pbLift {Q A B C : M.Ty} (f : M.Tm (M.Arr A C)) (g : M.Tm (M.Arr B C))
-    (u : M.Tm (M.Arr Q A)) (w : M.Tm (M.Arr Q B)) (h : comp f u = comp g w) :
-    M.Tm (M.Arr Q (PbTy f g)) :=
-  M.lam (fun q => M.pair (B := fun x => M.Sigma B (fun y => M.Id (M.app f x) (M.app g y)))
-    (M.app u q) (M.pair (M.app w q) (ofEq (app_eq_of_comp_eq h q))))
-
-@[simp] theorem app_pbP1 {A B C : M.Ty} (f : M.Tm (M.Arr A C)) (g : M.Tm (M.Arr B C))
-    (w : M.Tm (PbTy f g)) : M.app (pbP1 f g) w = M.fst w := M.beta _ _
-
-@[simp] theorem app_pbP2 {A B C : M.Ty} (f : M.Tm (M.Arr A C)) (g : M.Tm (M.Arr B C))
-    (w : M.Tm (PbTy f g)) : M.app (pbP2 f g) w = M.fst (M.snd w) := M.beta _ _
-
-/-- Elements of the pullback are determined by their two projections. -/
-theorem pb_ext {A B C : M.Ty} {f : M.Tm (M.Arr A C)} {g : M.Tm (M.Arr B C)}
-    {w w' : M.Tm (PbTy f g)} (h1 : M.fst w = M.fst w') (h2 : M.fst (M.snd w) = M.fst (M.snd w')) :
-    w = w' :=
-  sigma_ext h1 (sig_id_heq (congrArg (M.app f) h1) h2)
-
-theorem pb_comm {A B C : M.Ty} (f : M.Tm (M.Arr A C)) (g : M.Tm (M.Arr B C)) :
-    comp f (pbP1 f g) = comp g (pbP2 f g) :=
-  fun_ext (fun w => by simpa using M.reflect (M.snd (M.snd w)))
-
-theorem pbLift_p1 {Q A B C : M.Ty} (f : M.Tm (M.Arr A C)) (g : M.Tm (M.Arr B C))
-    (u : M.Tm (M.Arr Q A)) (w : M.Tm (M.Arr Q B)) (h : comp f u = comp g w) :
-    comp (pbP1 f g) (pbLift f g u w h) = u :=
-  fun_ext (fun q => by simp [pbLift])
-
-theorem pbLift_p2 {Q A B C : M.Ty} (f : M.Tm (M.Arr A C)) (g : M.Tm (M.Arr B C))
-    (u : M.Tm (M.Arr Q A)) (w : M.Tm (M.Arr Q B)) (h : comp f u = comp g w) :
-    comp (pbP2 f g) (pbLift f g u w h) = w :=
-  fun_ext (fun q => by simp [pbLift])
-
-theorem app_pbLift {Q A B C : M.Ty} (f : M.Tm (M.Arr A C)) (g : M.Tm (M.Arr B C))
-    (u : M.Tm (M.Arr Q A)) (w : M.Tm (M.Arr Q B)) (h : comp f u = comp g w) (q : M.Tm Q) :
-    M.app (pbLift f g u w h) q =
-      M.pair (B := fun x => M.Sigma B (fun y => M.Id (M.app f x) (M.app g y)))
-        (M.app u q) (M.pair (M.app w q) (ofEq (app_eq_of_comp_eq h q))) := by
-  unfold pbLift; exact M.beta _ _
-
-theorem pbLift_uniq {Q A B C : M.Ty} (f : M.Tm (M.Arr A C)) (g : M.Tm (M.Arr B C))
-    (u : M.Tm (M.Arr Q A)) (w : M.Tm (M.Arr Q B)) (h : comp f u = comp g w)
-    (m : M.Tm (M.Arr Q (PbTy f g))) (h1 : comp (pbP1 f g) m = u)
-    (h2 : comp (pbP2 f g) m = w) : m = pbLift f g u w h :=
-  fun_ext (fun q => by
-    rw [app_pbLift]
-    apply pb_ext
-    · have := congrArg (fun k => M.app k q) h1; simpa using this
-    · have := congrArg (fun k => M.app k q) h2; simpa using this)
-
-/-- Prop. 5.3.2: `C(M)` has the pullbacks `Σ x. Σ y. I(f x, g y)`; the
-    mediating arrow exists and is unique. -/
-def pullbacksCM : Pullbacks (CM M) where
-  pb f g := PbTy f g
-  p1 f g := pbP1 f g
-  p2 f g := pbP2 f g
-  comm f g := pb_comm f g
-  lift f g u w h := pbLift f g u w h
-  lift_p1 f g u w h := pbLift_p1 f g u w h
-  lift_p2 f g u w h := pbLift_p2 f g u w h
-  lift_uniq f g u w h m h1 h2 := pbLift_uniq f g u w h m h1 h2
-
-/-! ## Prop. 5.3.3: `C(M)` is Cartesian closed -/
-
-/-- `ϕ(t) := λ x^a. λ y^b. t(⟨x, y⟩) : a → (b → c)` for `t : a × b → c`. -/
-def phi {A B C : M.Ty} (t : M.Tm (M.Arr (M.Prod A B) C)) : M.Tm (M.Arr A (M.Arr B C)) :=
-  M.lam (fun x => M.lam (fun y => M.app t (M.pair (B := fun _ => B) x y)))
-
-/-- `ϕ⁻¹(s) := λ z^{a×b}. s(π z)(π' z) : a × b → c` for `s : a → c^b`. -/
-def phiInv {A B C : M.Ty} (s : M.Tm (M.Arr A (M.Arr B C))) : M.Tm (M.Arr (M.Prod A B) C) :=
-  M.lam (fun z => M.app (M.app s (M.fst z)) (M.snd z))
-
-/-- Remark 5.3.2: the evaluation `ε := λ x^{c^b × b}. π(x)(π'(x))`. -/
-def evalArr {B C : M.Ty} : M.Tm (M.Arr (M.Prod (M.Arr B C) B) C) :=
-  M.lam (fun x => M.app (M.fst x) (M.snd x))
-
-@[simp] theorem app_phi {A B C : M.Ty} (t : M.Tm (M.Arr (M.Prod A B) C)) (x : M.Tm A)
-    (y : M.Tm B) : M.app (M.app (phi t) x) y = M.app t (M.pair (B := fun _ => B) x y) := by
-  simp [phi]
-
-@[simp] theorem app_phiInv {A B C : M.Ty} (s : M.Tm (M.Arr A (M.Arr B C)))
-    (z : M.Tm (M.Prod A B)) : M.app (phiInv s) z = M.app (M.app s (M.fst z)) (M.snd z) := by
-  simp [phiInv]
-
-@[simp] theorem app_evalArr {B C : M.Ty} (x : M.Tm (M.Prod (M.Arr B C) B)) :
-    M.app (evalArr (B := B) (C := C)) x = M.app (M.fst x) (M.snd x) := by
-  simp [evalArr]
-
-/-- `ϕ⁻¹ ∘ ϕ = 1`. -/
-theorem phiInv_phi {A B C : M.Ty} (t : M.Tm (M.Arr (M.Prod A B) C)) : phiInv (phi t) = t :=
-  fun_ext (fun z => by simp [M.sigma_eta])
-
-/-- `ϕ ∘ ϕ⁻¹ = 1`. -/
-theorem phi_phiInv {A B C : M.Ty} (s : M.Tm (M.Arr A (M.Arr B C))) : phi (phiInv s) = s :=
-  fun_ext (fun x => fun_ext (fun y => by simp))
-
-/-- `ϕ⁻¹(s) = ε ∘ (s × 1_b)`: the inverse of `ϕ` is "evaluate after `s`". -/
-theorem phiInv_eq_eval {A B C : M.Ty} (s : M.Tm (M.Arr A (M.Arr B C))) :
-    phiInv s = comp evalArr (pairArr (comp s fstArr) sndArr) :=
-  fun_ext (fun z => by simp)
-
-/-- Naturality of `ϕ` in `a`: `ϕ(t ∘ (h × 1)) = ϕ(t) ∘ h`. -/
-theorem phi_natural {A A' B C : M.Ty} (t : M.Tm (M.Arr (M.Prod A B) C))
-    (h : M.Tm (M.Arr A' A)) : phi (comp t (pairArr (comp h fstArr) sndArr)) = comp (phi t) h :=
-  fun_ext (fun x => fun_ext (fun y => by simp))
-
-theorem evalArr_phi {A B C : M.Ty} (t : M.Tm (M.Arr (M.Prod A B) C)) :
-    comp evalArr (pairArr (comp (phi t) fstArr) sndArr) = t := by
-  rw [← phiInv_eq_eval, phiInv_phi]
-
-theorem phi_evalArr {A B C : M.Ty} (g : M.Tm (M.Arr A (M.Arr B C))) :
-    phi (comp evalArr (pairArr (comp g fstArr) sndArr)) = g := by
-  rw [← phiInv_eq_eval, phi_phiInv]
-
-/-- Prop. 5.3.3: `C(M)` is Cartesian closed, with `c^b := b → c`, the bijection
-    `ϕ` and the evaluation `ε`. -/
-def cccCM : CCC (CM M) where
-  toCartesian := cartesianCM
-  exp B C := M.Arr B C
-  ev := evalArr
-  curry t := phi t
-  ev_curry t := evalArr_phi t
-  curry_uniq g := phi_evalArr g
-
-/-! ## Def. 5.3.2: the `C(M)`-indexed category `P(M)` -/
-
-variable (M)
-
-/-- The fibre `P(M)(a)`: objects are the types `b(x^a)` depending only on `x^a`,
-    arrows `b → c` are the terms `t(x^a) : b(x) → c(x)` depending only on `x^a`. -/
-@[expose, reducible] def PFib (A : M.Ty) : Cat.{u} where
-  Obj := M.Tm A → M.Ty
-  Hom B C := (x : M.Tm A) → M.Tm (M.Arr (B x) (C x))
-  id B := fun x => idArr (B x)
-  comp g f := fun x => comp (g x) (f x)
-  id_comp f := funext (fun x => (CM M).id_comp (f x))
-  comp_id f := funext (fun x => (CM M).comp_id (f x))
-  assoc h g f := funext (fun x => (CM M).assoc (h x) (g x) (f x))
-
-variable {M}
-
-/-- For `f : a → b`, `f^*` is precomposition: `f^*(e)(x^a) = e(f(x))`. -/
-@[expose] def reindexP {A B : M.Ty} (f : M.Tm (M.Arr A B)) : Functor (PFib M B) (PFib M A) where
-  obj X := fun x => X (M.app f x)
-  map t := fun x => t (M.app f x)
-  map_id _ := rfl
-  map_comp _ _ := rfl
-
-theorem heq_precomp {A B : M.Ty} {X Y : M.Tm B → M.Ty}
-    (h : (y : M.Tm B) → M.Tm (M.Arr (X y) (Y y))) {k k' : M.Tm A → M.Tm B} (hk : k = k') :
-    HEq (fun x => h (k x)) (fun x => h (k' x)) := by
-  subst hk; rfl
-
-theorem app_idArr_fun (A : M.Ty) : (fun x => M.app (idArr A) x) = (fun x => x) :=
-  funext (fun x => app_idArr x)
-
-theorem app_comp_fun {A B C : M.Ty} (g : M.Tm (M.Arr B C)) (f : M.Tm (M.Arr A B)) :
-    (fun x => M.app (comp g f) x) = (fun x => M.app g (M.app f x)) :=
-  funext (fun x => app_comp g f x)
-
-variable (M)
-
-/-- Def. 5.3.2: `P(M)` is a (strict) `C(M)`-indexed category. -/
-def PM : IndexedCat (CM M) where
-  fib A := PFib M A
-  reindex f := reindexP f
-  reindex_id_obj _ X := funext (fun x => congrArg X (app_idArr x))
-  reindex_id_map A {X Y} h := heq_precomp (X := X) (Y := Y) h (app_idArr_fun A)
-  reindex_comp_obj g f X := funext (fun x => congrArg X (app_comp g f x))
-  reindex_comp_map := fun {_ _ _} g f {X Y} h =>
-    heq_precomp (X := X) (Y := Y) h (app_comp_fun g f)
-
-variable {M}
-
-/-! ## Prop. 5.3.4: each `P(M)(a)` is Cartesian closed
-
-    "Repeat the proofs of Prop. 5.3.1 and Prop. 5.3.3 step by step, considering
-    in each term an extra parameter": every operation and every equation below
-    is the corresponding one of `cccCM`, with the extra parameter `x^a`.
-
-    Note (honest remark on the encoding): in the HOAS presentation a type
-    `b(x^a)` is a meta-level function, so `P(M)(a)` is exactly the
-    `M.Tm a`-indexed power of `C(M)`, and the structure is computed pointwise.
-    The non-trivial content of the section is therefore in Prop. 5.3.5 and
-    Thm. 5.3.3, which relate this fibre to the slice `C(M)/a`. -/
-
-def cccPM (A : M.Ty) : CCC (PFib M A) where
-  term := fun _ => M.Unit
-  toTerm X := fun x => toUnit (X x)
-  toTerm_uniq f := funext (fun x => toUnit_uniq (f x))
-  prod X Y := fun x => M.Prod (X x) (Y x)
-  fst := fun _ => fstArr
-  snd := fun _ => sndArr
-  pair f g := fun x => pairArr (f x) (g x)
-  fst_pair f g := funext (fun x => fstArr_pairArr (f x) (g x))
-  snd_pair f g := funext (fun x => sndArr_pairArr (f x) (g x))
-  pair_uniq h := funext (fun x => pairArr_uniq (h x))
-  exp X Y := fun x => M.Arr (X x) (Y x)
-  ev := fun _ => evalArr
-  curry t := fun x => phi (t x)
-  ev_curry t := funext (fun x => evalArr_phi (t x))
-  curry_uniq g := funext (fun x => phi_evalArr (g x))
-
-/-! ## The functors `Φ : C(M)/a → P(M)(a)` and `Ψ : P(M)(a) → C(M)/a` -/
-
-/-- `Φ(f)(x) := Σ y^b. I(x, f(y))` for `f : b → a`. -/
-abbrev PhiTy {A B : M.Ty} (f : M.Tm (M.Arr B A)) (x : M.Tm A) : M.Ty :=
-  M.Sigma B (fun y => M.Id x (M.app f y))
-
-@[simp] theorem fst_snd_pair_phi {A B : M.Ty} (f : M.Tm (M.Arr B A)) (a : M.Tm A)
-    (b : M.Tm (PhiTy f a)) : M.fst (M.snd (B := PhiTy f) (M.pair a b)) = M.fst b :=
-  fst_snd_pair_id (F := fun x => x) (G := M.app f) a b
-
-/-- `π : Σ x^a. b(x) → a`. -/
-@[expose] def sigFst {A : M.Ty} (B : M.Tm A → M.Ty) : M.Tm (M.Arr (M.Sigma A B) A) :=
-  M.lam (fun z => M.fst z)
-
-@[simp] theorem app_sigFst {A : M.Ty} (B : M.Tm A → M.Ty) (z : M.Tm (M.Sigma A B)) :
-    M.app (sigFst B) z = M.fst z := M.beta _ _
-
-theorem slice_app {A B C : M.Ty} {β : M.Tm (M.Arr B A)} {γ : M.Tm (M.Arr C A)}
-    {h : M.Tm (M.Arr B C)} (hh : comp γ h = β) (y : M.Tm B) :
-    M.app γ (M.app h y) = M.app β y := by
-  have := congrArg (fun k => M.app k y) hh
-  simpa using this
-
-theorem phiMap_eq {A B C : M.Ty} {β : M.Tm (M.Arr B A)} {γ : M.Tm (M.Arr C A)}
-    {h : M.Tm (M.Arr B C)} (hh : comp γ h = β) (x : M.Tm A) (z : M.Tm (PhiTy β x)) :
-    x = M.app γ (M.app h (M.fst z)) := by
-  rw [slice_app hh]; exact M.reflect (M.snd z)
-
-/-- `Φ(h) := λ z^{Φ(f)}. ⟨h(π z), ρ⟩`, with `ρ : I(x, g(h(π z)))` obtained from
-    `π'(z) : I(x, f(π z))` and `g ∘ h = f`. -/
-def phiMap {A B C : M.Ty} (β : M.Tm (M.Arr B A)) (γ : M.Tm (M.Arr C A))
-    (h : M.Tm (M.Arr B C)) (hh : comp γ h = β) (x : M.Tm A) :
-    M.Tm (M.Arr (PhiTy β x) (PhiTy γ x)) :=
-  M.lam (fun z => M.pair (B := fun y => M.Id x (M.app γ y)) (M.app h (M.fst z))
-    (ofEq (phiMap_eq hh x z)))
-
-@[simp] theorem app_phiMap {A B C : M.Ty} (β : M.Tm (M.Arr B A)) (γ : M.Tm (M.Arr C A))
-    (h : M.Tm (M.Arr B C)) (hh : comp γ h = β) (x : M.Tm A) (z : M.Tm (PhiTy β x)) :
-    M.app (phiMap β γ h hh x) z =
-      M.pair (B := fun y => M.Id x (M.app γ y)) (M.app h (M.fst z)) (ofEq (phiMap_eq hh x z)) :=
-  M.beta _ _
-
-/-- `Ψ(t) := λ z^{Σ x. b(x)}. ⟨π z, t(π z)(π' z)⟩`. -/
-def psiMap {A : M.Ty} {B C : M.Tm A → M.Ty} (t : (x : M.Tm A) → M.Tm (M.Arr (B x) (C x))) :
-    M.Tm (M.Arr (M.Sigma A B) (M.Sigma A C)) :=
-  M.lam (fun z => M.pair (B := C) (M.fst z) (M.app (t (M.fst z)) (M.snd z)))
-
-theorem app_psiMap {A : M.Ty} {B C : M.Tm A → M.Ty}
-    (t : (x : M.Tm A) → M.Tm (M.Arr (B x) (C x))) (z : M.Tm (M.Sigma A B)) :
-    M.app (psiMap t) z = M.pair (B := C) (M.fst z) (M.app (t (M.fst z)) (M.snd z)) :=
-  M.beta _ _
-
-@[simp] theorem app_psiMap_pair {A : M.Ty} {B C : M.Tm A → M.Ty}
-    (t : (x : M.Tm A) → M.Tm (M.Arr (B x) (C x))) (x : M.Tm A) (b : M.Tm (B x)) :
-    M.app (psiMap t) (M.pair x b) = M.pair (B := C) x (M.app (t x) b) := by
-  rw [app_psiMap]
-  exact congr_dep (fun x b => M.pair (B := C) x (M.app (t x) b)) (M.fst_pair x b)
-    (M.snd_pair x b)
-
-theorem psiMap_over {A : M.Ty} {B C : M.Tm A → M.Ty}
-    (t : (x : M.Tm A) → M.Tm (M.Arr (B x) (C x))) : comp (sigFst C) (psiMap t) = sigFst B :=
-  fun_ext (fun z => by simp [app_psiMap])
-
-variable (M)
-
-/-- The functor `Φ : C(M)/a → P(M)(a)`. -/
-@[expose] def PhiF (A : M.Ty) : Functor (Slice (CM M) A) (PFib M A) where
-  obj X := PhiTy X.hom
-  map h := phiMap _ _ h.1 h.2
-  map_id X := funext (fun x => fun_ext (fun z => by
-    show M.app (phiMap X.hom X.hom (idArr X.dom) _ x) z = M.app (idArr (PhiTy X.hom x)) z
-    exact sig_id_ext (by simp)))
-  map_comp g f := funext (fun x => fun_ext (fun z => by
-    show M.app (phiMap _ _ (comp g.1 f.1) _ x) z = M.app (comp (phiMap _ _ g.1 g.2 x)
-      (phiMap _ _ f.1 f.2 x)) z
-    exact sig_id_ext (by simp)))
-
-/-- The functor `Ψ : P(M)(a) → C(M)/a`, `Ψ(b) := (π : Σ x^a. b(x) → a)`. -/
-@[expose] def PsiF (A : M.Ty) : Functor (PFib M A) (Slice (CM M) A) where
-  obj B := ⟨M.Sigma A B, sigFst B⟩
-  map t := ⟨psiMap t, psiMap_over t⟩
-  map_id B := Slice.hom_ext (fun_ext (fun z => by
-    show M.app (psiMap (fun x => idArr (B x))) z = M.app (idArr (M.Sigma A B)) z
-    simp [app_psiMap, M.sigma_eta]))
-  map_comp g f := Slice.hom_ext (fun_ext (fun z => by
-    show M.app (psiMap (fun x => comp (g x) (f x))) z = M.app (comp (psiMap g) (psiMap f)) z
-    rw [app_comp, app_psiMap f z, app_psiMap_pair, app_psiMap]
-    simp))
-
-variable {M}
-
-/-! ## Lemma 5.3.1 and Lemma 5.3.2 -/
-
-/-- `j = λ⟨x, ⟨y, z⟩⟩. y : Σ x^a. Φ(f)(x) → b`. -/
-def jArr {A B : M.Ty} (f : M.Tm (M.Arr B A)) : M.Tm (M.Arr (M.Sigma A (PhiTy f)) B) :=
-  M.lam (fun w => M.fst (M.snd w))
-
-/-- `i = λ y^b. ⟨f(y), ⟨y, r(f(y))⟩⟩ : b → Σ x^a. Φ(f)(x)`. -/
-def iArr {A B : M.Ty} (f : M.Tm (M.Arr B A)) : M.Tm (M.Arr B (M.Sigma A (PhiTy f))) :=
-  M.lam (fun y => M.pair (B := PhiTy f) (M.app f y) (M.pair y (M.refl (M.app f y))))
-
-@[simp] theorem app_jArr {A B : M.Ty} (f : M.Tm (M.Arr B A)) (w : M.Tm (M.Sigma A (PhiTy f))) :
-    M.app (jArr f) w = M.fst (M.snd w) := M.beta _ _
-
-@[simp] theorem app_iArr {A B : M.Ty} (f : M.Tm (M.Arr B A)) (y : M.Tm B) :
-    M.app (iArr f) y = M.pair (B := PhiTy f) (M.app f y) (M.pair y (M.refl (M.app f y))) :=
-  M.beta _ _
-
-theorem jArr_over {A B : M.Ty} (f : M.Tm (M.Arr B A)) : comp f (jArr f) = sigFst (PhiTy f) :=
-  fun_ext (fun w => by simpa using (M.reflect (M.snd (M.snd w))).symm)
-
-theorem iArr_over {A B : M.Ty} (f : M.Tm (M.Arr B A)) : comp (sigFst (PhiTy f)) (iArr f) = f :=
-  fun_ext (fun y => by simp)
-
-theorem jArr_iArr {A B : M.Ty} (f : M.Tm (M.Arr B A)) : comp (jArr f) (iArr f) = idArr B :=
-  fun_ext (fun y => by simp)
-
-theorem iArr_jArr {A B : M.Ty} (f : M.Tm (M.Arr B A)) :
-    comp (iArr f) (jArr f) = idArr (M.Sigma A (PhiTy f)) :=
-  fun_ext (fun w => by
-    simp only [app_comp, app_jArr, app_iArr, app_idArr]
-    apply sigma_ext
-    · simpa using (M.reflect (M.snd (M.snd w))).symm
-    · exact HEq.trans (M.snd_pair _ _)
-        (sig_id_heq (M.reflect (M.snd (M.snd w))).symm (by simp)))
-
-/-- Lemma 5.3.1: for `f : b → a`, `b ≅ Σ x^a. Φ(f)(x)`, as objects of `C(M)/a`
-    (so `Ψ(Φ(f)) ≅ f`; the isomorphism commutes with the maps to `a`). -/
-def lemma531 {A : M.Ty} (X : (Slice (CM M) A).Obj) :
-    Iso (Slice (CM M) A) ((PsiF M A).obj ((PhiF M A).obj X)) X where
-  hom := ⟨jArr X.hom, jArr_over X.hom⟩
-  inv := ⟨iArr X.hom, iArr_over X.hom⟩
-  hom_inv := Slice.hom_ext (iArr_jArr X.hom)
-  inv_hom := Slice.hom_ext (jArr_iArr X.hom)
-
-theorem lem532_eq {A : M.Ty} (B : M.Tm A → M.Ty) (x : M.Tm A)
-    (w : M.Tm (PhiTy (sigFst B) x)) : M.fst (M.fst w) = x := by
-  have := M.reflect (M.snd w)
-  simp only [app_sigFst] at this
-  exact this.symm
-
-/-- `i(x^a) = λ z^{b(x)}. ⟨⟨x, z⟩, r(x)⟩ : b(x) → Σ y^{Σ x. b(x)}. I(x, π y)`. -/
-def i532 {A : M.Ty} (B : M.Tm A → M.Ty) (x : M.Tm A) :
-    M.Tm (M.Arr (B x) (PhiTy (sigFst B) x)) :=
-  M.lam (fun z => M.pair (B := fun y => M.Id x (M.app (sigFst B) y)) (M.pair x z)
-    (ofEq (by simp)))
-
-/-- `j(x^a) = λ⟨⟨x', z⟩, v⟩. z : Σ y^{Σ x. b(x)}. I(x, π y) → b(x)`
-    (`z : b(x')` is transported to `b(x)` along `v : I(x, x')`). -/
-def j532 {A : M.Ty} (B : M.Tm A → M.Ty) (x : M.Tm A) :
-    M.Tm (M.Arr (PhiTy (sigFst B) x) (B x)) :=
-  M.lam (fun w => tr (fun x' => M.Tm (B x')) (lem532_eq B x w) (M.snd (M.fst w)))
-
-theorem j532_i532 {A : M.Ty} (B : M.Tm A → M.Ty) (x : M.Tm A) :
-    comp (j532 B x) (i532 B x) = idArr (B x) :=
-  fun_ext (fun z => by
-    simp only [app_comp, app_idArr, j532, i532, app_lam]
-    apply eq_of_heq
-    refine HEq.trans (tr_heq _ _ _) ?_
-    refine HEq.trans (snd_heq_of_eq (M.fst_pair _ _)) ?_
-    exact M.snd_pair _ _)
-
-theorem i532_j532 {A : M.Ty} (B : M.Tm A → M.Ty) (x : M.Tm A) :
-    comp (i532 B x) (j532 B x) = idArr (PhiTy (sigFst B) x) :=
-  fun_ext (fun w => by
-    simp only [app_comp, app_idArr, j532, i532, app_lam]
-    exact sig_id_ext (by
-      simp only [fst_pair']
-      exact sigma_ext (by simp [lem532_eq B x w])
-        (HEq.trans (M.snd_pair _ _) (tr_heq _ _ _))))
-
-/-- Lemma 5.3.2: `b(x^a) ≅ Σ y^{Σ x. b(x)}. I(x, π y)` in `P(M)(a)`
-    (so `b ≅ Φ(Ψ(b))`). -/
-def lemma532 {A : M.Ty} (B : M.Tm A → M.Ty) :
-    Iso (PFib M A) B ((PhiF M A).obj ((PsiF M A).obj B)) where
-  hom := i532 B
-  inv := j532 B
-  hom_inv := funext (fun x => j532_i532 B x)
-  inv_hom := funext (fun x => i532_j532 B x)
-
-/-! ## Prop. 5.3.5: `C(M)/a ≃ P(M)(a)` -/
-
-theorem counit_natural {A : M.Ty} {X Y : (Slice (CM M) A).Obj}
-    (h : (Slice (CM M) A).Hom X Y) :
-    comp h.1 (jArr X.hom) = comp (jArr Y.hom) (psiMap (phiMap X.hom Y.hom h.1 h.2)) :=
-  fun_ext (fun w => by simp [app_psiMap])
-
-theorem unit_natural {A : M.Ty} {B C : M.Tm A → M.Ty} (t : (PFib M A).Hom B C) (x : M.Tm A) :
-    comp (phiMap (sigFst B) (sigFst C) (psiMap t) (psiMap_over t) x) (i532 B x) =
-      comp (i532 C x) (t x) :=
-  fun_ext (fun z => by
-    simp only [app_comp, i532, app_lam, app_phiMap]
-    exact sig_id_ext (by simp))
-
-variable (M)
-
-/-- Prop. 5.3.5: `C(M)/a ≃ P(M)(a)`.  The counit `Ψ ∘ Φ ≅ 1` is given by
-    Lemma 5.3.1 and the unit `1 ≅ Φ ∘ Ψ` by Lemma 5.3.2; both are natural. -/
-def prop535 (A : M.Ty) : CatEquiv (Slice (CM M) A) (PFib M A) where
-  F := PhiF M A
-  G := PsiF M A
-  counit :=
-    { app := fun X => (lemma531 X).hom
-      inv := fun X => (lemma531 X).inv
-      hom_inv := fun X => (lemma531 X).hom_inv
-      inv_hom := fun X => (lemma531 X).inv_hom
-      naturality := fun h => Slice.hom_ext (counit_natural h) }
-  unit :=
-    { app := fun B => (lemma532 B).hom
-      inv := fun B => (lemma532 B).inv
-      hom_inv := fun B => (lemma532 B).hom_inv
-      inv_hom := fun B => (lemma532 B).inv_hom
-      naturality := fun t => funext (fun x => unit_natural t x) }
-
-variable {M}
-
-/-! ## Thm. 5.3.3: `C(M)` is locally Cartesian closed -/
-
-/-- The inverse of `Φ` on arrows: `g ↦ λ y^b. π(g(f(y))(⟨y, r(f(y))⟩))`. -/
-def preArr {A B C : M.Ty} (β : M.Tm (M.Arr B A)) (γ : M.Tm (M.Arr C A))
-    (g : (x : M.Tm A) → M.Tm (M.Arr (PhiTy β x) (PhiTy γ x))) : M.Tm (M.Arr B C) :=
-  M.lam (fun y => M.fst (M.app (g (M.app β y)) (M.pair y (M.refl (M.app β y)))))
-
-theorem preArr_over {A B C : M.Ty} (β : M.Tm (M.Arr B A)) (γ : M.Tm (M.Arr C A))
-    (g : (x : M.Tm A) → M.Tm (M.Arr (PhiTy β x) (PhiTy γ x))) : comp γ (preArr β γ g) = β :=
-  fun_ext (fun y => by
-    simp only [app_comp, preArr, app_lam]
-    exact (M.reflect (M.snd (M.app (g (M.app β y)) (M.pair y (M.refl (M.app β y)))))).symm)
-
-theorem phi_preArr {A B C : M.Ty} (β : M.Tm (M.Arr B A)) (γ : M.Tm (M.Arr C A))
-    (g : (x : M.Tm A) → M.Tm (M.Arr (PhiTy β x) (PhiTy γ x))) (x : M.Tm A)
-    (z : M.Tm (PhiTy β x)) :
-    M.app (phiMap β γ (preArr β γ g) (preArr_over β γ g) x) z = M.app (g x) z := by
-  rw [app_phiMap]
-  apply sig_id_ext
-  simp only [fst_pair', preArr, app_lam]
-  have hx : x = M.app β (M.fst z) := M.reflect (M.snd z)
-  exact congr_dep (fun x u => M.fst (M.app (g x) u)) hx.symm (sig_id_heq hx.symm (by simp))
-
-theorem preArr_phi {A B C : M.Ty} (β : M.Tm (M.Arr B A)) (γ : M.Tm (M.Arr C A))
-    (h : M.Tm (M.Arr B C)) (hh : comp γ h = β) : preArr β γ (phiMap β γ h hh) = h :=
-  fun_ext (fun y => by simp [preArr])
-
-/-- `Φ` is fully faithful. -/
-def phiFF (A : M.Ty) : FullyFaithful (PhiF M A) where
-  pre {X Y} g := ⟨preArr X.hom Y.hom g, preArr_over X.hom Y.hom g⟩
-  map_pre {X Y} g := funext (fun x => fun_ext (fun z => phi_preArr X.hom Y.hom g x z))
-  pre_map {X Y} h := Slice.hom_ext (preArr_phi X.hom Y.hom h.1 h.2)
-
-/-- `Φ` is essentially surjective: `Φ(Ψ(b)) ≅ b` (Lemma 5.3.2). -/
-def phiES (A : M.Ty) : EssSurj (PhiF M A) where
-  preObj B := (PsiF M A).obj B
-  iso B :=
-    { hom := (lemma532 B).inv
-      inv := (lemma532 B).hom
-      hom_inv := (lemma532 B).inv_hom
-      inv_hom := (lemma532 B).hom_inv }
-
-variable (M)
-
-/-- Thm. 5.3.3: `C(M)` is locally Cartesian closed.  Finite limits come from
-    Prop. 5.3.1 and Prop. 5.3.2; each slice `C(M)/a` is Cartesian closed because
-    `C(M)/a ≃ P(M)(a)` (Prop. 5.3.5) and `P(M)(a)` is Cartesian closed
-    (Prop. 5.3.4). -/
-def lccCM : SliceLCC (CM M) where
-  cart := cartesianCM
-  pbs := pullbacksCM
-  sliceCCC A := CCC.transport (phiFF A) (phiES A) (cccPM A)
-
-variable {M}
-
-theorem pbFunctor_eq {A B C : M.Ty} (f : M.Tm (M.Arr B A)) {β : M.Tm (M.Arr C A)}
-    {C' : M.Ty} {γ : M.Tm (M.Arr C' A)} {h : M.Tm (M.Arr C C')} (hh : comp γ h = β) :
-    comp f (pbP1 f β) = comp γ (comp h (pbP2 f β)) := by
-  calc comp f (pbP1 f β) = comp β (pbP2 f β) := pb_comm f β
-    _ = comp (comp γ h) (pbP2 f β) := by rw [hh]
-    _ = comp γ (comp h (pbP2 f β)) := ((CM M).assoc γ h _).symm
-
-theorem comp_assoc {A B C D : M.Ty} (h : M.Tm (M.Arr C D)) (g : M.Tm (M.Arr B C))
-    (f : M.Tm (M.Arr A B)) : comp h (comp g f) = comp (comp h g) f := (CM M).assoc h g f
-
-theorem pbLift_comp {A B X Y Z : M.Ty} (f : M.Tm (M.Arr B A)) (α : M.Tm (M.Arr X A))
-    (β : M.Tm (M.Arr Y A)) (γ : M.Tm (M.Arr Z A)) (g : M.Tm (M.Arr Y Z))
-    (k : M.Tm (M.Arr X Y)) (e1 : comp f (pbP1 f β) = comp γ (comp g (pbP2 f β)))
-    (e2 : comp f (pbP1 f α) = comp β (comp k (pbP2 f α)))
-    (e3 : comp f (pbP1 f α) = comp γ (comp (comp g k) (pbP2 f α))) :
-    comp (pbLift f γ (pbP1 f β) (comp g (pbP2 f β)) e1)
-      (pbLift f β (pbP1 f α) (comp k (pbP2 f α)) e2) =
-    pbLift f γ (pbP1 f α) (comp (comp g k) (pbP2 f α)) e3 :=
-  pbLift_uniq _ _ _ _ _ _
-    (by rw [comp_assoc, pbLift_p1, pbLift_p1])
-    (by rw [comp_assoc, pbLift_p2, ← comp_assoc, pbLift_p2, comp_assoc])
-
-variable (M)
-
-/-- The pullback functor `f^*_C : C(M)/a → C(M)/b` for `f : b → a`, defined with
-    the chosen pullbacks of Prop. 5.3.2. -/
-@[expose] def pbFunctor {A B : M.Ty} (f : M.Tm (M.Arr B A)) :
-    Functor (Slice (CM M) A) (Slice (CM M) B) where
-  obj X := ⟨PbTy f X.hom, pbP1 f X.hom⟩
-  map {X Y} h := ⟨pbLift f Y.hom (pbP1 f X.hom) (comp h.1 (pbP2 f X.hom)) (pbFunctor_eq f h.2),
-    pbLift_p1 _ _ _ _ _⟩
-  map_id X := Slice.hom_ext (pbLift_uniq f X.hom (pbP1 f X.hom) (comp (idArr X.dom) (pbP2 f X.hom))
-      (pbFunctor_eq f ((Slice (CM M) A).id X).2) (idArr _) ((CM M).comp_id _)
-      (((CM M).comp_id _).trans ((CM M).id_comp _).symm)).symm
-  map_comp {X Y Z} g k := Slice.hom_ext (pbLift_comp f X.hom Y.hom Z.hom g.1 k.1
-    (pbFunctor_eq f g.2) (pbFunctor_eq f k.2) (pbFunctor_eq f ((Slice (CM M) A).comp g k).2)).symm
-
-theorem beck_map_eq {A B : M.Ty} (f : M.Tm (M.Arr B A)) {X Y : (Slice (CM M) A).Obj}
-    (h : (Slice (CM M) A).Hom X Y) :
-    psiMap (fun x => phiMap X.hom Y.hom h.1 h.2 (M.app f x)) =
-      pbLift f Y.hom (pbP1 f X.hom) (comp h.1 (pbP2 f X.hom)) (pbFunctor_eq f h.2) :=
-  fun_ext (fun w => by
-    rw [app_pbLift, app_psiMap]
-    apply pb_ext <;> simp)
-
-/-- Thm. 5.3.3, compatibility with reindexing, on objects:
-    `Ψ(f^*_P(Φ(t))) = (π : Σ x^b. Σ y^c. I(f(x), t(y)) → b) = f^*_C(t)`. -/
-theorem beck_obj {A B : M.Ty} (f : M.Tm (M.Arr B A)) (X : (Slice (CM M) A).Obj) :
-    (Functor.comp (PsiF M B) (Functor.comp (reindexP f) (PhiF M A))).obj X =
-      (pbFunctor M f).obj X := rfl
-
-/-- Thm. 5.3.3, compatibility with reindexing, on arrows: so
-    `Ψ ∘ f^*_P ∘ Φ = f^*_C` as functors `C(M)/a → C(M)/b`. -/
-theorem beck_map {A B : M.Ty} (f : M.Tm (M.Arr B A)) {X Y : (Slice (CM M) A).Obj}
-    (h : (Slice (CM M) A).Hom X Y) :
-    (Functor.comp (PsiF M B) (Functor.comp (reindexP f) (PhiF M A))).map h =
-      (pbFunctor M f).map h :=
-  Slice.hom_ext (beck_map_eq M f h)
-
-end Theory
+section Helpers
+
+variable {C : Type u} [Category.{v} C] (M : DemExtCwF.{w₁, w₂, v, u} C)
+
+/-- Variable substitution along `toExtHom f` yields `app f` heterogeneously. -/
+lemma var_toExtHom_heq {Γ : C} {A B : M.cwf.Ty Γ} (f : M.cwf.Tm Γ (M.arr A B)) :
+    HEq (M.cwf.substTm (M.cwf.var Γ B) (M.toExtHom f)) (M.app f) :=
+  M.var_cons_heq (M.cwf.proj Γ A) (M.app f)
+
+/-- Two context morphisms into `1.B` are equal if `var 1 B` substitutes to heterogeneously equal
+terms along them. -/
+lemma ext_hom_emptyCtx {Δ : C} {B : M.cwf.Ty M.cwf.emptyCtx}
+    {σ₁ σ₂ : Δ ⟶ M.cwf.extObj M.cwf.emptyCtx B}
+    (hv : HEq (M.cwf.substTm (M.cwf.var M.cwf.emptyCtx B) σ₁)
+      (M.cwf.substTm (M.cwf.var M.cwf.emptyCtx B) σ₂)) : σ₁ = σ₂ :=
+  M.cwf.ext_hom (M.cwf.isTerminalEmptyCtx.hom_ext _ _) hv
+
+/-- Commutation with `eqToHom` in `FiberCat M Γ` matches heterogeneous equality of morphisms. -/
+lemma fiberCat_eqToHom_comm {Γ : C} {A₁ A₂ B₁ B₂ : FiberCat M Γ}
+    (hA : A₁.ty = A₂.ty) (hB : B₁.ty = B₂.ty) (u : A₁ ⟶ B₁) (v : A₂ ⟶ B₂) :
+    u ≫ eqToHom (FiberCat.ext hB) = eqToHom (FiberCat.ext hA) ≫ v ↔ HEq u v := by
+  cases A₁; cases A₂; cases B₁; cases B₂; dsimp only at hA hB; subst hA hB
+  simp only [eqToHom_refl, Category.comp_id, Category.id_comp, heq_eq_eq]
+
+end Helpers
+
+/-! ### Propositions 5.3.1 & 5.3.3: `ClosedObj M` is Cartesian closed -/
+
+section Prop531And533
+
+variable {C : Type u} [Category.{v} C] (M : DemExtCwF.{w₁, w₂, v, u} C)
+
+/-- `ClosedObj M` has a terminal object `⟨M.unitTy M.cwf.emptyCtx⟩` (Proposition 5.3.1). -/
+instance instHasTerminalClosedObj : HasTerminal (ClosedObj M) :=
+  haveI : HasLimit (Functor.empty.{0} (ClosedObj M)) := ⟨⟨fiberUnitCone M M.cwf.emptyCtx⟩⟩
+  ⟨fun F ↦ hasLimit_of_iso (Functor.uniqueFromEmpty F).symm⟩
+
+/-- Proposition 5.3.1: `ClosedObj M` is a Cartesian monoidal category. -/
+@[expose, instance_reducible] def prop531CartesianMonoidal :
+    CartesianMonoidalCategory (ClosedObj M) :=
+  inferInstance
+
+/-- Proposition 5.3.3: `ClosedObj M` is Cartesian closed (`MonoidalClosed`). -/
+@[expose, instance_reducible] def prop533MonoidalClosed : MonoidalClosed (ClosedObj M) :=
+  inferInstance
+
+end Prop531And533
+
+/-! ### Proposition 5.3.2: Explicit syntactic pullbacks `Σ x:a. Σ y:c. I(f x, g y)` -/
+
+section SyntacticPullbacks
+
+variable {C : Type u} [Category.{v} C] (M : DemExtCwF.{w₁, w₂, v, u} C)
+
+/-- Weakened left leg `f(x)` in context `(1.a).(c[p_a])` for a cospan `a → b ← c`. -/
+@[expose] def pbLhs {a b : ClosedObj M} (f : a ⟶ b) (c : ClosedObj M) :
+    M.cwf.Tm
+      (M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+        (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty)))
+      (M.cwf.substTy (M.cwf.substTy b.ty (M.cwf.proj M.cwf.emptyCtx a.ty))
+        (M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+          (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty)))) :=
+  M.cwf.substTm (M.app f)
+    (M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+      (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty)))
+
+/-- Weakened right leg `g(y)` in context `(1.a).(c[p_a])` for a cospan `a → b ← c`. -/
+@[expose] def pbRhs {c b : ClosedObj M} (g : c ⟶ b) (a : ClosedObj M) :
+    M.cwf.Tm
+      (M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+        (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty)))
+      (M.cwf.substTy (M.cwf.substTy b.ty (M.cwf.proj M.cwf.emptyCtx a.ty))
+        (M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+          (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty)))) :=
+  M.cwf.castTm
+    (by rw [← M.cwf.substTy_comp, M.cwf.liftSub_proj, M.cwf.substTy_comp])
+    (M.cwf.substTm (M.app g) (M.cwf.liftSub (M.cwf.proj M.cwf.emptyCtx a.ty) c.ty))
+
+/-- Identity predicate `I_b(f(x), g(y))` in context `(1.a).(c[p_a])` (Proposition 5.3.2). -/
+abbrev pbEqTy {a c b : ClosedObj M} (f : a ⟶ b) (g : c ⟶ b) :
+    M.cwf.Ty
+      (M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+        (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty))) :=
+  M.idTy (pbLhs M f c) (pbRhs M g a)
+
+/-- Inner dependent sum `Σ (y : c[p_a]), I_b(f(x), g(y))` in context `1.a`. -/
+abbrev pbInnerTy {a c b : ClosedObj M} (f : a ⟶ b) (g : c ⟶ b) :
+    M.cwf.Ty (M.cwf.extObj M.cwf.emptyCtx a.ty) :=
+  M.sigmaTy (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty)) (pbEqTy M f g)
+
+/-- Closed syntactic pullback type `Σ (x : a), Σ (y : c[p_a]), I_b(f(x), g(y))`
+(Proposition 5.3.2). -/
+abbrev pbTy {a c b : ClosedObj M} (f : a ⟶ b) (g : c ⟶ b) : M.cwf.Ty M.cwf.emptyCtx :=
+  M.sigmaTy a.ty (pbInnerTy M f g)
+
+/-- Syntactic pullback object `⟨Σ x:a. Σ y:c. I_b(f x, g y)⟩` in `ClosedObj M`
+(Proposition 5.3.2). -/
+abbrev pbObj {a c b : ClosedObj M} (f : a ⟶ b) (g : c ⟶ b) : ClosedObj M :=
+  ⟨pbTy M f g⟩
+
+/-- Context isomorphism `1.(pbTy f g) ≅ ((1.a).(c[p_a])).(I_b(f x, g y))`. -/
+@[expose] def pbCtxIso {a c b : ClosedObj M} (f : a ⟶ b) (g : c ⟶ b) :
+    M.cwf.extObj M.cwf.emptyCtx (pbTy M f g) ≅
+      M.cwf.extObj
+        (M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+          (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty)))
+        (pbEqTy M f g) :=
+  M.sigmaCtxIso a.ty (pbInnerTy M f g) ≪≫
+    M.sigmaCtxIso (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty)) (pbEqTy M f g)
+
+/-- First projection `pbObj f g ⟶ a` of the syntactic pullback. -/
+@[expose] def pbFst {a c b : ClosedObj M} (f : a ⟶ b) (g : c ⟶ b) : pbObj M f g ⟶ a :=
+  M.ofExtHom
+    ((pbCtxIso M f g).hom ≫
+      M.cwf.proj _ (pbEqTy M f g) ≫
+      M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+        (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty)))
+    (M.cwf.isTerminalEmptyCtx.hom_ext _ _)
+
+/-- Second projection `pbObj f g ⟶ c` of the syntactic pullback. -/
+@[expose] def pbSnd {a c b : ClosedObj M} (f : a ⟶ b) (g : c ⟶ b) : pbObj M f g ⟶ c :=
+  M.ofExtHom
+    ((pbCtxIso M f g).hom ≫
+      M.cwf.proj _ (pbEqTy M f g) ≫
+      M.cwf.liftSub (M.cwf.proj M.cwf.emptyCtx a.ty) c.ty)
+    (M.cwf.isTerminalEmptyCtx.hom_ext _ _)
+
+/-- Substituting `pbLhs M f c` along `τ` matches `var 1 b` along `τ ≫ pD₁ ≫ toExtHom f`. -/
+lemma substTm_pbLhs_heq {a c b : ClosedObj M} (f : a ⟶ b) {Δ : C}
+    (τ : Δ ⟶ M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+      (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty))) :
+    HEq (M.cwf.substTm (pbLhs M f c) τ)
+      (M.cwf.substTm (M.cwf.var M.cwf.emptyCtx b.ty)
+        (τ ≫ M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+          (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty)) ≫ M.toExtHom f)) := by
+  let pD₁ := M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+    (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty))
+  have h1 := (M.substTm_comp_heq (M.app f) τ pD₁).symm
+  have h2 := (M.substTm_heq_of_eq (M.cwf.var M.cwf.emptyCtx b.ty)
+      (Category.assoc τ pD₁ (M.toExtHom f)).symm).trans
+    ((M.substTm_comp_heq (M.cwf.var M.cwf.emptyCtx b.ty) (τ ≫ pD₁) (M.toExtHom f)).trans
+      (M.heq_substTm_of_heq (by rw [← M.cwf.substTy_comp, M.toExtHom_proj])
+        (var_toExtHom_heq M f) (τ ≫ pD₁)))
+  exact h1.trans h2.symm
+
+/-- Substituting `pbRhs M g a` along `τ` matches `var 1 b` along `τ ≫ liftSub pA c ≫ toExtHom g`. -/
+lemma substTm_pbRhs_heq {a c b : ClosedObj M} (g : c ⟶ b) {Δ : C}
+    (τ : Δ ⟶ M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+      (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty))) :
+    HEq (M.cwf.substTm (pbRhs M g a) τ)
+      (M.cwf.substTm (M.cwf.var M.cwf.emptyCtx b.ty)
+        (τ ≫ M.cwf.liftSub (M.cwf.proj M.cwf.emptyCtx a.ty) c.ty ≫ M.toExtHom g)) := by
+  let L := M.cwf.liftSub (M.cwf.proj M.cwf.emptyCtx a.ty) c.ty
+  have hB : M.cwf.substTy (M.cwf.substTy b.ty (M.cwf.proj M.cwf.emptyCtx c.ty)) L =
+      M.cwf.substTy (M.cwf.substTy b.ty (M.cwf.proj M.cwf.emptyCtx a.ty))
+        (M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+          (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty))) := by
+    rw [← M.cwf.substTy_comp, M.cwf.liftSub_proj, M.cwf.substTy_comp]
+  have h0 := (M.heq_substTm_of_heq hB.symm
+      (M.cwf.heq_castTm hB (M.cwf.substTm (M.app g) L)).symm τ).trans
+    (M.substTm_comp_heq (M.app g) τ L).symm
+  have h2 := (M.substTm_heq_of_eq (M.cwf.var M.cwf.emptyCtx b.ty)
+      (Category.assoc τ L (M.toExtHom g)).symm).trans
+    ((M.substTm_comp_heq (M.cwf.var M.cwf.emptyCtx b.ty) (τ ≫ L) (M.toExtHom g)).trans
+      (M.heq_substTm_of_heq (by rw [← M.cwf.substTy_comp, M.toExtHom_proj])
+        (var_toExtHom_heq M g) (τ ≫ L)))
+  exact h0.trans h2.symm
+
+/-- Equality reflection on `pbEqTy M f g`: an inhabitant over `τ` equates the two legs into `1.b`.
+-/
+lemma pb_reflect_legs {a c b : ClosedObj M} {f : a ⟶ b} {g : c ⟶ b} {Δ : C}
+    (τ : Δ ⟶ M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+      (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty)))
+    (p : M.cwf.Tm Δ (M.cwf.substTy (pbEqTy M f g) τ)) :
+    τ ≫ M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+        (M.cwf.substTy c.ty (M.cwf.proj M.cwf.emptyCtx a.ty)) ≫ M.toExtHom f =
+      τ ≫ M.cwf.liftSub (M.cwf.proj M.cwf.emptyCtx a.ty) c.ty ≫ M.toExtHom g := by
+  have heq : M.cwf.substTm (pbLhs M f c) τ = M.cwf.substTm (pbRhs M g a) τ :=
+    M.reflect (M.cwf.castTm (M.idTy_subst _ _ τ) p)
+  exact ext_hom_emptyCtx M ((substTm_pbLhs_heq M f τ).symm.trans
+    ((heq_of_eq heq).trans (substTm_pbRhs_heq M g τ)))
+
+/-- Commutativity of the syntactic pullback square: `pbFst f g ≫ f = pbSnd f g ≫ g`. -/
+lemma pbCondition {a c b : ClosedObj M} (f : a ⟶ b) (g : c ⟶ b) :
+    pbFst M f g ≫ f = pbSnd M f g ≫ g := by
+  apply M.toExtHom_injective
+  simp only [fiberCat_comp_eq, M.toExtHom_fiberComp, pbFst, pbSnd, M.toExtHom_ofExtHom]
+  rw [Category.assoc, Category.assoc, Category.assoc, Category.assoc]
+  exact congrArg ((pbCtxIso M f g).hom ≫ ·) (pb_reflect_legs M _ (M.cwf.var _ (pbEqTy M f g)))
+
+/-- Mediating morphism `w ⟶ pbObj f g` into the syntactic pullback from a commuting cone. -/
+@[expose] def pbLift {w a c b : ClosedObj M} {f : a ⟶ b} {g : c ⟶ b}
+    (h₁ : w ⟶ a) (h₂ : w ⟶ c) (hh : h₁ ≫ f = h₂ ≫ g) : w ⟶ pbObj M f g :=
+  let σ₁ := M.toExtHom h₁
+  let σ₂ := M.toExtHom h₂
+  let pA := M.cwf.proj M.cwf.emptyCtx a.ty
+  let pD := M.cwf.proj M.cwf.emptyCtx c.ty
+  let D₁ := M.cwf.substTy c.ty pA
+  let Γₐ := M.cwf.extObj M.cwf.emptyCtx a.ty
+  let hD : M.cwf.substTy (M.cwf.substTy c.ty pD) σ₂ = M.cwf.substTy D₁ σ₁ := by
+    rw [← M.cwf.substTy_comp, ← M.cwf.substTy_comp,
+      M.cwf.isTerminalEmptyCtx.hom_ext (σ₂ ≫ pD) (σ₁ ≫ pA)]
+  let τ : M.cwf.extObj M.cwf.emptyCtx w.ty ⟶ M.cwf.extObj Γₐ D₁ :=
+    M.cwf.cons σ₁ (M.cwf.castTm hD (M.cwf.substTm (M.cwf.var M.cwf.emptyCtx c.ty) σ₂))
+  have hτ₁ : τ ≫ M.cwf.proj Γₐ D₁ = σ₁ := M.cwf.proj_cons _ _
+  have hτ₂ : τ ≫ M.cwf.liftSub pA c.ty = σ₂ := ext_hom_emptyCtx M
+    ((M.substTm_comp_heq (M.cwf.var M.cwf.emptyCtx c.ty) τ (M.cwf.liftSub pA c.ty)).trans
+      ((M.heq_substTm_of_heq (by rw [← M.cwf.substTy_comp, M.cwf.liftSub_proj, M.cwf.substTy_comp])
+        (M.liftSub_var_heq pA c.ty) τ).trans
+        ((M.var_cons_heq σ₁ _).trans (M.cwf.heq_castTm hD _).symm)))
+  have hlegs : τ ≫ M.cwf.proj Γₐ D₁ ≫ M.toExtHom f =
+      τ ≫ M.cwf.liftSub pA c.ty ≫ M.toExtHom g := by
+    rw [← Category.assoc, hτ₁, ← Category.assoc, hτ₂, ← M.toExtHom_fiberComp,
+      ← M.toExtHom_fiberComp]
+    exact congrArg M.toExtHom hh
+  have ht : M.cwf.substTm (pbLhs M f c) τ = M.cwf.substTm (pbRhs M g a) τ := eq_of_heq
+    ((substTm_pbLhs_heq M f τ).trans
+      ((M.substTm_heq_of_eq (M.cwf.var M.cwf.emptyCtx b.ty) hlegs).trans
+        (substTm_pbRhs_heq M g τ).symm))
+  have hTy : M.cwf.substTy (pbEqTy M f g) τ =
+      M.idTy (M.cwf.substTm (pbLhs M f c) τ) (M.cwf.substTm (pbLhs M f c) τ) := by
+    rw [M.idTy_subst, ht]
+  let ρ := M.cwf.cons τ (M.cwf.castTm hTy.symm (M.refl (M.cwf.substTm (pbLhs M f c) τ)))
+  M.ofExtHom (ρ ≫ (pbCtxIso M f g).inv) (M.cwf.isTerminalEmptyCtx.hom_ext _ _)
+
+/-- First triangle of `pbLift`: `pbLift h₁ h₂ hh ≫ pbFst f g = h₁`. -/
+lemma pbLift_fst {w a c b : ClosedObj M} {f : a ⟶ b} {g : c ⟶ b}
+    (h₁ : w ⟶ a) (h₂ : w ⟶ c) (hh : h₁ ≫ f = h₂ ≫ g) :
+    pbLift M h₁ h₂ hh ≫ pbFst M f g = h₁ := by
+  apply M.toExtHom_injective
+  dsimp only [fiberCat_comp_eq, pbLift, pbFst]
+  rw [M.toExtHom_fiberComp, M.toExtHom_ofExtHom, M.toExtHom_ofExtHom, Category.assoc,
+    Iso.inv_hom_id_assoc, ← Category.assoc, M.cwf.proj_cons, M.cwf.proj_cons]
+
+/-- Second triangle of `pbLift`: `pbLift h₁ h₂ hh ≫ pbSnd f g = h₂`. -/
+lemma pbLift_snd {w a c b : ClosedObj M} {f : a ⟶ b} {g : c ⟶ b}
+    (h₁ : w ⟶ a) (h₂ : w ⟶ c) (hh : h₁ ≫ f = h₂ ≫ g) :
+    pbLift M h₁ h₂ hh ≫ pbSnd M f g = h₂ := by
+  apply M.toExtHom_injective
+  dsimp only [fiberCat_comp_eq, pbLift, pbSnd]
+  rw [M.toExtHom_fiberComp, M.toExtHom_ofExtHom, M.toExtHom_ofExtHom, Category.assoc,
+    Iso.inv_hom_id_assoc, ← Category.assoc, M.cwf.proj_cons]
+  exact ext_hom_emptyCtx M
+    ((M.substTm_comp_heq (M.cwf.var M.cwf.emptyCtx c.ty) _ _).trans
+      ((M.heq_substTm_of_heq (by rw [← M.cwf.substTy_comp, M.cwf.liftSub_proj, M.cwf.substTy_comp])
+        (M.liftSub_var_heq _ c.ty) _).trans
+        ((M.var_cons_heq _ _).trans (M.cwf.heq_castTm _ _).symm)))
+
+/-- Uniqueness of morphisms into `pbObj f g` from their two projections. -/
+lemma pbHom_ext {w a c b : ClosedObj M} {f : a ⟶ b} {g : c ⟶ b}
+    {u v : w ⟶ pbObj M f g} (h₁ : u ≫ pbFst M f g = v ≫ pbFst M f g)
+    (h₂ : u ≫ pbSnd M f g = v ≫ pbSnd M f g) : u = v := by
+  apply M.toExtHom_injective
+  rw [← cancel_mono (pbCtxIso M f g).hom]
+  let ρu := M.toExtHom u ≫ (pbCtxIso M f g).hom
+  let ρv := M.toExtHom v ≫ (pbCtxIso M f g).hom
+  let pA := M.cwf.proj M.cwf.emptyCtx a.ty
+  let D₁ := M.cwf.substTy c.ty pA
+  let Γₐ := M.cwf.extObj M.cwf.emptyCtx a.ty
+  let pD₁ := M.cwf.proj Γₐ D₁
+  let pEq := M.cwf.proj (M.cwf.extObj Γₐ D₁) (pbEqTy M f g)
+  have h1 : (ρu ≫ pEq) ≫ pD₁ = (ρv ≫ pEq) ≫ pD₁ := by
+    have := congrArg M.toExtHom h₁
+    simpa [ρu, ρv, pbFst, pD₁, pEq, Category.assoc] using this
+  have h2 : (ρu ≫ pEq) ≫ M.cwf.liftSub pA c.ty = (ρv ≫ pEq) ≫ M.cwf.liftSub pA c.ty := by
+    have := congrArg M.toExtHom h₂
+    simpa [ρu, ρv, pbSnd, pA, pEq, Category.assoc] using this
+  have hbase : ρu ≫ pEq = ρv ≫ pEq := by
+    refine M.cwf.ext_hom h1 ?_
+    have hL := (M.heq_substTm_of_heq
+        (by rw [← M.cwf.substTy_comp, M.cwf.liftSub_proj, M.cwf.substTy_comp])
+        (M.liftSub_var_heq pA c.ty) (ρu ≫ pEq)).symm.trans
+      (M.substTm_comp_heq (M.cwf.var M.cwf.emptyCtx c.ty) (ρu ≫ pEq) (M.cwf.liftSub pA c.ty)).symm
+    have hR := (M.heq_substTm_of_heq
+        (by rw [← M.cwf.substTy_comp, M.cwf.liftSub_proj, M.cwf.substTy_comp])
+        (M.liftSub_var_heq pA c.ty) (ρv ≫ pEq)).symm.trans
+      (M.substTm_comp_heq (M.cwf.var M.cwf.emptyCtx c.ty) (ρv ≫ pEq) (M.cwf.liftSub pA c.ty)).symm
+    exact hL.trans ((M.substTm_heq_of_eq (M.cwf.var M.cwf.emptyCtx c.ty) h2).trans hR.symm)
+  refine M.cwf.ext_hom hbase ?_
+  have htyU : M.cwf.substTy (M.cwf.substTy (pbEqTy M f g) pEq) ρu =
+      M.idTy (M.cwf.substTm (pbLhs M f c) (ρu ≫ pEq))
+        (M.cwf.substTm (pbRhs M g a) (ρu ≫ pEq)) := by
+    rw [← M.cwf.substTy_comp, M.idTy_subst]
+  have htyV : M.cwf.substTy (M.cwf.substTy (pbEqTy M f g) pEq) ρv =
+      M.idTy (M.cwf.substTm (pbLhs M f c) (ρu ≫ pEq))
+        (M.cwf.substTm (pbRhs M g a) (ρu ≫ pEq)) := by
+    rw [← M.cwf.substTy_comp, hbase, M.idTy_subst]
+  exact (M.cwf.heq_castTm htyU _).trans
+    ((heq_of_eq (M.id_subsingleton _ _)).trans (M.cwf.heq_castTm htyV _).symm)
+
+/-- Explicit pullback cone on `pbObj f g` in `ClosedObj M` (Proposition 5.3.2). -/
+@[expose] def pbCone {a c b : ClosedObj M} (f : a ⟶ b) (g : c ⟶ b) : PullbackCone f g :=
+  PullbackCone.mk (pbFst M f g) (pbSnd M f g) (pbCondition M f g)
+
+/-- The syntactic pullback cone `pbCone M f g` is a limit cone (Proposition 5.3.2). -/
+@[expose] def pbIsLimit {a c b : ClosedObj M} (f : a ⟶ b) (g : c ⟶ b) : IsLimit (pbCone M f g) :=
+  PullbackCone.IsLimit.mk (pbCondition M f g)
+    (fun s ↦ pbLift M s.fst s.snd s.condition)
+    (fun s ↦ pbLift_fst M s.fst s.snd s.condition)
+    (fun s ↦ pbLift_snd M s.fst s.snd s.condition)
+    (fun s _ h1 h2 ↦ pbHom_ext M (h1.trans (pbLift_fst M s.fst s.snd s.condition).symm)
+      (h2.trans (pbLift_snd M s.fst s.snd s.condition).symm))
+
+/-- Pullback functor `Over b ⥤ Over c` along `g : c ⟶ b` via syntactic pullbacks. -/
+@[expose] def pbFunctor {c b : ClosedObj M} (g : c ⟶ b) : Over b ⥤ Over c where
+  obj X := Over.mk (pbSnd M X.hom g)
+  map {X Y} u :=
+    Over.homMk
+      (pbLift M (pbFst M X.hom g ≫ u.left) (pbSnd M X.hom g)
+        (by rw [Category.assoc, Over.w u, pbCondition]))
+      (pbLift_snd M _ _ _)
+  map_id X := Over.OverMorphism.ext (pbHom_ext M
+    (by simp only [Over.homMk_left, Over.id_left, pbLift_fst, Category.comp_id, Category.id_comp])
+    (by simp only [Over.homMk_left, Over.id_left, pbLift_snd, Category.id_comp]))
+  map_comp {X Y Z} u v := Over.OverMorphism.ext (pbHom_ext M
+    (by
+      simp only [Over.homMk_left, Over.comp_left, pbLift_fst, Category.assoc]
+      rw [← Category.assoc (pbLift M _ _ _), pbLift_fst, Category.assoc])
+    (by simp only [Over.homMk_left, Over.comp_left, pbLift_snd, Category.assoc]))
+
+/-- Explicit computable `ChosenPullbacksAlong` on every morphism `g : c ⟶ b` in `ClosedObj M`,
+given by the syntactic pullback `pbObj M X.hom g` (Proposition 5.3.2). -/
+@[expose, instance_reducible] def chosenPullbacksAlongClosedObj {c b : ClosedObj M} (g : c ⟶ b) :
+    ChosenPullbacksAlong g where
+  pullback := pbFunctor M g
+  mapPullbackAdj :=
+    { unit :=
+        { app := fun T ↦
+            Over.homMk (pbLift M (𝟙 T.left) T.hom (Category.id_comp _)) (pbLift_snd M _ _ _)
+          naturality := fun {T₁ T₂} u ↦ Over.OverMorphism.ext (pbHom_ext M
+            (by
+              dsimp only [Functor.id_obj, Functor.comp_obj, Functor.id_map, Functor.comp_map,
+                pbFunctor]
+              simp only [Over.comp_left, Over.homMk_left, Over.map_map_left, Category.assoc,
+                pbLift_fst]
+              rw [← Category.assoc (pbLift M _ _ _), pbLift_fst, Category.comp_id,
+                Category.id_comp])
+            (by
+              dsimp only [Functor.id_obj, Functor.comp_obj, Functor.id_map, Functor.comp_map,
+                pbFunctor]
+              simp only [Over.comp_left, Over.homMk_left, Over.map_map_left, Category.assoc,
+                pbLift_snd]
+              exact Over.w u)) }
+      counit :=
+        { app := fun U ↦ Over.homMk (pbFst M U.hom g) (pbCondition M U.hom g)
+          naturality := fun {U₁ U₂} u ↦ Over.OverMorphism.ext (by
+            simp only [Functor.comp_map, Functor.id_map, Over.comp_left, Over.homMk_left,
+              Over.map_map_left, pbFunctor, pbLift_fst]) }
+      left_triangle_components := fun T ↦ Over.OverMorphism.ext (by
+        simp only [Functor.id_obj, Functor.comp_obj, Over.comp_left, Over.homMk_left,
+          Over.map_map_left, Over.id_left, Over.map_obj_left, pbFunctor, pbLift_fst])
+      right_triangle_components := fun U ↦ Over.OverMorphism.ext (pbHom_ext M
+        (by
+          dsimp only [Functor.id_obj, Functor.comp_obj, pbFunctor]
+          simp only [Over.comp_left, Over.homMk_left, Over.id_left, Category.assoc, pbLift_fst,
+            Category.id_comp]
+          rw [← Category.assoc (pbLift M _ _ _), pbLift_fst, Category.id_comp])
+        (by
+          dsimp only [Functor.id_obj, Functor.comp_obj, pbFunctor]
+          simp only [Over.comp_left, Over.homMk_left, Over.id_left, Over.mk_hom, Category.assoc,
+            pbLift_snd, Category.id_comp])) }
+
+/-- Computable `ChosenPullbacks (ClosedObj M)` from syntactic pullbacks (Proposition 5.3.2). -/
+instance instChosenPullbacksClosedObj : ChosenPullbacks (ClosedObj M) :=
+  fun g ↦ chosenPullbacksAlongClosedObj M g
+
+/-- `ClosedObj M` has all pullbacks (Proposition 5.3.2). -/
+instance instHasPullbacksClosedObj : HasPullbacks (ClosedObj M) :=
+  inferInstance
+
+/-- `ClosedObj M` has all finite limits from terminal object and pullbacks (Proposition 5.3.2). -/
+instance instHasFiniteLimitsClosedObj : HasFiniteLimits (ClosedObj M) :=
+  hasFiniteLimits_of_hasTerminal_and_pullbacks
+
+end SyntacticPullbacks
+
+/-! ### Definition 5.3.2 & Proposition 5.3.4: Indexed category `P(M)` -/
+
+section IndexedPM
+
+variable {C : Type u} [Category.{v} C] (M : DemExtCwF.{w₁, w₂, v, u} C)
+
+/-- Identity coherence isomorphism for `fiberReindex` along `𝟙 a` in `P(M)`. -/
+@[expose] def pmReindexIdIso (a : ClosedObj M) :
+    fiberReindex M (M.toExtHom (𝟙 a)) ≅ 𝟭 (PMObj M a) :=
+  NatIso.ofComponents
+    (fun B ↦ eqToIso (FiberCat.ext
+      (by dsimp only [fiberReindex, Functor.id_obj]
+          rw [fiberCat_id_eq, M.toExtHom_fiberId, M.cwf.substTy_id])))
+    (fun {B D} u ↦ by
+      have hB : ((fiberReindex M (M.toExtHom (𝟙 a))).obj B).ty = ((𝟭 (PMObj M a)).obj B).ty := by
+        dsimp only [fiberReindex, Functor.id_obj]
+        rw [fiberCat_id_eq, M.toExtHom_fiberId, M.cwf.substTy_id]
+      have hD : ((fiberReindex M (M.toExtHom (𝟙 a))).obj D).ty = ((𝟭 (PMObj M a)).obj D).ty := by
+        dsimp only [fiberReindex, Functor.id_obj]
+        rw [fiberCat_id_eq, M.toExtHom_fiberId, M.cwf.substTy_id]
+      exact (fiberCat_eqToHom_comm M hB hD _ _).mpr
+        ((M.cwf.heq_castTm _ _).symm.trans
+          ((M.substTm_heq_of_eq u (M.toExtHom_fiberId a.ty)).trans (M.substTm_id_heq u))))
+
+/-- Composition coherence isomorphism for `fiberReindex` along `f ≫ g` in `P(M)`. -/
+@[expose] def pmReindexCompIso {a b c : ClosedObj M} (f : a ⟶ b) (g : b ⟶ c) :
+    fiberReindex M (M.toExtHom (f ≫ g)) ≅
+      fiberReindex M (M.toExtHom g) ⋙ fiberReindex M (M.toExtHom f) :=
+  NatIso.ofComponents
+    (fun D ↦ eqToIso (FiberCat.ext
+      (by dsimp only [fiberReindex, Functor.comp_obj]
+          rw [fiberCat_comp_eq, M.toExtHom_fiberComp, M.cwf.substTy_comp])))
+    (fun {B D} u ↦ by
+      have hB : ((fiberReindex M (M.toExtHom (f ≫ g))).obj B).ty =
+          ((fiberReindex M (M.toExtHom g) ⋙ fiberReindex M (M.toExtHom f)).obj B).ty := by
+        dsimp only [fiberReindex, Functor.comp_obj]
+        rw [fiberCat_comp_eq, M.toExtHom_fiberComp, M.cwf.substTy_comp]
+      have hD : ((fiberReindex M (M.toExtHom (f ≫ g))).obj D).ty =
+          ((fiberReindex M (M.toExtHom g) ⋙ fiberReindex M (M.toExtHom f)).obj D).ty := by
+        dsimp only [fiberReindex, Functor.comp_obj]
+        rw [fiberCat_comp_eq, M.toExtHom_fiberComp, M.cwf.substTy_comp]
+      exact (fiberCat_eqToHom_comm M hB hD _ _).mpr
+        ((M.cwf.heq_castTm _ _).symm.trans
+          ((M.substTm_heq_of_eq u (M.toExtHom_fiberComp f g)).trans
+            ((M.substTm_comp_heq u (M.toExtHom f) (M.toExtHom g)).trans
+              ((M.heq_substTm_of_heq (M.arr_subst B.ty D.ty (M.toExtHom g))
+                (M.cwf.heq_castTm _ _) (M.toExtHom f)).trans
+                (M.cwf.heq_castTm _ _))))))
+
+/-- The syntactic indexed category `P(M)` over `ClosedObj M` with fibers `PMObj M a` and
+substitution reindex functors `fiberReindex` (Definition 5.3.2, Proposition 5.3.4). -/
+@[expose] def pmIndexed : IndexedCategory.{w₂, w₁, w₂, w₁} (ClosedObj M) where
+  fib a := PMObj M a
+  cat _ := inferInstance
+  reindex _ _ f := fiberReindex M (M.toExtHom f)
+  idIso a := pmReindexIdIso M a
+  compIso _ _ _ f g := pmReindexCompIso M f g
+
+/-- Proposition 5.3.4: each fiber `PMObj M a` is a Cartesian closed category. -/
+@[expose, instance_reducible] def prop534MonoidalClosed (a : ClosedObj M) :
+    MonoidalClosed (PMObj M a) :=
+  inferInstance
+
+end IndexedPM
+
+/-! ### Lemmas 5.3.1–5.3.2 & Proposition 5.3.5: Equivalence `Over a ≌ PMObj M a` -/
+
+section SeelySliceEquivalence
+
+variable {C : Type u} [Category.{v} C] (M : DemExtCwF.{w₁, w₂, v, u} C)
+
+/-- First projection `⟨Σ a B⟩ ⟶ a` in `ClosedObj M` for `B : PMObj M a` (Lemma 5.3.2). -/
+@[expose] def seelyPsiProj (a : ClosedObj M) (B : PMObj M a) :
+    (⟨M.sigmaTy a.ty B.ty⟩ : ClosedObj M) ⟶ a :=
+  M.ofExtHom
+    ((M.sigmaCtxIso a.ty B.ty).hom ≫ M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty) B.ty)
+    (M.cwf.isTerminalEmptyCtx.hom_ext _ _)
+
+/-- `toExtHom` of `seelyPsiProj M a B` equals `(sigmaCtxIso a B).hom ≫ proj (1.a) B`. -/
+@[simp] lemma toExtHom_seelyPsiProj (a : ClosedObj M) (B : PMObj M a) :
+    M.toExtHom (seelyPsiProj M a B) =
+      (M.sigmaCtxIso a.ty B.ty).hom ≫ M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty) B.ty :=
+  M.toExtHom_ofExtHom _ _
+
+/-- Seely's functor `Ψ : PMObj M a ⥤ Over a` sending `B` to `Σ (x:a), B(x) ⟶ a`
+(Lemma 5.3.2, Proposition 5.3.5). -/
+@[expose] def seelyPsi (a : ClosedObj M) : PMObj M a ⥤ Over a where
+  obj B := Over.mk (seelyPsiProj M a B)
+  map {B D} h := Over.homMk
+    (M.ofExtHom
+      ((M.sigmaCtxIso a.ty B.ty).hom ≫ M.toExtHom h ≫ (M.sigmaCtxIso a.ty D.ty).inv)
+      (M.cwf.isTerminalEmptyCtx.hom_ext _ _))
+    (M.toExtHom_injective (by
+      simp [seelyPsiProj, Category.assoc]))
+  map_id B := Over.OverMorphism.ext (M.toExtHom_injective (by simp))
+  map_comp {B D E} h k := Over.OverMorphism.ext (M.toExtHom_injective (by
+    simp [Category.assoc]))
+
+/-- Left endpoint `f(y)` of the fiber identity type `I_a(f(y), x)` in context `(1.a).(b[p_a])`. -/
+@[expose] def phiLhs (a : ClosedObj M) (X : Over a) :
+    M.cwf.Tm
+      (M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+        (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty)))
+      (M.cwf.substTy (M.cwf.substTy a.ty (M.cwf.proj M.cwf.emptyCtx a.ty))
+        (M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+          (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty)))) :=
+  M.cwf.castTm
+    (by rw [← M.cwf.substTy_comp, M.cwf.liftSub_proj, M.cwf.substTy_comp])
+    (M.cwf.substTm (M.app X.hom) (M.cwf.liftSub (M.cwf.proj M.cwf.emptyCtx a.ty) X.left.ty))
+
+/-- Right endpoint `x` of the fiber identity type `I_a(f(y), x)` in context `(1.a).(b[p_a])`. -/
+@[expose] def phiRhs (a : ClosedObj M) (X : Over a) :
+    M.cwf.Tm
+      (M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+        (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty)))
+      (M.cwf.substTy (M.cwf.substTy a.ty (M.cwf.proj M.cwf.emptyCtx a.ty))
+        (M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+          (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty)))) :=
+  M.cwf.substTm (M.cwf.var M.cwf.emptyCtx a.ty)
+    (M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+      (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty)))
+
+/-- Fiber identity predicate `I_a(f(y), x)` in context `(1.a).(b[p_a])` (Lemma 5.3.1). -/
+abbrev phiEqTy (a : ClosedObj M) (X : Over a) :
+    M.cwf.Ty
+      (M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+        (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty))) :=
+  M.idTy (phiLhs M a X) (phiRhs M a X)
+
+/-- Fiber object `Φ(b, f) := Σ (y : b[p_a]), I_a(f(y), x)` in `PMObj M a` (Lemma 5.3.1). -/
+abbrev seelyPhiObj (a : ClosedObj M) (X : Over a) : PMObj M a :=
+  ⟨M.sigmaTy (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty)) (phiEqTy M a X)⟩
+
+/-- Substitution of `phiLhs` along `τ` matches `var 1 a` along `τ ≫ liftSub pA b ≫ toExtHom f`. -/
+lemma substTm_phiLhs_heq (a : ClosedObj M) (X : Over a) {Δ : C}
+    (τ : Δ ⟶ M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+      (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty))) :
+    HEq (M.cwf.substTm (phiLhs M a X) τ)
+      (M.cwf.substTm (M.cwf.var M.cwf.emptyCtx a.ty)
+        (τ ≫ M.cwf.liftSub (M.cwf.proj M.cwf.emptyCtx a.ty) X.left.ty ≫ M.toExtHom X.hom)) := by
+  let L := M.cwf.liftSub (M.cwf.proj M.cwf.emptyCtx a.ty) X.left.ty
+  have hA : M.cwf.substTy (M.cwf.substTy a.ty (M.cwf.proj M.cwf.emptyCtx X.left.ty)) L =
+      M.cwf.substTy (M.cwf.substTy a.ty (M.cwf.proj M.cwf.emptyCtx a.ty))
+        (M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+          (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty))) := by
+    rw [← M.cwf.substTy_comp, M.cwf.liftSub_proj, M.cwf.substTy_comp]
+  have h0 := (M.heq_substTm_of_heq hA.symm
+      (M.cwf.heq_castTm hA (M.cwf.substTm (M.app X.hom) L)).symm τ).trans
+    (M.substTm_comp_heq (M.app X.hom) τ L).symm
+  have h2 := (M.substTm_heq_of_eq (M.cwf.var M.cwf.emptyCtx a.ty)
+      (Category.assoc τ L (M.toExtHom X.hom)).symm).trans
+    ((M.substTm_comp_heq (M.cwf.var M.cwf.emptyCtx a.ty) (τ ≫ L) (M.toExtHom X.hom)).trans
+      (M.heq_substTm_of_heq (by rw [← M.cwf.substTy_comp, M.toExtHom_proj])
+        (var_toExtHom_heq M X.hom) (τ ≫ L)))
+  exact h0.trans h2.symm
+
+/-- Substitution of `phiRhs` along `τ` matches `var 1 a` along `τ ≫ pB₁`. -/
+lemma substTm_phiRhs_heq (a : ClosedObj M) (X : Over a) {Δ : C}
+    (τ : Δ ⟶ M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+      (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty))) :
+    HEq (M.cwf.substTm (phiRhs M a X) τ)
+      (M.cwf.substTm (M.cwf.var M.cwf.emptyCtx a.ty)
+        (τ ≫ M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+          (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty)))) :=
+  (M.substTm_comp_heq (M.cwf.var M.cwf.emptyCtx a.ty) τ _).symm
+
+/-- Graph substitution `1.b ⟶ (1.a).(b[p_a])` that sends `y` to `(f(y), y)`. -/
+@[expose] def phiGraphSub (a : ClosedObj M) (X : Over a) :
+    M.cwf.extObj M.cwf.emptyCtx X.left.ty ⟶
+      M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+        (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty)) :=
+  M.cwf.cons (M.toExtHom X.hom)
+    (M.cwf.castTm
+      (by rw [← M.cwf.substTy_comp, M.toExtHom_proj])
+      (M.cwf.var M.cwf.emptyCtx X.left.ty))
+
+/-- Projection of `phiGraphSub M a X` onto `1.a` is `M.toExtHom X.hom`. -/
+@[simp] lemma phiGraphSub_proj (a : ClosedObj M) (X : Over a) :
+    phiGraphSub M a X ≫
+      M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+        (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty)) =
+      M.toExtHom X.hom :=
+  M.cwf.proj_cons _ _
+
+/-- Composing `phiGraphSub M a X` with `liftSub pA b` yields `𝟙 (1.b)`. -/
+@[simp] lemma phiGraphSub_liftSub (a : ClosedObj M) (X : Over a) :
+    phiGraphSub M a X ≫ M.cwf.liftSub (M.cwf.proj M.cwf.emptyCtx a.ty) X.left.ty =
+      𝟙 (M.cwf.extObj M.cwf.emptyCtx X.left.ty) :=
+  ext_hom_emptyCtx M
+    ((M.substTm_comp_heq (M.cwf.var M.cwf.emptyCtx X.left.ty) (phiGraphSub M a X) _).trans
+      ((M.heq_substTm_of_heq (by rw [← M.cwf.substTy_comp, M.cwf.liftSub_proj, M.cwf.substTy_comp])
+        (M.liftSub_var_heq _ X.left.ty) (phiGraphSub M a X)).trans
+        ((M.var_cons_heq _ _).trans
+          ((M.cwf.heq_castTm _ _).symm.trans (M.substTm_id_heq _).symm))))
+
+/-- `phiLhs` and `phiRhs` become equal after substitution along `phiGraphSub`. -/
+lemma phiLhs_subst_graph (a : ClosedObj M) (X : Over a) :
+    M.cwf.substTm (phiLhs M a X) (phiGraphSub M a X) =
+      M.cwf.substTm (phiRhs M a X) (phiGraphSub M a X) := by
+  have h1 := substTm_phiLhs_heq M a X (phiGraphSub M a X)
+  have h2 := substTm_phiRhs_heq M a X (phiGraphSub M a X)
+  have hEq : phiGraphSub M a X ≫
+      M.cwf.liftSub (M.cwf.proj M.cwf.emptyCtx a.ty) X.left.ty ≫ M.toExtHom X.hom =
+      phiGraphSub M a X ≫
+        M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+          (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty)) := by
+    rw [← Category.assoc, phiGraphSub_liftSub, Category.id_comp, phiGraphSub_proj]
+  exact eq_of_heq (h1.trans ((M.substTm_heq_of_eq _ hEq).trans h2.symm))
+
+/-- Context isomorphism `((1.a).(b[p_a])).(I_a(f(y), x)) ≅ 1.b` (Lemma 5.3.1). -/
+@[expose] def phiRawIso (a : ClosedObj M) (X : Over a) :
+    M.cwf.extObj
+      (M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+        (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty)))
+      (phiEqTy M a X) ≅
+      M.cwf.extObj M.cwf.emptyCtx X.left.ty where
+  hom := M.cwf.proj _ (phiEqTy M a X) ≫ M.cwf.liftSub (M.cwf.proj M.cwf.emptyCtx a.ty) X.left.ty
+  inv := M.cwf.cons (phiGraphSub M a X)
+    (M.cwf.castTm
+      (by rw [M.idTy_subst, phiLhs_subst_graph M a X] :
+        M.cwf.substTy (phiEqTy M a X) (phiGraphSub M a X) = _).symm
+      (M.refl (M.cwf.substTm (phiLhs M a X) (phiGraphSub M a X))))
+  inv_hom_id := by
+    rw [← Category.assoc, M.cwf.proj_cons, phiGraphSub_liftSub]
+  hom_inv_id := by
+    let pA := M.cwf.proj M.cwf.emptyCtx a.ty
+    let B₁ := M.cwf.substTy X.left.ty pA
+    let Γₐ := M.cwf.extObj M.cwf.emptyCtx a.ty
+    let pB₁ := M.cwf.proj Γₐ B₁
+    let pEq := M.cwf.proj (M.cwf.extObj Γₐ B₁) (phiEqTy M a X)
+    let hom := pEq ≫ M.cwf.liftSub pA X.left.ty
+    let inv := M.cwf.cons (phiGraphSub M a X)
+      (M.cwf.castTm
+        (by rw [M.idTy_subst, phiLhs_subst_graph M a X] :
+          M.cwf.substTy (phiEqTy M a X) (phiGraphSub M a X) = _).symm
+        (M.refl (M.cwf.substTm (phiLhs M a X) (phiGraphSub M a X))))
+    have href : M.cwf.substTm (phiLhs M a X) pEq = M.cwf.substTm (phiRhs M a X) pEq :=
+      M.reflect (M.cwf.castTm (M.idTy_subst _ _ pEq) (M.cwf.var _ (phiEqTy M a X)))
+    have hcomm : hom ≫ M.toExtHom X.hom = pEq ≫ pB₁ := by
+      refine ext_hom_emptyCtx M ?_
+      have h1 := substTm_phiLhs_heq M a X pEq
+      have h2 := substTm_phiRhs_heq M a X pEq
+      exact (M.substTm_heq_of_eq _ (Category.assoc pEq _ _)).trans
+        (h1.symm.trans ((heq_of_eq href).trans h2))
+    have hbase : hom ≫ phiGraphSub M a X = pEq := by
+      refine M.cwf.ext_hom (by rw [Category.assoc, phiGraphSub_proj, hcomm]) ?_
+      have hL := (M.substTm_comp_heq (M.cwf.var Γₐ B₁) hom (phiGraphSub M a X)).trans
+        (M.heq_substTm_of_heq (by rw [← M.cwf.substTy_comp, M.cwf.proj_cons, ← M.cwf.substTy_comp,
+            M.toExtHom_proj])
+          ((M.var_cons_heq _ _).trans (M.cwf.heq_castTm _ _).symm) hom)
+      have hR := (M.substTm_comp_heq (M.cwf.var M.cwf.emptyCtx X.left.ty) pEq
+          (M.cwf.liftSub pA X.left.ty)).trans
+        (M.heq_substTm_of_heq (by rw [← M.cwf.substTy_comp, M.cwf.liftSub_proj, M.cwf.substTy_comp])
+          (M.liftSub_var_heq pA X.left.ty) pEq)
+      exact hL.trans hR
+    refine M.cwf.ext_hom (by rw [Category.assoc, M.cwf.proj_cons, hbase, Category.id_comp]) ?_
+    have htyL : M.cwf.substTy (M.cwf.substTy (phiEqTy M a X) pEq) (hom ≫ inv) =
+        M.idTy (M.cwf.substTm (phiLhs M a X) pEq) (M.cwf.substTm (phiRhs M a X) pEq) := by
+      rw [← M.cwf.substTy_comp, Category.assoc, M.cwf.proj_cons, hbase, M.idTy_subst]
+    have htyR : M.cwf.substTy (M.cwf.substTy (phiEqTy M a X) pEq) (𝟙 _) =
+        M.idTy (M.cwf.substTm (phiLhs M a X) pEq) (M.cwf.substTm (phiRhs M a X) pEq) := by
+      rw [← M.cwf.substTy_comp, Category.id_comp, M.idTy_subst]
+    exact (M.cwf.heq_castTm htyL _).trans
+      ((heq_of_eq (M.id_subsingleton _ _)).trans (M.cwf.heq_castTm htyR _).symm)
+
+/-- `(phiRawIso M a X).hom` commutes with `M.toExtHom X.hom` and projection to `1.a`. -/
+lemma phiRawIso_hom_comp (a : ClosedObj M) (X : Over a) :
+    (phiRawIso M a X).hom ≫ M.toExtHom X.hom =
+      M.cwf.proj _ (phiEqTy M a X) ≫
+        M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty)
+          (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty)) := by
+  let pEq := M.cwf.proj _ (phiEqTy M a X)
+  have href : M.cwf.substTm (phiLhs M a X) pEq = M.cwf.substTm (phiRhs M a X) pEq :=
+    M.reflect (M.cwf.castTm (M.idTy_subst _ _ pEq) (M.cwf.var _ (phiEqTy M a X)))
+  refine ext_hom_emptyCtx M ?_
+  exact (M.substTm_heq_of_eq _ (Category.assoc pEq _ _)).trans
+    ((substTm_phiLhs_heq M a X pEq).symm.trans
+      ((heq_of_eq href).trans (substTm_phiRhs_heq M a X pEq)))
+
+/-- Context isomorphism `(1.a).(Φ(b, f)) ≅ 1.b` over `1.a` (Lemma 5.3.1). -/
+@[expose] def phiCtxIso (a : ClosedObj M) (X : Over a) :
+    M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty) (seelyPhiObj M a X).ty ≅
+      M.cwf.extObj M.cwf.emptyCtx X.left.ty :=
+  M.sigmaCtxIso (M.cwf.substTy X.left.ty (M.cwf.proj M.cwf.emptyCtx a.ty)) (phiEqTy M a X) ≪≫
+    phiRawIso M a X
+
+/-- `(phiCtxIso M a X).hom` intertwines `M.toExtHom X.hom` with the weakening projection to `1.a`.
+-/
+@[simp] lemma phiCtxIso_hom_comp (a : ClosedObj M) (X : Over a) :
+    (phiCtxIso M a X).hom ≫ M.toExtHom X.hom =
+      M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty) (seelyPhiObj M a X).ty := by
+  dsimp [phiCtxIso, seelyPhiObj]
+  rw [Category.assoc, phiRawIso_hom_comp, M.sigmaCtxIso_hom_proj]
+
+/-- `(phiCtxIso M a X).inv` intertwines the weakening projection to `1.a` with `M.toExtHom X.hom`.
+-/
+@[simp] lemma phiCtxIso_inv_proj (a : ClosedObj M) (X : Over a) :
+    (phiCtxIso M a X).inv ≫
+      M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx a.ty) (seelyPhiObj M a X).ty =
+      M.toExtHom X.hom := by
+  rw [← phiCtxIso_hom_comp, Iso.inv_hom_id_assoc]
+
+/-- Seely's functor `Φ : Over a ⥤ PMObj M a` sending `(b, f)` to `Σ (y:b[p_a]), I_a(f(y), x)`
+(Lemma 5.3.1, Proposition 5.3.5). -/
+@[expose] def seelyPhi (a : ClosedObj M) : Over a ⥤ PMObj M a where
+  obj X := seelyPhiObj M a X
+  map {X Y} u :=
+    M.ofExtHom
+      ((phiCtxIso M a X).hom ≫ M.toExtHom u.left ≫ (phiCtxIso M a Y).inv)
+      (by
+        rw [Category.assoc, Category.assoc, phiCtxIso_inv_proj, ← M.toExtHom_fiberComp,
+          ← fiberCat_comp_eq, Over.w u, phiCtxIso_hom_comp])
+  map_id X := M.toExtHom_injective (by simp)
+  map_comp {X Y Z} u v := M.toExtHom_injective (by simp [Category.assoc])
+
+/-- Lemma 5.3.1: unit natural isomorphism `𝟭 (Over a) ≅ seelyPhi M a ⋙ seelyPsi M a`. -/
+@[expose] def seelyUnitIso (a : ClosedObj M) :
+    𝟭 (Over a) ≅ seelyPhi M a ⋙ seelyPsi M a :=
+  NatIso.ofComponents
+    (fun X ↦ Over.isoMk
+      (ofExtIso M M.cwf.emptyCtx
+        ((phiCtxIso M a X).symm ≪≫ (M.sigmaCtxIso a.ty (seelyPhiObj M a X).ty).symm)
+        (M.cwf.isTerminalEmptyCtx.hom_ext _ _))
+      (M.toExtHom_injective (by
+        simp only [Functor.comp_obj, Functor.id_obj, seelyPhi, seelyPsi, Over.mk_hom, ofExtIso,
+          fiberCat_comp_eq, M.toExtHom_fiberComp, M.toExtHom_ofExtHom, toExtHom_seelyPsiProj,
+          Iso.trans_hom, Iso.symm_hom, Category.assoc, Iso.inv_hom_id_assoc]
+        exact phiCtxIso_inv_proj M a X)))
+    (fun {X Y} u ↦ Over.OverMorphism.ext (M.toExtHom_injective (by
+      simp only [Functor.id_map, Functor.comp_map, Over.comp_left, Over.isoMk_hom_left,
+        Over.homMk_left, ofExtIso, seelyPsi, seelyPhi, fiberCat_comp_eq, M.toExtHom_fiberComp,
+        M.toExtHom_ofExtHom, Iso.trans_hom, Iso.symm_hom, Category.assoc, Iso.inv_hom_id_assoc])))
+
+/-- Lemma 5.3.2: counit natural isomorphism `seelyPsi M a ⋙ seelyPhi M a ≅ 𝟭 (PMObj M a)`. -/
+@[expose] def seelyCounitIso (a : ClosedObj M) :
+    seelyPsi M a ⋙ seelyPhi M a ≅ 𝟭 (PMObj M a) :=
+  NatIso.ofComponents
+    (fun B ↦ ofExtIso M (M.cwf.extObj M.cwf.emptyCtx a.ty)
+      (phiCtxIso M a ((seelyPsi M a).obj B) ≪≫ M.sigmaCtxIso a.ty B.ty)
+      (by
+        dsimp only [seelyPsi, seelyPhi, Functor.comp_obj, Functor.id_obj, Over.mk_left, Over.mk_hom,
+          Iso.trans_hom]
+        rw [Category.assoc, ← toExtHom_seelyPsiProj]
+        exact phiCtxIso_hom_comp M a (Over.mk (seelyPsiProj M a B))))
+    (fun {B D} h ↦ M.toExtHom_injective (by
+      simp only [Functor.id_map, Functor.comp_map, Over.homMk_left, ofExtIso, seelyPhi, seelyPsi,
+        fiberCat_comp_eq, M.toExtHom_fiberComp, M.toExtHom_ofExtHom, Iso.trans_hom, Category.assoc,
+        Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]))
+
+/-- Proposition 5.3.5: explicit categorical equivalence `Over a ≌ PMObj M a`
+(Seely 1984, §2; Bonilla Nadal 2021, Proposition 5.3.5). -/
+@[expose] def prop535Equiv (a : ClosedObj M) : Over a ≌ PMObj M a where
+  functor := seelyPhi M a
+  inverse := seelyPsi M a
+  unitIso := seelyUnitIso M a
+  counitIso := seelyCounitIso M a
+  functor_unitIso_comp X := M.toExtHom_injective (by
+    simp only [seelyPhi, seelyPsi, seelyUnitIso, seelyCounitIso, Functor.comp_obj,
+      NatIso.ofComponents_hom_app, Over.isoMk_hom_left, Over.mk_left, ofExtIso, fiberCat_comp_eq,
+      fiberCat_id_eq, M.toExtHom_fiberComp, M.toExtHom_fiberId, M.toExtHom_ofExtHom,
+      Iso.trans_hom, Iso.symm_hom, Category.assoc, Iso.hom_inv_id_assoc, Iso.inv_hom_id_assoc,
+      Iso.inv_hom_id])
+
+/-- Objectwise isomorphism `(seelyPsi a).obj (B[f]) ≅ (pullback f).obj ((seelyPsi b).obj B)`. -/
+@[expose] def seelyPsiPullbackObjIso {a b : ClosedObj M} (f : a ⟶ b) (B : PMObj M b) :
+    Over.mk (seelyPsiProj M a ⟨M.cwf.substTy B.ty (M.toExtHom f)⟩) ≅
+      (ChosenPullbacksAlong.pullback f).obj (Over.mk (seelyPsiProj M b B)) :=
+  let B' : PMObj M a := ⟨M.cwf.substTy B.ty (M.toExtHom f)⟩
+  let leg₁ : (⟨M.sigmaTy a.ty B'.ty⟩ : ClosedObj M) ⟶ ⟨M.sigmaTy b.ty B.ty⟩ :=
+    M.ofExtHom
+      ((M.sigmaCtxIso a.ty B'.ty).hom ≫
+        M.cwf.liftSub (M.toExtHom f) B.ty ≫
+        (M.sigmaCtxIso b.ty B.ty).inv)
+      (M.cwf.isTerminalEmptyCtx.hom_ext _ _)
+  have hcomm : leg₁ ≫ seelyPsiProj M b B = seelyPsiProj M a B' ≫ f :=
+    M.toExtHom_injective (by
+      dsimp only [fiberCat_comp_eq, leg₁]
+      rw [M.toExtHom_fiberComp, M.toExtHom_fiberComp, M.toExtHom_ofExtHom, toExtHom_seelyPsiProj,
+        toExtHom_seelyPsiProj, Category.assoc, Category.assoc, Iso.inv_hom_id_assoc,
+        M.cwf.liftSub_proj, Category.assoc])
+  let toPb : Over.mk (seelyPsiProj M a B') ⟶
+      (ChosenPullbacksAlong.pullback f).obj (Over.mk (seelyPsiProj M b B)) :=
+    Over.homMk (ChosenPullbacksAlong.lift leg₁ (seelyPsiProj M a B') hcomm)
+      (ChosenPullbacksAlong.lift_snd leg₁ (seelyPsiProj M a B') hcomm)
+  let γ₁ := M.toExtHom (ChosenPullbacksAlong.fst (seelyPsiProj M b B) f) ≫
+    (M.sigmaCtxIso b.ty B.ty).hom
+  let γ₂ := M.toExtHom (ChosenPullbacksAlong.snd (seelyPsiProj M b B) f)
+  have hγ : γ₁ ≫ M.cwf.proj (M.cwf.extObj M.cwf.emptyCtx b.ty) B.ty = γ₂ ≫ M.toExtHom f := by
+    have hsq := congrArg M.toExtHom
+      (ChosenPullbacksAlong.condition (f := seelyPsiProj M b B) (g := f))
+    simpa [γ₁, γ₂, toExtHom_seelyPsiProj, Category.assoc] using hsq
+  have hB : M.cwf.substTy (M.cwf.substTy B.ty (M.cwf.proj _ B.ty)) γ₁ =
+      M.cwf.substTy B'.ty γ₂ := by
+    dsimp only [B']
+    rw [← M.cwf.substTy_comp, hγ, M.cwf.substTy_comp]
+  let τ : M.cwf.extObj M.cwf.emptyCtx (ChosenPullbacksAlong.pullbackObj (seelyPsiProj M b B) f).ty ⟶
+      M.cwf.extObj (M.cwf.extObj M.cwf.emptyCtx a.ty) B'.ty :=
+    M.cwf.cons γ₂ (M.cwf.castTm hB (M.cwf.substTm (M.cwf.var _ B.ty) γ₁))
+  let fromPb : (ChosenPullbacksAlong.pullback f).obj (Over.mk (seelyPsiProj M b B)) ⟶
+      Over.mk (seelyPsiProj M a B') :=
+    Over.homMk
+      (M.ofExtHom (τ ≫ (M.sigmaCtxIso a.ty B'.ty).inv) (M.cwf.isTerminalEmptyCtx.hom_ext _ _))
+      (M.toExtHom_injective (by
+        dsimp only [Over.mk_hom]
+        rw [fiberCat_comp_eq, M.toExtHom_fiberComp, M.toExtHom_ofExtHom, toExtHom_seelyPsiProj,
+          Category.assoc, Iso.inv_hom_id_assoc]
+        exact M.cwf.proj_cons _ _))
+  { hom := toPb
+    inv := fromPb
+    hom_inv_id := Over.OverMorphism.ext (M.toExtHom_injective (by
+      simp only [toPb, fromPb, Over.comp_left, Over.homMk_left, Over.id_left, fiberCat_comp_eq,
+        fiberCat_id_eq, M.toExtHom_fiberComp, M.toExtHom_ofExtHom, M.toExtHom_fiberId]
+      rw [← cancel_mono (M.sigmaCtxIso a.ty B'.ty).hom, Category.assoc, Category.assoc,
+        Iso.inv_hom_id, Category.comp_id, Category.id_comp]
+      have h1 : M.toExtHom (ChosenPullbacksAlong.lift leg₁ (seelyPsiProj M a B') hcomm) ≫ γ₂ =
+          (M.sigmaCtxIso a.ty B'.ty).hom ≫ M.cwf.proj _ B'.ty := by
+        dsimp only [γ₂]
+        rw [← M.toExtHom_fiberComp, ← fiberCat_comp_eq,
+          ChosenPullbacksAlong.lift_snd leg₁ (seelyPsiProj M a B') hcomm, toExtHom_seelyPsiProj]
+      have h2 : M.toExtHom (ChosenPullbacksAlong.lift leg₁ (seelyPsiProj M a B') hcomm) ≫ γ₁ =
+          (M.sigmaCtxIso a.ty B'.ty).hom ≫ M.cwf.liftSub (M.toExtHom f) B.ty := by
+        dsimp only [γ₁]
+        rw [← Category.assoc, ← M.toExtHom_fiberComp, ← fiberCat_comp_eq,
+          ChosenPullbacksAlong.lift_fst leg₁ (seelyPsiProj M a B') hcomm]
+        dsimp only [leg₁]
+        rw [M.toExtHom_ofExtHom, Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
+      refine M.cwf.ext_hom (by rw [Category.assoc, M.cwf.proj_cons, h1]) ?_
+      have hL := (M.substTm_comp_heq (M.cwf.var _ B'.ty)
+          (M.toExtHom (ChosenPullbacksAlong.lift leg₁ (seelyPsiProj M a B') hcomm)) τ).trans
+        ((M.heq_substTm_of_heq (by rw [← M.cwf.substTy_comp, M.cwf.proj_cons]; exact hB.symm)
+          ((M.var_cons_heq γ₂ _).trans (M.cwf.heq_castTm hB _).symm) _).trans
+          ((M.substTm_comp_heq (M.cwf.var _ B.ty) _ γ₁).symm.trans
+            (M.substTm_heq_of_eq (M.cwf.var _ B.ty) h2)))
+      have hR := (M.substTm_comp_heq (M.cwf.var _ B.ty) (M.sigmaCtxIso a.ty B'.ty).hom
+          (M.cwf.liftSub (M.toExtHom f) B.ty)).trans
+        (M.heq_substTm_of_heq
+          (by rw [← M.cwf.substTy_comp, M.cwf.liftSub_proj, M.cwf.substTy_comp])
+          (M.liftSub_var_heq (M.toExtHom f) B.ty) (M.sigmaCtxIso a.ty B'.ty).hom)
+      exact hL.trans hR))
+    inv_hom_id := Over.OverMorphism.ext (ChosenPullbacksAlong.hom_ext (seelyPsiProj M b B) f
+      (by
+        simp only [toPb, fromPb, Over.comp_left, Over.homMk_left, Over.id_left, Category.assoc,
+          ChosenPullbacksAlong.lift_fst leg₁ (seelyPsiProj M a B') hcomm, Category.id_comp]
+        apply M.toExtHom_injective
+        rw [fiberCat_comp_eq, M.toExtHom_fiberComp, ← cancel_mono (M.sigmaCtxIso b.ty B.ty).hom]
+        dsimp only [leg₁]
+        rw [M.toExtHom_ofExtHom, M.toExtHom_ofExtHom, Category.assoc, Category.assoc,
+          Category.assoc, Iso.inv_hom_id_assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
+        refine M.cwf.ext_hom
+          (by rw [Category.assoc, M.cwf.liftSub_proj, ← Category.assoc, M.cwf.proj_cons, hγ]) ?_
+        exact (M.substTm_comp_heq (M.cwf.var _ B.ty) τ
+            (M.cwf.liftSub (M.toExtHom f) B.ty)).trans
+          ((M.heq_substTm_of_heq
+            (by rw [← M.cwf.substTy_comp, M.cwf.liftSub_proj, M.cwf.substTy_comp])
+            (M.liftSub_var_heq (M.toExtHom f) B.ty) τ).trans
+            ((M.var_cons_heq γ₂ _).trans (M.cwf.heq_castTm hB _).symm)))
+      (by
+        simp only [toPb, fromPb, Over.comp_left, Over.homMk_left, Over.id_left, Category.assoc,
+          ChosenPullbacksAlong.lift_snd leg₁ (seelyPsiProj M a B') hcomm, Category.id_comp]
+        apply M.toExtHom_injective
+        rw [fiberCat_comp_eq, M.toExtHom_fiberComp, M.toExtHom_ofExtHom, toExtHom_seelyPsiProj,
+          Category.assoc, Iso.inv_hom_id_assoc]
+        exact M.cwf.proj_cons _ _)) }
+
+/-- First pullback projection of `(seelyPsiPullbackObjIso M f B).hom.left`. -/
+lemma seelyPsiPullbackObjIso_hom_left_fst {a b : ClosedObj M} (f : a ⟶ b) (B : PMObj M b) :
+    (seelyPsiPullbackObjIso M f B).hom.left ≫
+      ChosenPullbacksAlong.fst (seelyPsiProj M b B) f =
+    M.ofExtHom
+      ((M.sigmaCtxIso a.ty (M.cwf.substTy B.ty (M.toExtHom f))).hom ≫
+        M.cwf.liftSub (M.toExtHom f) B.ty ≫
+        (M.sigmaCtxIso b.ty B.ty).inv)
+      (M.cwf.isTerminalEmptyCtx.hom_ext _ _) := by
+  simp only [seelyPsiPullbackObjIso, Over.homMk_left]
+  exact ChosenPullbacksAlong.lift_fst _ _ _
+
+/-- Second pullback projection of `(seelyPsiPullbackObjIso M f B).hom.left`. -/
+lemma seelyPsiPullbackObjIso_hom_left_snd {a b : ClosedObj M} (f : a ⟶ b) (B : PMObj M b) :
+    (seelyPsiPullbackObjIso M f B).hom.left ≫
+      ChosenPullbacksAlong.snd (seelyPsiProj M b B) f =
+    seelyPsiProj M a ⟨M.cwf.substTy B.ty (M.toExtHom f)⟩ := by
+  simp only [seelyPsiPullbackObjIso, Over.homMk_left]
+  exact ChosenPullbacksAlong.lift_snd _ _ _
+
+/-- Compatibility of `seelyPsi` with pullback along `f : a ⟶ b` and `fiberReindex`:
+`fiberReindex (toExtHom f) ⋙ seelyPsi a ≅ seelyPsi b ⋙ ChosenPullbacksAlong.pullback f`. -/
+@[expose] def seelyPsiPullbackIso {a b : ClosedObj M} (f : a ⟶ b) :
+    fiberReindex M (M.toExtHom f) ⋙ seelyPsi M a ≅
+      seelyPsi M b ⋙ ChosenPullbacksAlong.pullback f :=
+  NatIso.ofComponents (fun B ↦ seelyPsiPullbackObjIso M f B)
+    (fun {B D} h ↦ by
+      dsimp only [Functor.comp_obj, Functor.comp_map, fiberReindex, seelyPsi]
+      refine Over.OverMorphism.ext (ChosenPullbacksAlong.hom_ext (seelyPsiProj M b D) f ?_ ?_)
+      · simp only [Over.comp_left, Category.assoc, seelyPsiPullbackObjIso_hom_left_fst]
+        have hp : ((ChosenPullbacksAlong.pullback f).map ((seelyPsi M b).map h)).left ≫
+            ChosenPullbacksAlong.fst (seelyPsiProj M b D) f =
+            ChosenPullbacksAlong.fst (seelyPsiProj M b B) f ≫ ((seelyPsi M b).map h).left :=
+          congrArg CommaMorphism.left
+            ((ChosenPullbacksAlong.mapPullbackAdj f).counit.naturality ((seelyPsi M b).map h))
+        dsimp only [seelyPsi] at hp
+        rw [hp, ← Category.assoc (seelyPsiPullbackObjIso M f B).hom.left,
+          seelyPsiPullbackObjIso_hom_left_fst]
+        apply M.toExtHom_injective
+        simp only [Over.homMk_left, fiberCat_comp_eq, M.toExtHom_fiberComp, M.toExtHom_ofExtHom,
+          Category.assoc, Iso.inv_hom_id_assoc]
+        congr 1
+        rw [← Category.assoc (M.toExtHom _), ← Category.assoc (M.cwf.liftSub _ _)]
+        congr 1
+        let h' : (⟨M.cwf.substTy B.ty (M.toExtHom f)⟩ : PMObj M a) ⟶
+            ⟨M.cwf.substTy D.ty (M.toExtHom f)⟩ :=
+          (fiberReindex M (M.toExtHom f)).map h
+        change M.toExtHom h' ≫ M.cwf.liftSub (M.toExtHom f) D.ty =
+          M.cwf.liftSub (M.toExtHom f) B.ty ≫ M.toExtHom h
+        refine M.cwf.ext_hom
+          (by rw [Category.assoc, M.cwf.liftSub_proj, ← Category.assoc, M.toExtHom_proj,
+            Category.assoc, M.toExtHom_proj, M.cwf.liftSub_proj]) ?_
+        have hL := (M.substTm_comp_heq (M.cwf.var _ D.ty) (M.toExtHom h')
+            (M.cwf.liftSub (M.toExtHom f) D.ty)).trans
+          ((M.heq_substTm_of_heq
+            (by rw [← M.cwf.substTy_comp, M.cwf.liftSub_proj, M.cwf.substTy_comp])
+            (M.liftSub_var_heq (M.toExtHom f) D.ty) (M.toExtHom h')).trans
+            (M.var_cons_heq _ (M.app h')))
+        have hR := (M.substTm_comp_heq (M.cwf.var _ D.ty) (M.cwf.liftSub (M.toExtHom f) B.ty)
+            (M.toExtHom h)).trans
+          (M.heq_substTm_of_heq (by rw [← M.cwf.substTy_comp, M.cwf.proj_cons])
+            (M.var_cons_heq _ (M.app h)) (M.cwf.liftSub (M.toExtHom f) B.ty))
+        exact hL.trans ((M.app_subst_arr_heq h (M.toExtHom f)).trans hR.symm)
+      · simp only [Over.comp_left, Category.assoc, seelyPsiPullbackObjIso_hom_left_snd]
+        have hs : ((ChosenPullbacksAlong.pullback f).map ((seelyPsi M b).map h)).left ≫
+            ChosenPullbacksAlong.snd (seelyPsiProj M b D) f =
+            ChosenPullbacksAlong.snd (seelyPsiProj M b B) f :=
+          Over.w ((ChosenPullbacksAlong.pullback f).map ((seelyPsi M b).map h))
+        dsimp only [seelyPsi] at hs
+        rw [hs, seelyPsiPullbackObjIso_hom_left_snd]
+        exact Over.w ((seelyPsi M a).map ((fiberReindex M (M.toExtHom f)).map h)))
+
+end SeelySliceEquivalence
+
+/-! ### Theorem 5.3.3: `ClosedObj M` is locally Cartesian closed (`cmLCCC M`) -/
+
+section Theorem533
+
+variable {C : Type u} [Category.{v} C] (M : DemExtCwF.{w₁, w₂, v, u} C)
+
+/-- Cartesian closed structure on `Over a` in `ClosedObj M`, transported from `PMObj M a` along
+`prop535Equiv M a` (Theorem 5.3.3). -/
+@[expose, instance_reducible] noncomputable def overMonoidalClosedClosedObj (a : ClosedObj M) :
+    @MonoidalClosed (Over a) _
+      (ChosenPullbacksAlong.cartesianMonoidalCategoryOver a).toMonoidalCategory := by
+  letI : CartesianMonoidalCategory (Over a) :=
+    ChosenPullbacksAlong.cartesianMonoidalCategoryOver a
+  let e := prop535Equiv M a
+  haveI : e.functor.IsEquivalence := e.isEquivalence_functor
+  haveI : PreservesFiniteProducts e.functor := inferInstance
+  letI : e.functor.Monoidal := Functor.Monoidal.ofChosenFiniteProducts e.functor
+  exact MonoidalClosed.ofEquiv e.functor e.toAdjunction
+
+/-- Explicit exponentiable morphism structure on every `f : b ⟶ a` in `ClosedObj M`, constructed
+from `overMonoidalClosedClosedObj` via PaperLib's `exponentiableMorphismOfClosed` (Theorem 5.3.3).
+-/
+@[expose, instance_reducible] noncomputable def expMorphClosedObj {b a : ClosedObj M} (f : b ⟶ a) :
+    ExponentiableMorphism f := by
+  letI : CartesianMonoidalCategory (Over a) :=
+    ChosenPullbacksAlong.cartesianMonoidalCategoryOver a
+  letI : MonoidalClosed (Over a) := overMonoidalClosedClosedObj M a
+  exact PaperLib.CategoryTheory.ChosenPullbacksAlong.exponentiableMorphismOfClosed f
+
+/-- Theorem 5.3.3: the syntactic category `ClosedObj M` satisfies `IsLocallyCartesianClosed`. -/
+theorem isLocallyCartesianClosed_closedObj :
+    PaperLib.CategoryTheory.IsLocallyCartesianClosed (ClosedObj M) :=
+  PaperLib.CategoryTheory.isLocallyCartesianClosed_iff_forall_nonempty_monoidalClosed_over.mpr
+    (fun a ↦ ⟨overMonoidalClosedClosedObj M a⟩)
+
+/-- Bundled syntactic locally Cartesian closed category `C(M)` associated to a democratic
+extensional CwF `M` (Seely 1984, Theorem 2.1; Bonilla Nadal 2021, Theorem 5.3.3). -/
+@[expose] noncomputable def cmLCCC (M : DemExtCwF.{w₁, w₂, v, u} C) : LCCC.{w₂, w₁} where
+  Obj := ClosedObj M
+  cat := inferInstance
+  hasFiniteLimits := inferInstance
+  chosenPullbacks := inferInstance
+  expMorph _ _ f := expMorphClosedObj M f
+
+/-- The underlying object type of `cmLCCC M` is `ClosedObj M`. -/
+@[simp] lemma cmLCCC_obj : (cmLCCC M).Obj = ClosedObj M := rfl
+
+end Theorem533
 
 end Papers.bonilla_nadal_2021
