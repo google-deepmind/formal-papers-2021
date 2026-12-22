@@ -103,23 +103,13 @@ variable {O D C : ℕ → Type*} [∀ n, Fintype (O n)] [∀ n, DecidableEq (O n
   [∀ n, Fintype (D n)] [∀ n, DecidableEq (D n)] [∀ n, Fintype (C n)] [∀ n, DecidableEq (C n)]
 
 omit [(n : ℕ) → DecidableEq (O n)] in
-/-- With no outcome units, the ERL estimate and the ATTE are both zero. -/
-lemma mse_eq_zero_of_card_eq_zero (S : BipSeq O D C) (n : ℕ) (h0 : Fintype.card (O n) = 0) :
-    (S.P n).E (fun z => (S.est n z - S.tau n) ^ 2) = 0 := by
-  classical
-  have h1 : ∀ z, S.est n z = 0 := fun z => by simp [BipSeq.est, erl, h0]
-  have h2 : S.tau n = 0 := by simp [BipSeq.tau, atte, h0]
-  rw [(S.P n).E_congr fun z => by rw [h1 z, h2]]
-  simp
-
-omit [(n : ℕ) → DecidableEq (O n)] in
 /-- Intermediate step for Thm 4.2: the per-experiment MSE bound `κ M²/q · d_div d_out² / n`. -/
 lemma mse_le_seq (S : BipSeq O D C)
     (q : ℝ) (hq : 0 < q) (hpq : ∀ n, q ≤ S.p n * (1 - S.p n))
     (M : ℝ) (hM : ∀ n k z, |S.Y n k z| ≤ M)
     (κ : ℕ) (hκ : ∀ n c, (univ.filter fun j => S.clus n j = c).card ≤ κ)
     (dD dO : ℕ → ℕ) (hD : ∀ n j, (S.G n).divdeg j ≤ dD n)
-    (hO : ∀ n i, (S.G n).outdeg i ≤ dO n) (n : ℕ) :
+    (hO : ∀ n i, (S.G n).outdeg i ≤ dO n) (n : ℕ) (hn : 0 < Fintype.card (O n)) :
     (S.P n).E (fun z => (S.est n z - S.tau n) ^ 2) ≤
       κ * M ^ 2 / q * ((dD n : ℝ) * (dO n : ℝ) ^ 2 / Fintype.card (O n)) := by
   classical
@@ -131,8 +121,6 @@ lemma mse_le_seq (S : BipSeq O D C)
     rcases (S.hp1 n).lt_or_eq with h | h
     · exact h
     · have := hpq n; rw [h] at this; linarith
-  rcases Nat.eq_zero_or_pos (Fintype.card (O n)) with h0 | hn
-  · rw [mse_eq_zero_of_card_eq_zero S n h0, h0]; simp
   have h := mse_le (S.p n) (S.hp0 n) (S.hp1 n) hp0' hp1' (S.G n) (S.clus n) (S.α n) (S.β n) M
     (hM n) κ (dD n) (dO n) (hκ n) (hD n) (hO n) hn
   refine h.trans ?_
@@ -152,12 +140,10 @@ omit [(n : ℕ) → DecidableEq (O n)] in
 /-- `d_div d_out² / n ≤ d_div d_out³ / n` (outcome degrees are at least one when there are
 units). -/
 lemma growth_two_le_three (S : BipSeq O D C) (dD dO : ℕ → ℕ)
-    (hO : ∀ n i, (S.G n).outdeg i ≤ dO n) (n : ℕ) :
+    (hO : ∀ n i, (S.G n).outdeg i ≤ dO n) (n : ℕ) (hn : 0 < Fintype.card (O n)) :
     (dD n : ℝ) * (dO n : ℝ) ^ 2 / Fintype.card (O n) ≤
       (dD n : ℝ) * (dO n : ℝ) ^ 3 / Fintype.card (O n) := by
   classical
-  rcases Nat.eq_zero_or_pos (Fintype.card (O n)) with h0 | hn
-  · simp [h0]
   obtain ⟨i⟩ := Fintype.card_pos_iff.1 hn
   have h2 : (1 : ℝ) ≤ dO n := by
     have := (S.G n).one_le_outdeg i
@@ -168,7 +154,8 @@ lemma growth_two_le_three (S : BipSeq O D C) (dD dO : ℕ → ℕ)
 omit [(n : ℕ) → DecidableEq (O n)] in
 /-- **Thm 4.2 (consistency of ERL), as printed.** Along a sequence of experiments with
 [`p(1 − p) ≥ q > 0`](hyp:hq,hpq), [`|y| ≤ M`](hyp:hM), [clusters of size at most
-`κ`](hyp:hκ), [degrees at most `d_div n`, `d_out n`](hyp:hD,hO) and [the paper's growth
+`κ`](hyp:hκ), [degrees at most `d_div n`, `d_out n`](hyp:hD,hO), [at least one outcome unit
+eventually](hyp:hn) and [the paper's growth
 condition `d_div d_out³ = o(n)`](hyp:hgrowth), [`E[(τ̂ − τ)²] → 0` and `τ̂ − τ → 0` in
 probability](goal). -/
 theorem erl_consistent_paper (S : BipSeq O D C)
@@ -177,6 +164,7 @@ theorem erl_consistent_paper (S : BipSeq O D C)
     (κ : ℕ) (hκ : ∀ n c, (univ.filter fun j => S.clus n j = c).card ≤ κ)
     (dD dO : ℕ → ℕ) (hD : ∀ n j, (S.G n).divdeg j ≤ dD n)
     (hO : ∀ n i, (S.G n).outdeg i ≤ dO n)
+    (hn : ∀ᶠ n in atTop, 0 < Fintype.card (O n))
     (hgrowth : Tendsto (fun n => (dD n : ℝ) * (dO n : ℝ) ^ 3 / Fintype.card (O n))
       atTop (𝓝 0)) :
     Tendsto (fun n => (S.P n).E (fun z => (S.est n z - S.tau n) ^ 2)) atTop (𝓝 0) ∧
@@ -184,10 +172,11 @@ theorem erl_consistent_paper (S : BipSeq O D C)
   classical
   have hgrowth2 : Tendsto (fun n => (dD n : ℝ) * (dO n : ℝ) ^ 2 / Fintype.card (O n))
       atTop (𝓝 0) :=
-    squeeze_zero (fun n => by positivity) (growth_two_le_three S dD dO hO) hgrowth
+    squeeze_zero' (Eventually.of_forall fun n => by positivity)
+      (hn.mono (growth_two_le_three S dD dO hO)) hgrowth
   have hlim : Tendsto (fun n => (S.P n).E (fun z => (S.est n z - S.tau n) ^ 2)) atTop (𝓝 0) := by
-    refine squeeze_zero (fun n => (S.P n).E_nonneg fun z => sq_nonneg _)
-      (mse_le_seq S q hq hpq M hM κ hκ dD dO hD hO) ?_
+    refine squeeze_zero' (Eventually.of_forall fun n => (S.P n).E_nonneg fun z => sq_nonneg _)
+      (hn.mono (mse_le_seq S q hq hpq M hM κ hκ dD dO hD hO)) ?_
     simpa using hgrowth2.const_mul (κ * M ^ 2 / q)
   refine ⟨hlim, fun ε hε => ?_⟩
   refine squeeze_zero (fun n => (S.P n).Pr_nonneg _) (fun n => ?_)

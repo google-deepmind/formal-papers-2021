@@ -19,7 +19,8 @@ module
 
 public import Papers.arxiv_2103_06392.Bipartite.Consistency
 public import Papers.arxiv_2103_06392.Bipartite.FallbackAggregate
-public import Papers.arxiv_2103_06392.Causalean.Experimentation.DesignBased.GaussianCDF
+public import Papers.arxiv_2103_06392.Causalean.Experimentation.DesignBased.InProb
+public import PaperLib.Probability.Distributions.StdNormal.Basic
 public import Papers.arxiv_2103_06392.Bipartite.Ross
 public import Papers.arxiv_2103_06392.Core.Design.SaturationDesign
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -200,22 +201,6 @@ lemma abs_x_sub_E_le {Ω : Type*} [Fintype Ω] (P : FiniteDesign Ω) (x : Ω →
   have hE1 : P.E x ≤ 1 := P.E_le_one h1
   rw [abs_le]
   constructor <;> linarith [h0 z, h1 z]
-
-omit [DecidableEq O] [DecidableEq D] [DecidableEq C] [Fintype C] in
-/-- Under linear responses with `|y| ≤ M`, the slope satisfies `|βᵢ| ≤ 2M`
-(`βᵢ = yᵢ(all treated) − yᵢ(none treated)`). -/
-lemma abs_beta_le [Finite C] (G : BGraph O D) (clus : D → C) (α β : O → ℝ) (M : ℝ)
-    (hM : ∀ k z, |linY (G.xc clus) α β k z| ≤ M) (i : O) : |β i| ≤ 2 * M := by
-  have := Fintype.ofFinite C
-  classical
-  have h1 := hM i (fun _ => true)
-  have h0 := hM i (fun _ => false)
-  have hx1 : G.xc clus i (fun _ => true) = 1 := G.x_allTrue i
-  have hx0 : G.xc clus i (fun _ => false) = 0 := G.x_allFalse i
-  simp only [linY, hx1, hx0, mul_one, mul_zero, add_zero] at h1 h0
-  calc |β i| = |(α i + β i) - α i| := by ring_nf
-    _ ≤ |α i + β i| + |α i| := abs_sub _ _
-    _ ≤ 2 * M := by linarith
 
 omit [DecidableEq O] [DecidableEq D] in
 /-- **Summand bound (App. A).** Under the cluster design with `0 < p < 1`, `|y| ≤ M` and
@@ -596,6 +581,14 @@ lemma p_pos_of_q (S : BipSeq O D C) (q : ℝ) (hq : 0 < q) (hpq : ∀ n, q ≤ S
     · have := hpq n; rw [h] at this; linarith
 
 omit [(n : ℕ) → DecidableEq (O n)] in
+/-- The floor `n Var τ̂ ≥ c > 0` forces experiment `n` to have outcome units. -/
+lemma card_pos_of_floor (S : BipSeq O D C) {c : ℝ} (hc : 0 < c) {n : ℕ}
+    (h : c ≤ (Fintype.card (O n) : ℝ) * S.V n) : 0 < Fintype.card (O n) := by
+  refine Nat.pos_of_ne_zero fun h0 => ?_
+  rw [h0, Nat.cast_zero, zero_mul] at h
+  linarith
+
+omit [(n : ℕ) → DecidableEq (O n)] in
 /-- Degrees are at least one when there are outcome units. -/
 lemma one_le_degs (S : BipSeq O D C) (dD dO : ℕ → ℕ) (hD : ∀ n j, (S.G n).divdeg j ≤ dD n)
     (hO : ∀ n i, (S.G n).outdeg i ≤ dO n) (n : ℕ) (hn : 0 < Fintype.card (O n)) :
@@ -712,10 +705,10 @@ theorem erl_wasserstein_tendsto (S : BipSeq O D C)
       Tendsto (fun n => ((κ * dD n * dO n : ℕ) : ℝ) ^ a * K n ^ b / Fintype.card (O n))
         atTop (𝓝 0) := by
     intro a b C₀ h
-    refine squeeze_zero (fun n => by have := hK0 n; positivity) (fun n => ?_)
+    refine squeeze_zero' (Eventually.of_forall fun n => by have := hK0 n; positivity) ?_
       (by simpa using hgrowth.const_mul C₀)
-    rcases Nat.eq_zero_or_pos (Fintype.card (O n)) with h0 | hn
-    · simp [h0]
+    filter_upwards [hfloor] with n hf
+    have hn := card_pos_of_floor S hc hf
     rw [mul_div_assoc']
     exact div_le_div_of_nonneg_right (h n hn) (Nat.cast_nonneg _)
   refine erl_wasserstein_tendsto_of_bound S q hq hpq c hc hfloor K hK0 hK
@@ -748,8 +741,9 @@ theorem erl_cdf_of_wasserstein (S : BipSeq O D C)
       (S.est n z - S.tau n) / Real.sqrt (S.V n)) (gaussianReal 0 1)) atTop (𝓝 0))
     (s : ℝ) :
     Tendsto (fun n => (S.P n).Pr (fun z => (S.est n z - S.tau n) / Real.sqrt (S.V n) ≤ s))
-      atTop (𝓝 (stdNormalCdf s)) := by
+      atTop (𝓝 (stdNormalCDF s)) := by
   classical
+  rw [stdNormalCDF_eq_measureReal_Iic]
   refine (tendsto_cdf_of_wassersteinEDist hW s).congr fun n => ?_
   rw [MeasureTheory.map_measureReal_apply (measurable_of_finite _) measurableSet_Iic,
     ← (S.P n).toMeasure_real_setOf]
@@ -771,7 +765,7 @@ theorem erl_clt (S : BipSeq O D C)
       atTop (𝓝 0))
     (s : ℝ) :
     Tendsto (fun n => (S.P n).Pr (fun z => (S.est n z - S.tau n) / Real.sqrt (S.V n) ≤ s))
-      atTop (𝓝 (stdNormalCdf s)) :=
+      atTop (𝓝 (stdNormalCDF s)) :=
   erl_cdf_of_wasserstein S
     (erl_wasserstein_tendsto S q hq hpq M hM0 hM κ hκ dD dO hD hO c hc hfloor hgrowth) s
 
@@ -800,10 +794,10 @@ theorem erl_wasserstein_var_floor (S : BipSeq O D C)
       Tendsto (fun n => ((κ * dD n * dO n : ℕ) : ℝ) ^ a * A ^ b / Fintype.card (O n))
         atTop (𝓝 0) := by
     intro a b C₀ h
-    refine squeeze_zero (fun n => by positivity) (fun n => ?_)
+    refine squeeze_zero' (Eventually.of_forall fun n => by positivity) ?_
       (by simpa using hgrowth.const_mul C₀)
-    rcases Nat.eq_zero_or_pos (Fintype.card (O n)) with h0 | hn
-    · simp [h0]
+    filter_upwards [hfloor] with n hf
+    have hn := card_pos_of_floor S hc hf
     rw [mul_div_assoc']
     exact div_le_div_of_nonneg_right (h n hn) (Nat.cast_nonneg _)
   refine erl_wasserstein_tendsto_of_bound S q hq hpq c hc hfloor (fun _ => A) (fun _ => hA0)
@@ -842,7 +836,7 @@ theorem erl_clt_var_floor (S : BipSeq O D C)
       atTop (𝓝 0))
     (s : ℝ) :
     Tendsto (fun n => (S.P n).Pr (fun z => (S.est n z - S.tau n) / Real.sqrt (S.V n) ≤ s))
-      atTop (𝓝 (stdNormalCdf s)) :=
+      atTop (𝓝 (stdNormalCDF s)) :=
   erl_cdf_of_wasserstein S (erl_wasserstein_var_floor S q hq hpq M hM0 hM κ hκ dD dO hD hO v hv0
     hv c hc hfloor hgrowth) s
 

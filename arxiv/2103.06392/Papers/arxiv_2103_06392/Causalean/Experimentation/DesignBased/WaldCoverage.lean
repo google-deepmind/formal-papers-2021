@@ -24,7 +24,8 @@ module
 -/
 
 public import Papers.arxiv_2103_06392.Causalean.Stat.FiniteDesign.DesignCore
-public import Papers.arxiv_2103_06392.Causalean.Experimentation.DesignBased.GaussianCDF
+public import Papers.arxiv_2103_06392.Causalean.Experimentation.DesignBased.InProb
+public import PaperLib.Probability.Distributions.StdNormal.Basic
 public import Mathlib.Order.LiminfLimsup
 
 /-!
@@ -45,6 +46,7 @@ namespace Papers.arxiv_2103_06392
 
 open scoped BigOperators Topology
 open Filter
+open ProbabilityTheory (stdNormalCDF stdNormalCDF_neg continuous_stdNormalCDF)
 
 namespace Causalean
 namespace Experimentation
@@ -164,8 +166,8 @@ theorem conservative_wald_liminf_of_feasible_studentized_cdf
     (hclt : ∀ t : ℝ, Tendsto (fun n =>
       (D n).Pr (fun ω =>
         Real.sqrt (m n) * (est n ω - θ n) / Real.sqrt (v n) ≤ t))
-      atTop (𝓝 (stdNormalCdf t)))
-    (hz0 : 0 ≤ z) (hz : stdNormalCdf z = 1 - α / 2) :
+      atTop (𝓝 (stdNormalCDF t)))
+    (hz0 : 0 ≤ z) (hz : stdNormalCDF z = 1 - α / 2) :
     1 - α ≤ liminf (fun n =>
       (D n).Pr (fun ω =>
         |θ n - est n ω| ≤ z * Real.sqrt (vhat n ω / m n))) atTop := by
@@ -177,16 +179,16 @@ theorem conservative_wald_liminf_of_feasible_studentized_cdf
   have hIcobdd : IsCoboundedUnder (· ≥ ·) atTop I :=
     isCoboundedUnder_ge_of_le atTop (x := (1 : ℝ)) (fun n => (D n).Pr_le_one _)
   have key : ∀ η : ℝ, 0 < η → η < 1 →
-      2 * stdNormalCdf (z * Real.sqrt (1 - η)) - 1 ≤ liminf I atTop := by
+      2 * stdNormalCDF (z * Real.sqrt (1 - η)) - 1 ≤ liminf I atTop := by
     intro η hη0 hη1
     let c : ℝ := z * Real.sqrt (1 - η)
     have h1m : 0 < 1 - η := by linarith
     have hc : 0 ≤ c := mul_nonneg hz0 (Real.sqrt_nonneg _)
     let B : ℕ → ℝ := fun n => (D n).Pr (fun ω => -c ≤ T n ω ∧ T n ω ≤ c)
     let A : ℕ → ℝ := fun n => (D n).Pr (fun ω => vhat n ω < (1 - η) * v n)
-    have hB : Tendsto B atTop (𝓝 (stdNormalCdf c - stdNormalCdf (-c))) :=
-      finiteDesign_symmetricBand_tendsto D T stdNormalCdf
-        (fun x => by simpa [T] using hclt x) continuous_stdNormalCdf c hc
+    have hB : Tendsto B atTop (𝓝 (stdNormalCDF c - stdNormalCDF (-c))) :=
+      finiteDesign_symmetricBand_tendsto D T stdNormalCDF
+        (fun x => by simpa [T] using hclt x) continuous_stdNormalCDF c hc
     have hA : Tendsto A atTop (𝓝 0) := by simpa [A] using hVhat η hη0
     have hstep : ∀ n, B n - A n ≤ I n := by
       intro n
@@ -234,23 +236,23 @@ theorem conservative_wald_liminf_of_feasible_studentized_cdf
       rw [abs_sub_comm]
       exact habsEst.trans hscale
     have hBA : Tendsto (fun n => B n - A n) atTop
-        (𝓝 (stdNormalCdf c - stdNormalCdf (-c))) := by simpa using hB.sub hA
+        (𝓝 (stdNormalCDF c - stdNormalCDF (-c))) := by simpa using hB.sub hA
     have hbelow : IsBoundedUnder (· ≥ ·) atTop (fun n => B n - A n) :=
       hBA.isBoundedUnder_ge
-    have hliminf : stdNormalCdf c - stdNormalCdf (-c) ≤ liminf I atTop := by
+    have hliminf : stdNormalCDF c - stdNormalCDF (-c) ≤ liminf I atTop := by
       calc
-        stdNormalCdf c - stdNormalCdf (-c) = liminf (fun n => B n - A n) atTop :=
+        stdNormalCDF c - stdNormalCDF (-c) = liminf (fun n => B n - A n) atTop :=
           hBA.liminf_eq.symm
         _ ≤ liminf I atTop :=
           Filter.liminf_le_liminf (Filter.Eventually.of_forall hstep) hbelow hIcobdd
     calc
-      2 * stdNormalCdf (z * Real.sqrt (1 - η)) - 1
-          = stdNormalCdf c - stdNormalCdf (-c) := by
-            rw [stdNormalCdf_neg c]
+      2 * stdNormalCDF (z * Real.sqrt (1 - η)) - 1
+          = stdNormalCDF c - stdNormalCDF (-c) := by
+            rw [stdNormalCDF_neg c]
             simp [c]
             ring
       _ ≤ liminf I atTop := hliminf
-  let g : ℝ → ℝ := fun η => 2 * stdNormalCdf (z * Real.sqrt (1 - η)) - 1
+  let g : ℝ → ℝ := fun η => 2 * stdNormalCDF (z * Real.sqrt (1 - η)) - 1
   have hg : Tendsto g (𝓝 0) (𝓝 (1 - α)) := by
     have hsqrt : Tendsto (fun η : ℝ => Real.sqrt (1 - η)) (𝓝 0) (𝓝 1) := by
       have hsub : Tendsto (fun η : ℝ => (1 : ℝ) - η) (𝓝 0) (𝓝 ((1 : ℝ) - 0)) :=
@@ -261,10 +263,10 @@ theorem conservative_wald_liminf_of_feasible_studentized_cdf
       exact hs
     have harg : Tendsto (fun η : ℝ => z * Real.sqrt (1 - η)) (𝓝 0) (𝓝 z) := by
       simpa using tendsto_const_nhds.mul hsqrt
-    have hPhi := (continuous_stdNormalCdf.tendsto z).comp harg
-    have hg' : Tendsto g (𝓝 0) (𝓝 (2 * stdNormalCdf z - 1)) := by
+    have hPhi := (continuous_stdNormalCDF.tendsto z).comp harg
+    have hg' : Tendsto g (𝓝 0) (𝓝 (2 * stdNormalCDF z - 1)) := by
       simpa [g] using (tendsto_const_nhds.mul hPhi).sub tendsto_const_nhds
-    have : 2 * stdNormalCdf z - 1 = 1 - α := by rw [hz]; ring
+    have : 2 * stdNormalCDF z - 1 = 1 - α := by rw [hz]; ring
     rwa [this] at hg'
   have hseq : Tendsto (fun k : ℕ => (1 : ℝ) / (k + 1)) atTop (𝓝 0) :=
     tendsto_one_div_add_atTop_nhds_zero_nat

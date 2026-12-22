@@ -32,9 +32,12 @@ Results:
   every `eᵢⱼ ≥ 0`, and `eᵢⱼ = 0` for good pairs. So the estimator is conservative.
 - `excess_le`: with `|y| ≤ M`, `eᵢⱼ ≤ M²/Var xᵢ + M²/Var xⱼ`; under a cluster design
   (`Var_xc_ge`) that is `≤ M² (d_out(i) + d_out(j))/(p(1−p))`.
+- `varHat'_excess_le_cluster`: summing over the bad pairs `𝓔`,
+  `0 ≤ E[n V̂'] − n Var τ̂ ≤ (2M² d_out/(p(1−p))) · |𝓔|/n`.
 - `excess_tight`: identical exposures with `yᵢ = M`, `yⱼ = −M` give `eᵢⱼ = 2M²/Var xᵢ` exactly.
   With `d` equal weights under Bernoulli(p), `Var xᵢ = p(1−p)/d`, so one bad pair contributes
-  `2M² d/(p(1−p))`: the paper's `O(|𝓔|/n)` omits a `d_out` factor.
+  `2M² d/(p(1−p))`: the repaired estimator needs the factor `d_out`. The printed estimator does
+  not (`fallback_excess_le_cluster` in `FallbackAggregate`).
 - `paper_fallback_anticonservative`: the printed weighting function
   `R'ᵢⱼ = ½(R'ᵢᵢ + R'ⱼⱼ)`, multiplied by `yᵢ yⱼ` as for every other term, is *not*
   conservative. With one fair coin, `xᵢ = xⱼ = z`, `yᵢ = z`, `yⱼ = −z`, its expectation is −2,
@@ -71,6 +74,14 @@ noncomputable def cHat' (i j : O) (z : Ω) : ℝ :=
 /-- The [conservative variance estimator](goal) `V̂' = (1/n²) ∑ᵢ ∑ⱼ ĉ'ᵢⱼ`. -/
 noncomputable def varHat' (z : Ω) : ℝ :=
   (1 / (Fintype.card O : ℝ)) ^ 2 * ∑ i, ∑ j, cHat' P X Y good a b c i j z
+
+omit [DecidableEq O] in
+/-- The [set `𝓔` of bad pairs](goal): those whose normal equations are not solved. -/
+def badPairs : Finset (O × O) := univ.filter fun e => ¬ good e.1 e.2
+
+omit [DecidableEq O] in
+lemma mem_badPairs (i j : O) : (i, j) ∈ badPairs good ↔ ¬ good i j := by
+  simp [badPairs]
 
 end Estimator
 
@@ -143,6 +154,14 @@ theorem E_varHat'_sub (hS : ∀ i j, good i j → Solves P X i j (a i j) (b i j)
 omit [Fintype O] [DecidableEq O] in
 lemma dEx_nonneg (i : O) : 0 ≤ dEx β good i := by
   unfold dEx; split_ifs <;> positivity
+
+omit [Fintype O] in
+/-- Good pairs have no excess. -/
+lemma eEx_of_good (i j : O) (h : good i j) : eEx P X α β good i j = 0 := by
+  unfold eEx dEx
+  by_cases hij : i = j
+  · subst hij; simp [h]
+  · simp [hij, h]
 
 omit [Fintype O] in
 /-- Every pairwise excess is non-negative: `2 Cov ≤ Var + Var` since `Var(τ̂ᵢ − τ̂ⱼ) ≥ 0`. -/
@@ -226,9 +245,11 @@ theorem excess_le (M : ℝ) (hM : ∀ k z, |Y k z| ≤ M) (hV : ∀ i, 0 < P.Var
     rw [hexp] at hsum
     nlinarith
 
-/-- **Cluster-design corollary.** Under an independent cluster design with `0 < p < 1`,
-`eᵢⱼ ≤ M² (d_out(i) + d_out(j))/(p(1−p))`. The excess of `n V̂'` is therefore
-`O(|𝓔| d_out / n)`, not `O(|𝓔|/n)`. -/
+/-- **Repaired fallback, one pair.** Under an independent cluster design with `0 < p < 1`, the
+repaired term `½(ĉ'ᵢᵢ + ĉ'ⱼⱼ)` has excess `eᵢⱼ ≤ M² (d_out(i) + d_out(j))/(p(1−p))`. Summed over
+the bad pairs this is the `O(|𝓔| d_out/n)` rate of `varHat'_excess_le_cluster`. It concerns the
+repaired estimator `V̂'` of this file, not the printed one, whose excess is `O(|𝓔|/n)`
+(`fallback_excess_le_cluster`). -/
 theorem excess_le_cluster {D C : Type*} [Fintype D] [Fintype C] [DecidableEq C]
     (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hp0' : 0 < p) (hp1' : p < 1)
     (G : BGraph O D) (clus : D → C) (α β : O → ℝ) (good : O → O → Prop) [DecidableRel good]
@@ -260,11 +281,56 @@ theorem excess_le_cluster {D C : Type*} [Fintype D] [Fintype C] [DecidableEq C]
       add_le_add (hinv i) (hinv j)
     _ = _ := by ring
 
+/-- **Repaired fallback, aggregate bound.** Under [an independent cluster design with
+`0 < p < 1`](hyp:hp0',hp1'), linear responses with [`|y| ≤ M`](hyp:hM), [outcome degrees at most
+`d_out`](hyp:hO), [coefficients that solve the normal equations on every good pair](hyp:hS) and
+[at least one outcome unit](hyp:hn), [the normalized repaired estimator satisfies
+`0 ≤ E[n V̂'] − n Var τ̂ ≤ (2M² d_out/(p(1−p))) · |𝓔|/n`](goal), where `𝓔` is the set of pairs that
+are not good (`badPairs`). -/
+theorem varHat'_excess_le_cluster {D C : Type*} [Fintype D] [Fintype C] [DecidableEq C]
+    (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hp0' : 0 < p) (hp1' : p < 1)
+    (G : BGraph O D) (clus : D → C) (α β : O → ℝ) (good : O → O → Prop) [DecidableRel good]
+    (M : ℝ) (hM : ∀ k z, |linY (G.xc clus) α β k z| ≤ M)
+    (dO : ℕ) (hO : ∀ i, G.outdeg i ≤ dO) (a b c : O → O → ℝ)
+    (hS : ∀ i j, good i j →
+      Solves (cdesign p hp0 hp1) (G.xc clus) i j (a i j) (b i j) (c i j))
+    (hn : 0 < Fintype.card O) :
+    0 ≤ (Fintype.card O : ℝ) * ((cdesign p hp0 hp1).E (varHat' (cdesign p hp0 hp1) (G.xc clus)
+        (linY (G.xc clus) α β) good a b c)
+      - (cdesign p hp0 hp1).Var (erl (cdesign p hp0 hp1) (G.xc clus) (linY (G.xc clus) α β))) ∧
+    (Fintype.card O : ℝ) * ((cdesign p hp0 hp1).E (varHat' (cdesign p hp0 hp1) (G.xc clus)
+        (linY (G.xc clus) α β) good a b c)
+      - (cdesign p hp0 hp1).Var (erl (cdesign p hp0 hp1) (G.xc clus) (linY (G.xc clus) α β))) ≤
+      2 * M ^ 2 * dO / (p * (1 - p)) * ((badPairs good).card / Fintype.card O) := by
+  have hV := fun k => (Var_xc_pos p hp0 hp1 hp0' hp1' G clus k).ne'
+  refine ⟨mul_nonneg (Nat.cast_nonneg _)
+    (sub_nonneg.2 (varHat'_conservative _ _ α β good a b c hS hV)), ?_⟩
+  have hpq : 0 < p * (1 - p) := mul_pos hp0' (by linarith)
+  have hn' : (0 : ℝ) < Fintype.card O := by exact_mod_cast hn
+  have hterm : ∀ i j, eEx (cdesign p hp0 hp1) (G.xc clus) α β good i j ≤
+      if (i, j) ∈ badPairs good then 2 * M ^ 2 * dO / (p * (1 - p)) else 0 := by
+    intro i j
+    by_cases h : good i j
+    · rw [ite_eq_right (by simpa [mem_badPairs] using h), eEx_of_good _ _ α β good i j h]
+    · rw [ite_eq_left ((mem_badPairs good i j).2 h)]
+      refine (excess_le_cluster p hp0 hp1 hp0' hp1' G clus α β good M hM i j).trans ?_
+      have hi : (G.outdeg i : ℝ) ≤ dO := by exact_mod_cast hO i
+      have hj : (G.outdeg j : ℝ) ≤ dO := by exact_mod_cast hO j
+      refine div_le_div_of_nonneg_right ?_ hpq.le
+      nlinarith [sq_nonneg M]
+  have hsum := Finset.sum_le_sum fun i (_ : i ∈ (univ : Finset O)) =>
+    Finset.sum_le_sum fun j (_ : j ∈ (univ : Finset O)) => hterm i j
+  rw [sum_sum_ite_mem] at hsum
+  rw [E_varHat'_sub _ _ α β good a b c hS hV]
+  calc _ ≤ (Fintype.card O : ℝ) * ((1 / (Fintype.card O : ℝ)) ^ 2 *
+        ((badPairs good).card * (2 * M ^ 2 * dO / (p * (1 - p))))) := by gcongr
+    _ = _ := by field_simp
+
 end Linear
 
 omit [Fintype O] in
-/-- **Tightness.** If `xⱼ = xᵢ`, `yᵢ = M` and `yⱼ = −M` (zero slopes), both diagonals are
-good, and `(i, j)` is bad, then `eᵢⱼ = 2M²/Var xᵢ`. -/
+/-- **Tightness, for the repaired fallback `½(ĉ'ᵢᵢ + ĉ'ⱼⱼ)`.** If `xⱼ = xᵢ`, `yᵢ = M` and
+`yⱼ = −M` (zero slopes), both diagonals are good, and `(i, j)` is bad, then `eᵢⱼ = 2M²/Var xᵢ`. -/
 theorem excess_tight (P : FiniteDesign Ω) (X : O → Ω → ℝ) (M : ℝ) (i j : O) (hij : i ≠ j)
     (hX : X j = X i) (hV : P.Var (X i) ≠ 0)
     (good : O → O → Prop) [DecidableRel good] (hgi : good i i) (hgj : good j j)

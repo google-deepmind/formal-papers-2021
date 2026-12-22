@@ -59,10 +59,14 @@ fidelity:
     Thm 5.1 is false for general designs (the section 5.1 zero-covariance rule
     fails when uncorrelated exposures are dependent; counterexample under
     complete randomization) and is proved for independent cluster designs. The
-    printed b_ii in Appendix B.1 has the wrong sign. Prop 5.2's excess is
-    O(|E| d_out/n), not O(|E|/n), and its fallback is not conservative term by
-    term. Thm 5.3 and Cor 5.4 (with Lemma B.5) are proved under stronger or
-    corrected growth conditions; the printed conditions are not disproved.
+    printed b_ii in Appendix B.1 has the wrong sign. Prop 5.2's printed
+    estimator is not conservative term by term, but under independent cluster
+    designs it is conservative in aggregate with the printed O(|E|/n) excess;
+    it can fail to be conservative outside them. A repaired fallback,
+    (c'_ii + c'_jj)/2, is conservative term by term for any design, with excess
+    O(|E| d_out/n) under independent cluster designs. Thm 5.3 and Cor 5.4
+    (with Lemma B.5) are proved under stronger or corrected growth conditions;
+    the printed conditions are not disproved.
     Lemma A.4 is proved under the pair-dependency-neighborhood condition,
     which independent cluster designs satisfy, with PaperLib's constant
     √26 ≤ √28. See

@@ -5,7 +5,7 @@
 Formalization of Christopher Harshaw, Fredrik Sävje, David Eisenstat, Vahab Mirrokni and Jean
 Pouget-Abadie, *Design and Analysis of Bipartite Experiments under a Linear Exposure-Response
 Model* (`arXiv:2103.06392v3`), in Lean 4 (`v4.36.0`). Every declaration builds with `0` `sorry`
-under the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Thirteen
+under the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Twelve
 supporting modules under `Causalean/` are adapted from Causalean (Jiyuan Tan, Apache-2.0); see
 [Third-party Lean code](#third-party-lean-code-causalean).
 
@@ -77,9 +77,10 @@ product designs, and the Causalean-derived probability layer. Treatments use the
 - `Bipartite/Consistency`, `Consistency`, `Bipartite/Ross`, `Bipartite/CLT`, `ExposureVariance`:
   Lemmas A.1–A.4, Thms 4.2 and 4.3, Assumption 4 on the diagonal.
 - `Bipartite/VarianceEst`, `Thm51Counterexample`, `ZeroCovRule`, `Conservative`,
-  `FallbackAggregate`, `VarConsistency`, `CIValidity`, `VarianceLemmas`: §5 and Appendix B.
+  `FallbackAggregate`, `FallbackAsymptotic`, `VarConsistency`, `CIValidity`, `VarianceLemmas`: §5
+  and Appendix B.
 - `Bipartite/Remarks`, `Bipartite/ExposureDesign`, `Design`: §6, §7 and Appendix C.
-- `Bipartite/NonVacuity`, `Witness`, `WitnessSmall`: non-vacuity witnesses.
+- `Bipartite/NonVacuity`, `Witness`, `WitnessSmall`, `WitnessFallback`: non-vacuity witnesses.
 - `Core/Design/SaturationDesign`, `Causalean/**`: block dependency graph and probability layer.
 - `Paper`: index of aliases by the paper's numbering.
 
@@ -104,14 +105,14 @@ writes `Paper.` for that prefix. Line references are to the v3 LaTeX source.
 | Prop B.1 (`app-var-and-intervals.tex:71`) | `Paper.prop_B_1` | stated without the zero rule (note 6) |
 | §5.1 zero-covariance rule (`variance.tex:44`) | `Paper.sec_5_zero_cov_rule_false` | counterexample (note 6) |
 | Thm 5.1 (`variance.tex:149`) | `Paper.thm_5_1_counterexample`, `Paper.thm_5_1_cluster`, `Paper.thm_5_1_all_pairs` | repair (note 6) |
-| Prop 5.2 (`variance.tex:177`) | `Paper.prop_5_2`, `Paper.prop_5_2_tight`, `Paper.prop_5_2_conservative`, `Paper.prop_5_2_fallback_false`, `Paper.prop_5_2_printed_cluster`, `Paper.prop_5_2_printed_needs_cluster` | repair (note 7) |
+| Prop 5.2 (`variance.tex:177`) | `Paper.prop_5_2`, `Paper.prop_5_2_asymptotic`, `Paper.prop_5_2_repaired`, `Paper.prop_5_2_repaired_asymptotic`, `Paper.prop_5_2_tight`, `Paper.prop_5_2_conservative`, `Paper.prop_5_2_fallback_false`, `Paper.prop_5_2_printed_cluster`, `Paper.prop_5_2_printed_needs_cluster` | as stated for independent cluster designs; proof repaired (note 7) |
 | Lemma B.2 (`app-var-and-intervals.tex:168`) | `Paper.lemma_B_2` | counting step; proof repaired (note 8) |
 | Lemma B.3 (`app-var-and-intervals.tex:226`) | `Paper.lemma_B_3` | as stated, `{0, 1}` convention (note 9) |
 | Lemma B.4 (`app-var-and-intervals.tex:265`) | `Paper.lemma_B_4` | as stated, with `C = 2` |
 | Thm 5.3 (`variance.tex:210`) | `Paper.thm_5_3` | repair (note 10) |
 | Lemma B.5 (`app-var-and-intervals.tex:378`) | `Paper.lemma_B_5` | repair, conditional form (note 11) |
 | Cor 5.4 (`variance.tex:243`) | `Paper.cor_5_4` | repair (note 11) |
-| Thm 6.1 (`no-assumption.tex:17`) | `Paper.thm_6_1` | as stated |
+| Thm 6.1 (`no-assumption.tex:17`) | `Paper.thm_6_1` | as stated, for `Var xᵢ > 0` |
 | §6 Bernoulli-design remark (`no-assumption.tex:34`) | `Paper.sec_6_binary`, `Paper.sec_6_bernoulli_false` | ambiguous; true under the natural reading (note 12) |
 | §7.1 A/A mean squared error (`design.tex:28`) | `Paper.sec_7_1_aa_mse` | as stated |
 | §7.1 all-or-nothing design (`design.tex:16`) | `Paper.sec_7_1_all_or_nothing`, `Paper.sec_7_1_variance_max` | convention mismatch (note 13) |
@@ -129,12 +130,15 @@ hypotheses of `Paper.lemma_A_4` (all at once, for the errors `τ̂ᵢ − βᵢ`
 diagonal case of `Paper.lemma_B_4` on the same sequence. Its summands are independent, so
 `WitnessSmall.lean` adds dependent instances: a two-unit graph with correlated exposures (Lemmas
 A.2, B.2, B.3 and B.4 off the diagonal, the finite bound of Thm 4.2, Prop 7.1) and a cycle sequence
-with clusters of size two (`Paper.thm_4_2_asymptotic`).
+with clusters of size two (`Paper.thm_4_2_asymptotic`). `WitnessFallback.lean` instantiates
+`Paper.prop_5_2_asymptotic` and `Paper.prop_5_2_repaired_asymptotic` on a sequence with one
+degenerate pair (`𝓔 = {(0, 0)}`).
 
 ## Formalization Notes
 
 The estimator theory holds in its main lines. Where a printed claim is shown false (notes 5, 6,
-7, 16), the counterexample satisfies the paper's standing hypotheses. Thm 5.3, Cor 5.4 and Lemmas
+16), the counterexample satisfies the paper's standing hypotheses. Prop 5.2 (note 7) holds as
+printed under independent cluster designs; its term-by-term argument does not. Thm 5.3, Cor 5.4 and Lemmas
 B.2 and B.5 (notes 8, 10, 11) have no counterexample: the printed claims are neither proved nor
 disproved here, and the Lean proves them under stronger or corrected hypotheses. Result numbers
 and line references are v3's (`macros.tex`: one counter per section for theorems, propositions,
@@ -217,22 +221,31 @@ each cluster of `clus : D → C` independently with probability `p`. Assumption 
 ### 7. Prop 5.2: the fallback estimator
 
 - **Source location**: `variance.tex:177`.
-- **Statement discrepancy**: Prop 5.2 replaces degenerate pairs by estimable upper bounds and
-  claims `0 ≤ E[n V̂'] − n Var τ̂ = O(|𝓔|/n)`. The rate misses a factor `d_out`, and the proof
-  argues term by term, but the off-diagonal term as printed, read literally
-  (`yᵢ yⱼ · ½(Qᵢᵢ + Qⱼⱼ)`), is not conservative on its own.
-- **Counterexample (`Bipartite/Conservative.lean`, `Bipartite/FallbackAggregate.lean`)**: with
-  `xᵢ = xⱼ = z` for one fair coin, `yᵢ = z`, `yⱼ = −z`, that term has expectation `−2` while
-  `Cov(τ̂ᵢ, τ̂ⱼ) = −1` (`Paper.prop_5_2_fallback_false`). A pair with excess `2M²/Var xᵢ` shows
-  `d_out` is needed (`Paper.prop_5_2_tight`). Under complete randomization of 1 of 3 diversion
-  units, `E[V̂'] = 51/16 < 39/8 = Var τ̂` (`Paper.prop_5_2_printed_needs_cluster`).
-- **Repaired formulation (same files)**: under an independent cluster design a pair's excess is
-  at most `M² (d_out(i) + d_out(j))/(p(1−p))`, so `n V̂'` has excess `O(|𝓔| d_out/n)`
-  (`Paper.prop_5_2`). Taking the off-diagonal fallback to be `½(ĉ'ᵢᵢ + ĉ'ⱼⱼ)`, which follows the
-  text's bound `Cov(τ̂ᵢ, τ̂ⱼ) ≤ ½(Var τ̂ᵢ + Var τ̂ⱼ)` (`variance.tex:166-171`), repairs the
-  anti-conservative term: `E[V̂'] ≥ Var τ̂` for every design (`Paper.prop_5_2_conservative`). The
-  printed estimator is conservative in aggregate under Assumption 2, with exact excess
-  `(1/n²) ∑ᵢ ∑ⱼ 1[det Σᵢᵢ = 0, xⱼ = xᵢ] βᵢ βⱼ ≥ 0` (`Paper.prop_5_2_printed_cluster`).
+- **Statement discrepancy**: none under independent cluster designs (Assumption 2). Prop 5.2
+  replaces degenerate pairs by estimable upper bounds and claims
+  `0 ≤ E[n V̂'] − n Var τ̂ = O(|𝓔|/n)`. For the printed estimator this holds, with no degree factor.
+  The proof is what fails: it argues term by term, but the off-diagonal term as printed, read
+  literally (`yᵢ yⱼ · ½(Qᵢᵢ + Qⱼⱼ)`), is not conservative on its own, and does not estimate the
+  text's bound `½(Var τ̂ᵢ + Var τ̂ⱼ)`. The displayed definition of `𝓔` writes `det Σᵢᵢ` for
+  `det Σᵢⱼ`; we use `det Σᵢⱼ`, as the text does.
+- **Counterexample (`Bipartite/Conservative.lean`, `Bipartite/FallbackAggregate.lean`)**: to the
+  term-by-term step: with `xᵢ = xⱼ = z` for one fair coin, `yᵢ = z`, `yⱼ = −z`, that term has
+  expectation `−2` while `Cov(τ̂ᵢ, τ̂ⱼ) = −1` (`Paper.prop_5_2_fallback_false`). To the conclusion
+  without Assumption 2: under complete randomization of 1 of 3 diversion units,
+  `E[V̂'] = 51/16 < 39/8 = Var τ̂` (`Paper.prop_5_2_printed_needs_cluster`).
+- **Repaired formulation, printed estimator (`Bipartite/FallbackAggregate.lean`,
+  `Bipartite/FallbackAsymptotic.lean`)**: under Assumption 2 the excess is exactly
+  `(1/n²) ∑ᵢ ∑ⱼ 1[det Σᵢᵢ = 0, xⱼ = xᵢ] βᵢ βⱼ ≥ 0` (`Paper.prop_5_2_printed_cluster`). With
+  Assumption 1, `0 ≤ E[n V̂'] − n Var τ̂ ≤ 4M² |𝓔|/n` (`Paper.prop_5_2`), so the bias vanishes when
+  `|𝓔| = o(n)` (`Paper.prop_5_2_asymptotic`).
+- **Repaired formulation, repaired estimator (`Bipartite/Conservative.lean`,
+  `Bipartite/FallbackAsymptotic.lean`)**: taking the off-diagonal fallback to be `½(ĉ'ᵢᵢ + ĉ'ⱼⱼ)`,
+  which does follow the text's bound (`variance.tex:166-171`), makes every term conservative:
+  `E[V̂'] ≥ Var τ̂` for every design with `Var xᵢ > 0` (`Paper.prop_5_2_conservative`). Its rate is
+  weaker. Under Assumptions 1 and 2, `0 ≤ E[n V̂'] − n Var τ̂ ≤ (2M² d_out/(p(1−p))) |𝓔|/n`
+  (`Paper.prop_5_2_repaired`), which vanishes when `d_out |𝓔| = o(n)`
+  (`Paper.prop_5_2_repaired_asymptotic`). The factor `d_out` belongs to this estimator only: a bad
+  pair can have excess exactly `2M²/Var xᵢ` (`Paper.prop_5_2_tight`).
 
 ### 8. Lemma B.2: the counting step
 

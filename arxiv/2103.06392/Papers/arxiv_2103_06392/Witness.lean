@@ -68,7 +68,7 @@ theorem witness_consistent :
     Tendsto (fun n => (W.P n).E (fun z => (W.est n z - W.tau n) ^ 2)) atTop (𝓝 0) ∧
     FiniteDesign.TendstoInProb (fun n => W.P n) (fun n => W.est n) (fun n => W.tau n) :=
   erl_consistent_paper W (1 / 4) (by norm_num) hpq 2 hM 1 hκ (fun _ => 1) (fun _ => 2) hD hO
-    hgrowth_cons
+    hcard hgrowth_cons
 
 /-- **Thm 4.3 is non-vacuous (Wasserstein form, `Paper.thm_4_3_limit`).** [On `W`,
 `d_W((τ̂ − τ)/√Var τ̂, N(0, 1)) → 0`](goal). -/
@@ -83,7 +83,7 @@ theorem witness_wasserstein :
 `Pr[(τ̂ − τ)/√Var τ̂ ≤ s] → Φ(s)` for every `s`](goal) under the relaxed growth condition. -/
 theorem witness_var_floor (s : ℝ) :
     Tendsto (fun n => (W.P n).Pr (fun z => (W.est n z - W.tau n) / Real.sqrt (W.V n) ≤ s))
-      atTop (𝓝 (stdNormalCdf s)) :=
+      atTop (𝓝 (ProbabilityTheory.stdNormalCDF s)) :=
   erl_clt_var_floor W (1 / 4) (by norm_num) hpq 2 (by norm_num) hM 1 hκ (fun _ => 1)
     (fun _ => 2) hD hO (1 / 8) (by norm_num) (fun n i => (Var_X n i).symm.le) 19 (by norm_num)
     hfloor hgrowth_floor s
@@ -98,7 +98,7 @@ lemma hm_W (n : ℕ) : ∀ i, ((W.G n).dep (W.clus n) i).card ≤ 2 := fun i =>
   (card_dep_le (W.G n) (W.clus n) 1 1 2 (hκ n) (hD n) (hO n) i).trans (by norm_num)
 
 lemma hV_W (n : ℕ) (hn : 1 ≤ n) : 0 < W.V n := by
-  rw [W_V]; exact div_pos (by norm_num) (by exact_mod_cast hn)
+  rw [W_V n hn]; exact div_pos (by norm_num) (by exact_mod_cast hn)
 
 /-- **Lemma A.4 is non-vacuous.** [For `W`'s experiment with `n ≥ 1` units, the errors
 `eᵢ = τ̂ᵢ − βᵢ` satisfy every hypothesis of `ross_wasserstein_le` at once: dependency
@@ -120,7 +120,7 @@ theorem witness_lemma_A_4 (n : ℕ) (hn : 1 ≤ n) :
   refine ⟨hpd, hm_W n, h4, hmean, Real.sqrt_pos.2 ?_, ?_⟩
   · exact div_pos (by norm_num) (by exact_mod_cast hn)
   · rw [hvar]
-    exact congrArg (· ^ 2) (congrArg Real.sqrt (W_V n))
+    exact congrArg (· ^ 2) (congrArg Real.sqrt (W_V n hn))
 
 /-- **The finite-sample Wasserstein bound, one experiment.** [For `W`'s experiment with
 `n ≥ 1` units, `d_W((τ̂ − τ)/√Var τ̂, N(0, 1)) ≤ rossErr(2, n, 20, √(19/n))`](goal). -/
@@ -132,7 +132,7 @@ theorem witness_wasserstein_finite (n : ℕ) (hn : 1 ≤ n) :
     (by rw [W_p]; norm_num) (W.G n) (W.clus n) (W.α n) (W.β n) 20 (hK_W n) 2 (hm_W n)
     (hV_W n hn)
   rw [Fintype.card_fin] at h
-  rw [show Real.sqrt (19 / n) = Real.sqrt (W.V n) by rw [W_V]]
+  rw [show Real.sqrt (19 / n) = Real.sqrt (W.V n) by rw [W_V n hn]]
   exact h
 
 /-- **Lemma B.4 is non-vacuous.** [On `W` (`p = 1/2`),

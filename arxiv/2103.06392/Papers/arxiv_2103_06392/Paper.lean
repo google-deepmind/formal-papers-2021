@@ -23,6 +23,7 @@ public import Papers.arxiv_2103_06392.VarianceLemmas
 public import Papers.arxiv_2103_06392.Design
 public import Papers.arxiv_2103_06392.Bipartite.Thm51Counterexample
 public import Papers.arxiv_2103_06392.Bipartite.Conservative
+public import Papers.arxiv_2103_06392.Bipartite.FallbackAsymptotic
 public import Papers.arxiv_2103_06392.Bipartite.ZeroCovRule
 public import Papers.arxiv_2103_06392.Bipartite.Remarks
 public import Papers.arxiv_2103_06392.Bipartite.CIValidity
@@ -81,15 +82,26 @@ alias thm_5_1_cluster := Bipartite.varHatZ_unbiased_cluster
 alias thm_5_1_counterexample := Bipartite.Thm51.thm_5_1_counterexample
 /-- App B.1's printed diagonal coefficient `b_ii` has the wrong sign. -/
 alias app_B_1_diag := Bipartite.paper_diag_solves_iff
-/-- Prop 5.2: the excess of the fallback estimator, with the missing `d_out` factor. -/
-alias prop_5_2 := Bipartite.excess_le_cluster
-/-- Prop 5.2's printed `O(|𝓔|/n)` rate is attained only with an extra `d_out`. -/
+/-- Prop 5.2 for the printed estimator: `0 ≤ E[n V̂'] − n Var τ̂ ≤ 4M² |𝓔|/n`, where `𝓔` is the set
+of degenerate pairs. This is the printed rate `O(|𝓔|/n)`. -/
+alias prop_5_2 := Bipartite.fallback_excess_le_cluster
+/-- Prop 5.2, asymptotic form as printed: `E[n V̂'] − n Var τ̂ → 0` if `|𝓔| = o(n)`. -/
+alias prop_5_2_asymptotic := Bipartite.fallback_asymp_unbiased
+/-- Prop 5.2 for the repaired fallback `½(ĉ'ᵢᵢ + ĉ'ⱼⱼ)`, conservative term by term:
+`0 ≤ E[n V̂'] − n Var τ̂ ≤ (2M² d_out/(p(1−p))) · |𝓔|/n`. -/
+alias prop_5_2_repaired := Bipartite.varHat'_excess_le_cluster
+/-- The repaired fallback is asymptotically unbiased if `d_out |𝓔| = o(n)`. -/
+alias prop_5_2_repaired_asymptotic := Bipartite.varHat'_asymp_unbiased
+/-- The factor `d_out` in `prop_5_2_repaired` comes from the repaired fallback `½(ĉ'ᵢᵢ + ĉ'ⱼⱼ)`: a
+bad pair can have excess exactly `2M²/Var xᵢ`. The printed estimator does not need it
+(`prop_5_2`). -/
 alias prop_5_2_tight := Bipartite.excess_tight
-/-- Prop 5.2's printed fallback can be anti-conservative. -/
+/-- Prop 5.2's printed fallback can be anti-conservative for a single pair. -/
 alias prop_5_2_fallback_false := Bipartite.paper_fallback_anticonservative
-/-- Prop 5.2, conservativeness of the corrected fallback estimator `V̂'`: `E[V̂'] ≥ Var τ̂`. -/
+/-- Conservativeness of the repaired fallback estimator under any design: `E[V̂'] ≥ Var τ̂`. -/
 alias prop_5_2_conservative := Bipartite.varHat'_conservative
-/-- Prop 5.2 for the printed fallback estimator holds under independent cluster designs. -/
+/-- Prop 5.2 for the printed fallback estimator under independent cluster designs: the exact excess,
+and `E[V̂'] ≥ Var τ̂`. -/
 alias prop_5_2_printed_cluster := Bipartite.fallback_conservative_cluster
 /-- Prop 5.2 for the printed fallback estimator fails under complete randomization. -/
 alias prop_5_2_printed_needs_cluster := Bipartite.FallbackCR.fallback_needs_cluster
@@ -100,7 +112,7 @@ alias cor_5_4 := Bipartite.ci_valid
 
 /-! ### §6–§7: arbitrary responses and design -/
 
-/-- Thm 6.1: `E[τ̂]` under arbitrary responses. -/
+/-- Thm 6.1: `E[τ̂]` under arbitrary responses, for exposures with positive variance. -/
 alias thm_6_1 := Bipartite.E_erl
 /-- Prop 7.1: Exposure-Design is `p(1−p)` times Corr-Clust. -/
 alias prop_7_1 := Bipartite.exposureDesign_eq_corrClust

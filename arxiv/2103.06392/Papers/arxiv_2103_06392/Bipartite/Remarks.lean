@@ -67,7 +67,7 @@ the unit's own treatment effect `μᵢ(1) − μᵢ(0)`, whatever the response f
 theorem E_tauI_binary (P : FiniteDesign Ω) (X : O → Ω → ℝ) (μ : O → ℝ → ℝ) (i : O)
     (hx : ∀ z, X i z = 0 ∨ X i z = 1) (hV : P.Var (X i) ≠ 0) :
     P.E (tauI P X (fun k z => μ k (X k z)) i) = μ i 1 - μ i 0 := by
-  rw [E_tauI]
+  rw [E_tauI _ _ _ _ hV]
   exact slope_binary P (X i) (μ i) hx hV
 
 end Binary
@@ -107,7 +107,12 @@ lemma x_vals (a b : Bool) : G.x 0 ![a, b] = 1 / 3 * ind a + 2 / 3 * ind b := by
 ATTE is `1`. -/
 theorem sec6_counterexample : bern.E (erl bern G.x μ) = 44 / 45 ∧ atte μ = 1 := by
   constructor
-  · rw [E_erl]
+  · have hV : ∀ i, 0 < bern.Var (G.x i) := by
+      intro i
+      fin_cases i
+      simp only [Fin.zero_eta, FiniteDesign.Var_eq, E_bern, x_vals, ind]
+      norm_num
+    rw [E_erl _ _ _ hV]
     simp only [Fin.sum_univ_one, Fintype.card_fin]
     simp only [FiniteDesign.Cov_eq, FiniteDesign.Var_eq, E_bern, μ, x_vals, ind]
     norm_num

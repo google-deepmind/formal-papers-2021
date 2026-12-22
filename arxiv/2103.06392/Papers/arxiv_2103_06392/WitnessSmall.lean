@@ -286,7 +286,8 @@ theorem witness_cycle_consistent :
     Tendsto (fun n => (Cyc.P n).E (fun z => (Cyc.est n z - Cyc.tau n) ^ 2)) atTop (𝓝 0) ∧
     FiniteDesign.TendstoInProb (fun n => Cyc.P n) (fun n => Cyc.est n) (fun n => Cyc.tau n) :=
   erl_consistent_paper Cyc (1 / 4) (by norm_num) (fun n => by simp only [Cyc]; norm_num) 2 cyc_M 2
-    cyc_κ (fun _ => 2) (fun _ => 2) cyc_D cyc_O cyc_growth
+    cyc_κ (fun _ => 2) (fun _ => 2) cyc_D cyc_O
+    (Eventually.of_forall fun n => by simp [Fintype.card_fin]) cyc_growth
 
 /-- In experiment `3` (four units), cluster `0` is `{0, 1}`. -/
 theorem cyc_cluster_two : 2 ≤ (univ.filter fun j : Fin 4 => Cyc.clus 3 j = 0).card := by

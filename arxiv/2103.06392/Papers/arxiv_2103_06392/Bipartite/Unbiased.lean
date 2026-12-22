@@ -21,8 +21,8 @@ public import Papers.arxiv_2103_06392.Bipartite.Setting
 
 /-
 The Exposure-Reweighted Linear (ERL) estimator (eq. 1) and its expectation.
-Thm 6.1 (arbitrary responses): `E[τ̂] = (1/n) ∑ᵢ Cov(xᵢ, yᵢ)/Var(xᵢ)`, for any design and
-any exposures. Thm 4.1 (unbiasedness): under linear responses and `Var xᵢ > 0`,
+Thm 6.1 (arbitrary responses): `E[τ̂] = (1/n) ∑ᵢ Cov(xᵢ, yᵢ)/Var(xᵢ)`, for any design with
+`Var xᵢ > 0`. Thm 4.1 (unbiasedness): under linear responses and `Var xᵢ > 0`,
 `E[τ̂] = ATTE`.
 -/
 
@@ -56,21 +56,23 @@ lemma E_mul_centered (P : FiniteDesign Ω) (X Y : Ω → ℝ) :
   rw [h, P.E_sub, P.E_const_mul]
 
 omit [Fintype O] in
-/-- The mean of a unit-level term is the OLS slope `Cov(xᵢ, yᵢ)/Var(xᵢ)`. -/
-lemma E_tauI (P : FiniteDesign Ω) (X Y : O → Ω → ℝ) (i : O) :
+/-- The mean of a unit-level term is the OLS slope `Cov(xᵢ, yᵢ)/Var(xᵢ)`, for an
+exposure that varies. -/
+lemma E_tauI (P : FiniteDesign Ω) (X Y : O → Ω → ℝ) (i : O)
+    (hV : P.Var (X i) ≠ 0) :
     P.E (tauI P X Y i) = P.Cov (X i) (Y i) / P.Var (X i) := by
-  unfold tauI
-  simp_rw [div_eq_mul_inv]
-  rw [P.E_mul_const, E_mul_centered]
+  rw [eq_div_iff hV, ← P.E_mul_const, ← E_mul_centered]
+  exact P.E_congr fun z => div_mul_cancel₀ _ hV
 
-/-- **Thm 6.1 (arbitrary responses).** For any design and any outcomes, ERL's expectation
+/-- **Thm 6.1 (arbitrary responses).** For any design with
+[`Var xᵢ > 0`](hyp:hV) and any outcomes, ERL's expectation
 is the average of the unit-level OLS slopes of outcome on exposure. -/
-theorem E_erl (P : FiniteDesign Ω) (X Y : O → Ω → ℝ) :
+theorem E_erl (P : FiniteDesign Ω) (X Y : O → Ω → ℝ) (hV : ∀ i, 0 < P.Var (X i)) :
     P.E (erl P X Y) =
       (1 / (Fintype.card O : ℝ)) * ∑ i, P.Cov (X i) (Y i) / P.Var (X i) := by
   unfold erl
   rw [P.E_const_mul, P.E_sum]
-  simp_rw [E_tauI]
+  simp_rw [fun i => E_tauI P X Y i (hV i).ne']
 
 /-- Under a linear response `y = α + β x`, `Cov(x, y) = β Var x`. -/
 lemma Cov_linear (P : FiniteDesign Ω) (X : Ω → ℝ) (a b : ℝ) :
@@ -89,7 +91,7 @@ unbiased for that unit's slope. -/
 lemma E_tauI_linear (P : FiniteDesign Ω) (X : O → Ω → ℝ) (α β : O → ℝ) (i : O)
     (hV : P.Var (X i) ≠ 0) :
     P.E (tauI P X (fun k z => α k + β k * X k z) i) = β i := by
-  rw [E_tauI, Cov_linear, mul_div_assoc, div_self hV, mul_one]
+  rw [E_tauI _ _ _ _ hV, Cov_linear, mul_div_assoc, div_self hV, mul_one]
 
 /-- **Thm 4.1 (unbiasedness), design-agnostic form.** Under a linear response and positive
 exposure variances, ERL is unbiased for the mean slope. -/

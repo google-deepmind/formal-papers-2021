@@ -41,6 +41,8 @@ conservative in aggregate under the paper's own Assumption 2 (an independent clu
   estimator** under any independent cluster design with `0 < p < 1`, with the exact excess above.
   It is unbiased unless some outcome unit has `det Σᵢᵢ = 0`, and its excess is never larger than
   that of the corrected fallback in `Conservative.lean`.
+- `fallback_excess_le_cluster`: **the printed rate holds**, with `𝓔 = degPairs` and `|y| ≤ M`:
+  `0 ≤ E[n V̂'] − n Var τ̂ ≤ 4M² |𝓔|/n`. No degree factor is needed.
 - `fallback_needs_cluster`: the cluster assumption is needed. Under complete randomization of 1 of
   3 diversion units, with `x₀ = z₂`, `x₁ = z₁` (a degenerate pair whose exposures differ),
   `α = (−1, 0)` and `β = (−1, 1)`, the printed estimator has `E[V̂'] = 51/16 < 39/8 = Var τ̂`.
@@ -195,6 +197,16 @@ theorem E_varHatLit_sub
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [E_cLit P X α β a b c hsol hV hbad i j]
   ring
+
+open Classical in
+/-- The [set `𝓔` of degenerate pairs](goal) of Prop 5.2, on which Assumption 4 fails: `(i, i)` with
+`det Σᵢᵢ = 0`, and `(i, j)`, `i ≠ j`, with `det Σᵢⱼ = 0`. -/
+noncomputable def degPairs : Finset (O × O) :=
+  univ.filter fun e => (e.1 = e.2 ∧ detD P (X e.1) = 0) ∨ (e.1 ≠ e.2 ∧ detSigma P X e.1 e.2 = 0)
+
+lemma mem_degPairs (i j : O) : (i, j) ∈ degPairs P X ↔
+    (i = j ∧ detD P (X i) = 0) ∨ (i ≠ j ∧ detSigma P X i j = 0) := by
+  simp [degPairs]
 
 end Pair
 
@@ -357,21 +369,6 @@ theorem eq_of_detSigma_eq_zero (hp0' : 0 < p) (hp1' : p < 1) (G : BGraph O D) (c
   exact Finset.sum_congr rfl fun c _ => by rw [hs c]
 
 omit [DecidableEq D] in
-/-- Exposure variances are positive under a cluster design with `0 < p < 1`. -/
-lemma Var_xc_pos (hp0' : 0 < p) (hp1' : p < 1) (G : BGraph O D) (clus : D → C)
-    (k : O) : 0 < (cdesign p hp0 hp1).Var (G.xc clus k) := by
-  classical
-  have hpq : 0 < p * (1 - p) := mul_pos hp0' (by linarith)
-  have hne : (univ.filter fun j => G.w k j ≠ 0).Nonempty := by
-    by_contra h
-    rw [Finset.not_nonempty_iff_eq_empty, Finset.filter_eq_empty_iff] at h
-    have := G.row_sum k
-    rw [Finset.sum_eq_zero fun j _ => not_not.1 (h (Finset.mem_univ j))] at this
-    norm_num at this
-  have hdeg : 0 < (G.outdeg k : ℝ) := by unfold BGraph.outdeg; exact_mod_cast hne.card_pos
-  exact lt_of_lt_of_le (div_pos hpq hdeg) (Var_xc_ge p hp0 hp1 G clus k)
-
-omit [DecidableEq D] in
 /-- **Prop 5.2 holds for the printed estimator under Assumption 2.** Under an independent cluster
 design with `0 < p < 1` and linear responses, with coefficients that solve the normal equations
 on every non-degenerate pair, the printed fallback estimator has exact excess
@@ -398,6 +395,72 @@ theorem fallback_conservative_cluster (hp0' : 0 < p) (hp1' : p < 1)
     (fun i => detD (cdesign p hp0 hp1) (G.xc clus i) = 0)
     (fun i j h => by simp only [h]) β
   exact sub_nonneg.1 (by rw [hex]; exact mul_nonneg (by positivity) hnn)
+
+omit [DecidableEq D] [DecidableEq C] [Fintype C] in
+/-- Under linear responses with `|y| ≤ M`, the slope satisfies `|βᵢ| ≤ 2M`
+(`βᵢ = yᵢ(all treated) − yᵢ(none treated)`). -/
+lemma abs_beta_le [Finite C] (G : BGraph O D) (clus : D → C) (α β : O → ℝ) (M : ℝ)
+    (hM : ∀ k z, |linY (G.xc clus) α β k z| ≤ M) (i : O) : |β i| ≤ 2 * M := by
+  have := Fintype.ofFinite C
+  classical
+  have h1 := hM i (fun _ => true)
+  have h0 := hM i (fun _ => false)
+  have hx1 : G.xc clus i (fun _ => true) = 1 := G.x_allTrue i
+  have hx0 : G.xc clus i (fun _ => false) = 0 := G.x_allFalse i
+  simp only [linY, hx1, hx0, mul_one, mul_zero, add_zero] at h1 h0
+  calc |β i| = |(α i + β i) - α i| := by ring_nf
+    _ ≤ |α i + β i| + |α i| := abs_sub _ _
+    _ ≤ 2 * M := by linarith
+
+omit [DecidableEq D] in
+/-- **Prop 5.2 (printed estimator), aggregate bound.** Under [an independent cluster design with
+`0 < p < 1`](hyp:hp0',hp1') (Assumption 2), linear responses with [`|y| ≤ M`](hyp:hM)
+(Assumption 1), [coefficients that solve the normal equations on every non-degenerate
+pair](hyp:hsol) and [at least one outcome unit](hyp:hn), [the normalized printed estimator is
+conservative with bounded bias, `0 ≤ E[n V̂'] − n Var τ̂ ≤ 4M² |𝓔|/n`](goal), where `𝓔` is the set
+of degenerate pairs (`degPairs`). This is the printed rate `O(|𝓔|/n)`, with no degree factor. -/
+theorem fallback_excess_le_cluster (hp0' : 0 < p) (hp1' : p < 1)
+    (G : BGraph O D) (clus : D → C) (α β : O → ℝ) (M : ℝ)
+    (hM : ∀ k z, |linY (G.xc clus) α β k z| ≤ M) (a b c : O → O → ℝ)
+    (hsol : ∀ i j, i ≠ j → detSigma (cdesign p hp0 hp1) (G.xc clus) i j ≠ 0 →
+      Solves (cdesign p hp0 hp1) (G.xc clus) i j (a i j) (b i j) (c i j))
+    (hn : 0 < Fintype.card O) :
+    0 ≤ (Fintype.card O : ℝ) * ((cdesign p hp0 hp1).E (varHatLit (cdesign p hp0 hp1)
+        (G.xc clus) a b c (linY (G.xc clus) α β))
+      - (cdesign p hp0 hp1).Var (erl (cdesign p hp0 hp1) (G.xc clus) (linY (G.xc clus) α β))) ∧
+    (Fintype.card O : ℝ) * ((cdesign p hp0 hp1).E (varHatLit (cdesign p hp0 hp1)
+        (G.xc clus) a b c (linY (G.xc clus) α β))
+      - (cdesign p hp0 hp1).Var (erl (cdesign p hp0 hp1) (G.xc clus) (linY (G.xc clus) α β))) ≤
+      4 * M ^ 2 * ((degPairs (cdesign p hp0 hp1) (G.xc clus)).card / Fintype.card O) := by
+  classical
+  obtain ⟨hex, hle⟩ := fallback_conservative_cluster p hp0 hp1 hp0' hp1' G clus α β a b c hsol
+  refine ⟨mul_nonneg (Nat.cast_nonneg _) (sub_nonneg.2 hle), ?_⟩
+  have hn' : (0 : ℝ) < Fintype.card O := by exact_mod_cast hn
+  have hterm : ∀ i j, (if detD (cdesign p hp0 hp1) (G.xc clus i) = 0 ∧
+      G.xc clus j = G.xc clus i then β i * β j else 0) ≤
+      if (i, j) ∈ degPairs (cdesign p hp0 hp1) (G.xc clus) then 4 * M ^ 2 else 0 := by
+    intro i j
+    by_cases h : detD (cdesign p hp0 hp1) (G.xc clus i) = 0 ∧ G.xc clus j = G.xc clus i
+    · have hmem : (i, j) ∈ degPairs (cdesign p hp0 hp1) (G.xc clus) := by
+        rw [mem_degPairs]
+        by_cases hij : i = j
+        · exact Or.inl ⟨hij, h.1⟩
+        · exact Or.inr ⟨hij, detSigma_of_eq _ _ i j h.2⟩
+      rw [ite_eq_left h, ite_eq_left hmem]
+      have hi := abs_beta_le G clus α β M hM i
+      have hj := abs_beta_le G clus α β M hM j
+      calc β i * β j ≤ |β i| * |β j| := (le_abs_self _).trans_eq (abs_mul _ _)
+        _ ≤ (2 * M) * (2 * M) := mul_le_mul hi hj (abs_nonneg _) ((abs_nonneg _).trans hi)
+        _ = 4 * M ^ 2 := by ring
+    · rw [ite_eq_right h]
+      split_ifs <;> positivity
+  have hsum := Finset.sum_le_sum fun i (_ : i ∈ (univ : Finset O)) =>
+    Finset.sum_le_sum fun j (_ : j ∈ (univ : Finset O)) => hterm i j
+  rw [sum_sum_ite_mem] at hsum
+  rw [hex]
+  calc _ ≤ (Fintype.card O : ℝ) * ((1 / (Fintype.card O : ℝ)) ^ 2 *
+        ((degPairs (cdesign p hp0 hp1) (G.xc clus)).card * (4 * M ^ 2))) := by gcongr
+    _ = _ := by field_simp
 
 end Cluster
 

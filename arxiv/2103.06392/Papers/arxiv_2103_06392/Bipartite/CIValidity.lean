@@ -53,6 +53,7 @@ namespace Papers.arxiv_2103_06392
 open scoped BigOperators Topology
 open Finset Filter
 open Causalean.Experimentation.DesignBased
+open ProbabilityTheory (stdNormalCDF stdNormalCDF_neg continuous_stdNormalCDF)
 
 namespace Bipartite
 
@@ -62,14 +63,13 @@ variable {O D C : ℕ → Type*} [∀ n, Fintype (O n)] [∀ n, DecidableEq (O n
   [∀ n, Fintype (D n)] [∀ n, DecidableEq (D n)] [∀ n, Fintype (C n)] [∀ n, DecidableEq (C n)]
 
 omit [(n : ℕ) → DecidableEq (O n)] in
-/-- `d_div³ d_out⁷ / n ≤ d_div⁴ d_out¹⁰ / n` (degrees are at least one when there are units). -/
+/-- `d_div³ d_out⁷ / n ≤ d_div⁴ d_out¹⁰ / n` when there are outcome units (degrees are then at least
+one). -/
 lemma growth_mono (S : BipSeq O D C) (dD dO : ℕ → ℕ) (hD : ∀ n j, (S.G n).divdeg j ≤ dD n)
-    (hO : ∀ n i, (S.G n).outdeg i ≤ dO n) (n : ℕ) :
+    (hO : ∀ n i, (S.G n).outdeg i ≤ dO n) (n : ℕ) (hn : 0 < Fintype.card (O n)) :
     (dD n : ℝ) ^ 3 * (dO n : ℝ) ^ 7 / Fintype.card (O n) ≤
       (dD n : ℝ) ^ 4 * (dO n : ℝ) ^ 10 / Fintype.card (O n) := by
   classical
-  rcases Nat.eq_zero_or_pos (Fintype.card (O n)) with h0 | hn
-  · simp [h0]
   obtain ⟨i⟩ := Fintype.card_pos_iff.1 hn
   have h2 : (1 : ℝ) ≤ dO n := by exact_mod_cast (S.G n).one_le_outdeg i |>.trans (hO n i)
   obtain ⟨j, hj⟩ := (S.G n).one_le_divdeg i
@@ -116,21 +116,21 @@ and `Pr[V̂ > (1+η) Var τ̂] → 0` for every `η > 0`, the Wald interval's co
 `1 − α`, in the form: for every `a > 1 − α`, coverage is eventually below `a`. -/
 lemma ci_eventually_lt (S : BipSeq O D C) (hVpos : ∀ n, 0 < S.V n)
     (hclt : ∀ t, Tendsto (fun n => (S.P n).Pr
-      (fun z => (S.est n z - S.tau n) / Real.sqrt (S.V n) ≤ t)) atTop (𝓝 (stdNormalCdf t)))
+      (fun z => (S.est n z - S.tau n) / Real.sqrt (S.V n) ≤ t)) atTop (𝓝 (stdNormalCDF t)))
     (hover : ∀ η : ℝ, 0 < η →
       Tendsto (fun n => (S.P n).Pr (fun z => (1 + η) * S.V n < S.vhat n z)) atTop (𝓝 0))
-    (α z : ℝ) (hz0 : 0 ≤ z) (hz : stdNormalCdf z = 1 - α / 2) (a : ℝ) (ha : 1 - α < a) :
+    (α z : ℝ) (hz0 : 0 ≤ z) (hz : stdNormalCDF z = 1 - α / 2) (a : ℝ) (ha : 1 - α < a) :
     ∀ᶠ n in atTop, (S.P n).Pr
       (fun ω => |S.tau n - S.est n ω| ≤ z * Real.sqrt (S.vhat n ω)) < a := by
   classical
   -- Choose `η > 0` with `2Φ(z√(1+η)) − 1 < a`.
-  set g : ℝ → ℝ := fun η => 2 * stdNormalCdf (z * Real.sqrt (1 + η)) - 1 with hg
+  set g : ℝ → ℝ := fun η => 2 * stdNormalCDF (z * Real.sqrt (1 + η)) - 1 with hg
   have hgc : Tendsto (fun k : ℕ => g (1 / (k + 1))) atTop (𝓝 (1 - α)) := by
     have hseq : Tendsto (fun k : ℕ => (1 : ℝ) / (k + 1)) atTop (𝓝 0) :=
       tendsto_one_div_add_atTop_nhds_zero_nat
     have hcont : Continuous g := by
       simp only [hg]
-      exact ((continuous_const.mul (continuous_stdNormalCdf.comp
+      exact ((continuous_const.mul (continuous_stdNormalCDF.comp
         (continuous_const.mul (Real.continuous_sqrt.comp
           (continuous_const.add continuous_id)))))).sub continuous_const
     have := (hcont.tendsto 0).comp hseq
@@ -142,11 +142,11 @@ lemma ci_eventually_lt (S : BipSeq O D C) (hVpos : ∀ n, 0 < S.V n)
   set c' : ℝ := z * Real.sqrt (1 + η) with hc'
   have hc'0 : 0 ≤ c' := mul_nonneg hz0 (Real.sqrt_nonneg _)
   have hband := finiteDesign_symmetricBand_tendsto (fun n => S.P n)
-    (fun n ω => (S.est n ω - S.tau n) / Real.sqrt (S.V n)) stdNormalCdf hclt
-    continuous_stdNormalCdf c' hc'0
+    (fun n ω => (S.est n ω - S.tau n) / Real.sqrt (S.V n)) stdNormalCDF hclt
+    continuous_stdNormalCDF c' hc'0
   have hlim := hband.add (hover η hη0)
-  rw [add_zero, stdNormalCdf_neg,
-    show stdNormalCdf c' - (1 - stdNormalCdf c') = g η by simp only [hg, hc']; ring] at hlim
+  rw [add_zero, stdNormalCDF_neg,
+    show stdNormalCDF c' - (1 - stdNormalCDF c') = g η by simp only [hg, hc']; ring] at hlim
   filter_upwards [hlim.eventually (gt_mem_nhds hk)] with n hn
   refine lt_of_le_of_lt ?_ hn
   refine le_trans ((S.P n).Pr_mono _
@@ -183,7 +183,7 @@ theorem ci_valid_of_forall (S : BipSeq O D C)
       Δ n ≤ detSigma (S.P n) (S.X n) i j)
     (hΔgrowth : Tendsto (fun n => (dD n : ℝ) ^ 3 * (dO n : ℝ) ^ 3 /
       (Δ n ^ 2 * Fintype.card (O n))) atTop (𝓝 0))
-    (α z : ℝ) (hz0 : 0 ≤ z) (hz : stdNormalCdf z = 1 - α / 2) :
+    (α z : ℝ) (hz0 : 0 ≤ z) (hz : stdNormalCDF z = 1 - α / 2) :
     Tendsto (fun n => (S.P n).Pr
       (fun ω => |S.tau n - S.est n ω| ≤ z * Real.sqrt (S.vhat n ω))) atTop (𝓝 (1 - α)) := by
   classical
@@ -194,14 +194,15 @@ theorem ci_valid_of_forall (S : BipSeq O D C)
     · exact h
     · have := hfloor n; rw [← h, mul_zero] at this; linarith
   have hclt : ∀ t, Tendsto (fun n => (S.P n).Pr
-      (fun z => (S.est n z - S.tau n) / Real.sqrt (S.V n) ≤ t)) atTop (𝓝 (stdNormalCdf t)) :=
+      (fun z => (S.est n z - S.tau n) / Real.sqrt (S.V n) ≤ t)) atTop (𝓝 (stdNormalCDF t)) :=
     fun t => erl_clt S q hq hpq M hM0 hM κ hκ dD dO hD hO c hc (Eventually.of_forall hfloor)
       hgrowth t
+  have hn : ∀ n, 0 < Fintype.card (O n) := fun n => card_pos_of_floor S hc (hfloor n)
   have h1 : Tendsto (fun n => (dD n : ℝ) ^ 3 * (dO n : ℝ) ^ 7 / Fintype.card (O n))
       atTop (𝓝 0) :=
-    squeeze_zero (fun n => by positivity) (growth_mono S dD dO hD hO) hgrowth
+    squeeze_zero (fun n => by positivity) (fun n => growth_mono S dD dO hD hO n (hn n)) hgrowth
   have hcons := (varHat_consistent S q hq hpq M hM κ hκ dD dO hD hO Δ hΔ hΔdiag hΔoff
-    h1 hΔgrowth).2
+    (Eventually.of_forall hn) h1 hΔgrowth).2
   have hratio := vhat_ratio S c hc hfloor hcons
   -- Lower bound: Causalean's feasible Wald coverage theorem.
   have hlow : 1 - α ≤ liminf (fun n => (S.P n).Pr
@@ -239,7 +240,7 @@ theorem ci_valid (S : BipSeq O D C)
       Δ n ≤ detSigma (S.P n) (S.X n) i j)
     (hΔgrowth : Tendsto (fun n => (dD n : ℝ) ^ 3 * (dO n : ℝ) ^ 3 /
       (Δ n ^ 2 * Fintype.card (O n))) atTop (𝓝 0))
-    (α z : ℝ) (hz0 : 0 ≤ z) (hz : stdNormalCdf z = 1 - α / 2) :
+    (α z : ℝ) (hz0 : 0 ≤ z) (hz : stdNormalCDF z = 1 - α / 2) :
     Tendsto (fun n => (S.P n).Pr
       (fun ω => |S.tau n - S.est n ω| ≤ z * Real.sqrt (S.vhat n ω))) atTop (𝓝 (1 - α)) := by
   obtain ⟨N₀, hN₀⟩ := eventually_atTop.1 hfloor

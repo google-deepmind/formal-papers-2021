@@ -45,6 +45,8 @@ namespace Papers.arxiv_2103_06392
 open scoped BigOperators Topology
 open Finset Filter
 open Causalean.Experimentation.DesignBased
+open ProbabilityTheory (stdNormalCDF stdNormalCDF_zero continuous_stdNormalCDF
+  tendsto_stdNormalCDF_atTop)
 
 namespace Bipartite
 
@@ -194,15 +196,13 @@ lemma Cov_tau (n : ℕ) (i j : Fin n) :
   · exact Cov_tauI_zero (W.p n) (W.hp0 n) (W.hp1 n) (by norm_num) (by norm_num) (W.G n)
       (W.clus n) (fun l t => W.α n l + W.β n l * t) i j (Cov_X_zero n i j h)
 
-/-- **The variance of ERL in the witness:** `Var τ̂ = 19/n`. -/
-theorem W_V (n : ℕ) : W.V n = 19 / n := by
+/-- **The variance of ERL in the witness:** `Var τ̂ = 19/n` (for `n ≥ 1`). -/
+theorem W_V (n : ℕ) (hn : 0 < n) : W.V n = 19 / n := by
   rw [BipSeq.V, BipSeq.est, Var_erl]
   simp only [Cov_tau, Finset.sum_ite_eq, Finset.mem_univ, ite_true, Finset.sum_const,
     Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  rcases Nat.eq_zero_or_pos n with h | h
-  · subst h; simp
-  · have : (n : ℝ) ≠ 0 := by exact_mod_cast h.ne'
-    field_simp
+  have : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+  field_simp
 
 /-- The ATTE of the witness is `1` (for `n ≥ 1`). -/
 theorem W_tau (n : ℕ) (hn : 0 < n) : W.tau n = 1 := by
@@ -256,9 +256,14 @@ lemma hO : ∀ n i, (W.G n).outdeg i ≤ 2 := by
   refine (Finset.card_le_card hsub).trans ?_
   rw [Finset.card_pair (pair_ne i)]
 
+/-- The witness has outcome units from `n = 1` on. -/
+lemma hcard : ∀ᶠ n in atTop, 0 < Fintype.card (Fin n) := by
+  filter_upwards [eventually_ge_atTop 1] with n hn
+  rwa [Fintype.card_fin]
+
 lemma hfloor : ∀ᶠ n in atTop, (19 : ℝ) ≤ (Fintype.card (Fin n) : ℝ) * W.V n := by
   filter_upwards [eventually_ge_atTop 1] with n hn
-  rw [W_V, Fintype.card_fin]
+  rw [W_V n hn, Fintype.card_fin]
   have : (n : ℝ) ≠ 0 := by exact_mod_cast (by omega : n ≠ 0)
   rw [mul_div_cancel₀ _ this]
 
@@ -293,7 +298,7 @@ lemma hΔgrowth : Tendsto (fun n => (((fun _ => 1 : ℕ → ℕ) n : ℝ) ^ 3 *
 /-- **Thm 4.3 is non-vacuous.** For the witness, `Pr[(τ̂ − τ)/√Var τ̂ ≤ s] → Φ(s)`. -/
 theorem witness_clt (s : ℝ) :
     Tendsto (fun n => (W.P n).Pr (fun z => (W.est n z - W.tau n) / Real.sqrt (W.V n) ≤ s))
-      atTop (𝓝 (stdNormalCdf s)) :=
+      atTop (𝓝 (stdNormalCDF s)) :=
   erl_clt W (1 / 4) (by norm_num) hpq 2 (by norm_num) hM 1 hκ (fun _ => 1) (fun _ => 2) hD hO
     19 (by norm_num) hfloor hgrowth s
 
@@ -306,11 +311,11 @@ theorem witness_consistent :
       (fun n z => (Fintype.card (Fin n) : ℝ) * W.vhat n z)
       (fun n => (Fintype.card (Fin n) : ℝ) * W.V n) :=
   varHat_consistent W (1 / 4) (by norm_num) hpq 2 hM 1 hκ (fun _ => 1) (fun _ => 2) hD hO
-    (fun _ => 1 / 512) (fun _ => by norm_num) hΔdiag hΔoff hgrowth1 hΔgrowth
+    (fun _ => 1 / 512) (fun _ => by norm_num) hΔdiag hΔoff hcard hgrowth1 hΔgrowth
 
 /-- **Cor 5.4 (corrected) is non-vacuous**, for every `α` and every `z ≥ 0` with
 `Φ(z) = 1 − α/2`: the coverage of `τ̂ ± z √V̂` tends to `1 − α`. -/
-theorem witness_ci_valid (α z : ℝ) (hz0 : 0 ≤ z) (hz : stdNormalCdf z = 1 - α / 2) :
+theorem witness_ci_valid (α z : ℝ) (hz0 : 0 ≤ z) (hz : stdNormalCDF z = 1 - α / 2) :
     Tendsto (fun n => (W.P n).Pr
       (fun ω => |W.tau n - W.est n ω| ≤ z * Real.sqrt (W.vhat n ω))) atTop (𝓝 (1 - α)) :=
   ci_valid W (1 / 4) (by norm_num) hpq 2 (by norm_num) hM 1 hκ (fun _ => 1) (fun _ => 2) hD hO
@@ -319,25 +324,17 @@ theorem witness_ci_valid (α z : ℝ) (hz0 : 0 ≤ z) (hz : stdNormalCdf z = 1 -
 
 /-- For every `α ∈ (0, 1)` there is a `z ≥ 0` with `Φ(z) = 1 − α/2`. -/
 theorem witness_exists_z (α : ℝ) (hα0 : 0 < α) (hα1 : α < 1) :
-    ∃ z, 0 ≤ z ∧ stdNormalCdf z = 1 - α / 2 := by
-  have hcdf : stdNormalCdf = ProbabilityTheory.cdf (ProbabilityTheory.gaussianReal 0 1) :=
-    funext fun t => (ProbabilityTheory.cdf_eq_real _ t).symm
-  have hlim : Tendsto stdNormalCdf atTop (𝓝 1) := by
-    rw [hcdf]; exact ProbabilityTheory.tendsto_cdf_atTop _
-  obtain ⟨T, hT, hT0⟩ := ((hlim.eventually (lt_mem_nhds (show 1 - α / 2 < 1 by linarith))).and
-    (eventually_ge_atTop 0)).exists
-  have h0 : stdNormalCdf 0 = 1 / 2 := by
-    have := stdNormalCdf_neg 0
-    rw [neg_zero] at this
-    linarith
-  obtain ⟨z, ⟨hz0, -⟩, hz⟩ := intermediate_value_Icc hT0 continuous_stdNormalCdf.continuousOn
-    ⟨by rw [h0]; linarith, hT.le⟩
+    ∃ z, 0 ≤ z ∧ stdNormalCDF z = 1 - α / 2 := by
+  obtain ⟨T, hT, hT0⟩ := ((tendsto_stdNormalCDF_atTop.eventually
+    (lt_mem_nhds (show 1 - α / 2 < 1 by linarith))).and (eventually_ge_atTop 0)).exists
+  obtain ⟨z, ⟨hz0, -⟩, hz⟩ := intermediate_value_Icc hT0 continuous_stdNormalCDF.continuousOn
+    ⟨by rw [stdNormalCDF_zero]; linarith, hT.le⟩
   exact ⟨z, hz0, hz⟩
 
 /-- **Cor 5.4 for the witness, with `z` supplied:** for every `α ∈ (0, 1)` there is `z ≥ 0` with
 `Φ(z) = 1 − α/2` and coverage of `τ̂ ± z √V̂` tending to `1 − α`. -/
 theorem witness_ci_valid_exists (α : ℝ) (hα0 : 0 < α) (hα1 : α < 1) :
-    ∃ z, 0 ≤ z ∧ stdNormalCdf z = 1 - α / 2 ∧
+    ∃ z, 0 ≤ z ∧ stdNormalCDF z = 1 - α / 2 ∧
       Tendsto (fun n => (W.P n).Pr
         (fun ω => |W.tau n - W.est n ω| ≤ z * Real.sqrt (W.vhat n ω))) atTop (𝓝 (1 - α)) := by
   obtain ⟨z, hz0, hz⟩ := witness_exists_z α hα0 hα1
@@ -345,7 +342,7 @@ theorem witness_ci_valid_exists (α : ℝ) (hα0 : 0 < α) (hα1 : α < 1) :
 
 /-- The 95% interval: `α = 0.05`. -/
 theorem witness_ci_valid_95 :
-    ∃ z, 0 ≤ z ∧ stdNormalCdf z = 0.975 ∧
+    ∃ z, 0 ≤ z ∧ stdNormalCDF z = 0.975 ∧
       Tendsto (fun n => (W.P n).Pr
         (fun ω => |W.tau n - W.est n ω| ≤ z * Real.sqrt (W.vhat n ω))) atTop (𝓝 0.95) := by
   obtain ⟨z, hz0, hz, h⟩ := witness_ci_valid_exists 0.05 (by norm_num) (by norm_num)
