@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-2108-02640"
+  description: "Lean 4 formalization of \"Fruit Diophantine Equation\" (arXiv:2108.02640v2)."
+  authors:
+    - "zyz758"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Fruit Diophantine Equation"
+    authors:
+      - "Dipramit Majumdar"
+      - "B. Sury"
+    id: "https://arxiv.org/abs/2108.02640v2"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2021
+    url: "https://arxiv.org/abs/2108.02640v2"
+    source_category: "arxiv"
+    arxiv: "2108.02640"
+    arxiv_version: "v2"
+    submitted_date: "2021-08-05"
+    updated_date: "2021-08-07"
+    venue: "arXiv math.HO (2021)"
+
+classification:
+  arxiv:
+    - "math.HO"
+    - "math.NT"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "deepseek-flash"
+      framework: "DeepSeek Harness"
+
+status:
+  scope: "Theorems 1.1 and 1.2 of arXiv:2108.02640v2."
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.arxiv_2108_02640.theorem_1_1"
+      file: "Papers/arxiv_2108_02640/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2108_02640.theorem_1_2"
+      file: "Papers/arxiv_2108_02640/Main.lean"
+      sorry_count: 0
+
+fidelity:
+  divergences: "No mathematical divergences from the source statements; see README.md#formalization-notes."
+
+review:
+  status: "self-assessed"
