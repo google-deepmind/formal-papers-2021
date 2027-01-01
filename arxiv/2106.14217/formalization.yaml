@@ -1,0 +1,264 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-2106.14217"
+  description: "Partial Lean 4 formalization of Cameron, Manna, Mehatari, On finite groups whose power graph is a cograph (arXiv:2106.14217v3) under standard Lean axioms: nilpotent and EPPO groups (Theorems 1.1–1.2), direct products (Theorem 2.1), minimal non-cograph witnesses (Theorem 3.1, Remark 3.2, Corollary 3.3), solvable/dihedral/symmetric examples (Theorems 4.1–4.4, Example 4.5, Example 4.6 counterexample), alternating, PSL(2, q), PSL(3, 4), PSU(3, q), SL(3, q), PSp(4, q), higher-rank classical families (Theorems 5.1–5.3, 5.5-forward, 5.6, §§5.1–5.3), full Suzuki group characterization Sz(2^{2m+1}) (Theorem 5.4), odd-characteristic Lie-type families of rank ≥ 2 (B_l, D_l, ²D_l, F_4, E_6, ²E_6, E_7, E_8, G_2; Theorem 5.7 odd q), even-characteristic q ≥ 4 Lie-type families (B_l, D_l, ²D_l, F_4, E_6, E_7, E_8), and 15 of 26 sporadic simple groups (M₁₁, M₁₂, M₂₂, M₂₃, M₂₄, J₁, J₂, HS, McL, Co₃, Fi₂₂ on permutation models, plus M, B, Fi₂₃, Fi₂₄' on Coxeter-quotient presentations)."
+  authors:
+    - "Formal Papers Contributor"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On finite groups whose power graph is a cograph"
+    authors:
+      - "Peter J. Cameron"
+      - "Pallabi Manna"
+      - "Ranjit Mehatari"
+    id: "arxiv:2106.14217"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2021
+    url: "https://arxiv.org/abs/2106.14217"
+    source_category: "arxiv"
+    arxiv: "2106.14217"
+    arxiv_version: "v3"
+    submitted_date: "2021-06-27"
+    updated_date: "2021-09-14"
+    doi: "10.1016/j.jalgebra.2021.09.034"
+    venue: "Journal of Algebra, 591 (2022), 59-74"
+
+classification:
+  arxiv:
+    - "math.GR"
+    - "math.CO"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+
+status:
+  scope: "partial"
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.arxiv_2106_14217.thm_1_1"
+      file: "Papers/arxiv_2106_14217/EPPO.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.thm_1_2_a_iff_b"
+      file: "Papers/arxiv_2106_14217/EPPO.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.thm_1_2_a_iff_c"
+      file: "Papers/arxiv_2106_14217/EPPO.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.thm_2_1"
+      file: "Papers/arxiv_2106_14217/Products.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.thm_3_1"
+      file: "Papers/arxiv_2106_14217/Minimal.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.remark_3_2"
+      file: "Papers/arxiv_2106_14217/Minimal.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.cor_3_3"
+      file: "Papers/arxiv_2106_14217/Minimal.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.thm_4_1"
+      file: "Papers/arxiv_2106_14217/Examples.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.thm_4_2"
+      file: "Papers/arxiv_2106_14217/Symmetric.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.thm_4_3"
+      file: "Papers/arxiv_2106_14217/Examples.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.dihedral_isPCG_iff"
+      file: "Papers/arxiv_2106_14217/Examples.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.example_4_5"
+      file: "Papers/arxiv_2106_14217/Examples.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_heisenberg3_semidirect_C2"
+      file: "Papers/arxiv_2106_14217/Examples.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.thm_5_1"
+      file: "Papers/arxiv_2106_14217/Symmetric.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.psl2_isPCG_iff"
+      file: "Papers/arxiv_2106_14217/PSL2.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.isPCG_psl3_4"
+      file: "Papers/arxiv_2106_14217/PSL2.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.thm_5_2"
+      file: "Papers/arxiv_2106_14217/Unitary.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.thm_5_3"
+      file: "Papers/arxiv_2106_14217/Unitary.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.thm_5_5_only_if"
+      file: "Papers/arxiv_2106_14217/Simple.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.thm_5_6"
+      file: "Papers/arxiv_2106_14217/Symplectic.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_psu_of_three_le"
+      file: "Papers/arxiv_2106_14217/Unitary.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_psp_of_two_le"
+      file: "Papers/arxiv_2106_14217/Symplectic.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_psl_of_four_le"
+      file: "Papers/arxiv_2106_14217/Symplectic.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.obs_5_8"
+      file: "Papers/arxiv_2106_14217/Sporadic.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.isPrimePowOrSemiprime_sub_one_of_isPCG_suzukiGroup"
+      file: "Papers/arxiv_2106_14217/Suzuki.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.isPrimePowOrSemiprime_sub_one_of_isPCG_suzukiLieGroup"
+      file: "Papers/arxiv_2106_14217/Suzuki.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.exists_orderOf_eq_suzuki_plus"
+      file: "Papers/arxiv_2106_14217/SuzukiFull.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.exists_orderOf_eq_suzuki_minus"
+      file: "Papers/arxiv_2106_14217/SuzukiFull.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.isPCG_suzukiGroup_only_if"
+      file: "Papers/arxiv_2106_14217/SuzukiFull.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.isPCG_suzukiGroup_if"
+      file: "Papers/arxiv_2106_14217/SuzukiSufficiency.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.isPCG_suzukiGroup_iff"
+      file: "Papers/arxiv_2106_14217/SuzukiSufficiency.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.isPCG_suzukiLieGroup_iff"
+      file: "Papers/arxiv_2106_14217/SuzukiSufficiency.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_geckCandidate_of_odd_char"
+      file: "Papers/arxiv_2106_14217/LieTypeOdd.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_G2_of_odd_char"
+      file: "Papers/arxiv_2106_14217/LieTypeOdd.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_F4_of_odd_char"
+      file: "Papers/arxiv_2106_14217/LieTypeOdd.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_E6_of_odd_char"
+      file: "Papers/arxiv_2106_14217/LieTypeOdd.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_E7_of_odd_char"
+      file: "Papers/arxiv_2106_14217/LieTypeOdd.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_E8_of_odd_char"
+      file: "Papers/arxiv_2106_14217/LieTypeOdd.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_B_of_odd_char"
+      file: "Papers/arxiv_2106_14217/LieTypeOdd.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_D_of_odd_char"
+      file: "Papers/arxiv_2106_14217/LieTypeOdd.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_twistedD_of_odd_char"
+      file: "Papers/arxiv_2106_14217/LieTypeOdd.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_twistedE6_of_odd_char"
+      file: "Papers/arxiv_2106_14217/LieTypeOdd.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_geckCandidate_of_even_char_ge_four"
+      file: "Papers/arxiv_2106_14217/LieTypeEven.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_B_of_even_char_ge_four"
+      file: "Papers/arxiv_2106_14217/LieTypeEven.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_D_of_even_char_ge_four"
+      file: "Papers/arxiv_2106_14217/LieTypeEven.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_twistedD_of_even_char_ge_four"
+      file: "Papers/arxiv_2106_14217/LieTypeEven.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_F4_of_even_char_ge_four"
+      file: "Papers/arxiv_2106_14217/LieTypeEven.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_E6_of_even_char_ge_four"
+      file: "Papers/arxiv_2106_14217/LieTypeEven.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_E7_of_even_char_ge_four"
+      file: "Papers/arxiv_2106_14217/LieTypeEven.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_E8_of_even_char_ge_four"
+      file: "Papers/arxiv_2106_14217/LieTypeEven.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_J1"
+      file: "Papers/arxiv_2106_14217/J1.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_M12"
+      file: "Papers/arxiv_2106_14217/SporadicMore.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_M23"
+      file: "Papers/arxiv_2106_14217/SporadicMore.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_M24"
+      file: "Papers/arxiv_2106_14217/SporadicMore.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_J2"
+      file: "Papers/arxiv_2106_14217/SporadicMore.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_McL"
+      file: "Papers/arxiv_2106_14217/SporadicMore.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_Co3"
+      file: "Papers/arxiv_2106_14217/SporadicMore.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_Fi22"
+      file: "Papers/arxiv_2106_14217/SporadicMore.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_Monster_of_not_comm"
+      file: "Papers/arxiv_2106_14217/SporadicCoxeter.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_BabyMonster_of_not_comm"
+      file: "Papers/arxiv_2106_14217/SporadicCoxeter.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_Fi23_of_not_comm"
+      file: "Papers/arxiv_2106_14217/SporadicCoxeter.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2106_14217.not_isPCG_Fi24Prime_of_not_comm"
+      file: "Papers/arxiv_2106_14217/SporadicCoxeter.lean"
+      sorry_count: 0
+
+fidelity:
+  notes:
+    - title: "Theorem 5.1 witness parity repair"
+      kind: "repair"
+      summary: "For n >= 7, the paper's witness a = (1, 2, 3, 4) is an odd permutation and therefore not in A_n; replacing it with the even permutation a = (1, 2, 3, 4)(5, 6) preserves order 4 and a^2 = b^3, completing the proof of Theorem 5.1."
+      source_location: "Section 5, Theorem 5.1"
+      latex_labels:
+        - "alter:cograph"
+      lean_decls:
+        - "Papers.arxiv_2106_14217.cyc4_not_mem_alternatingGroup"
+        - "Papers.arxiv_2106_14217.thm_5_1"
+    - title: "Example 4.6 counterexample (H_3 semidirect C_2)"
+      kind: "counterexample"
+      summary: "No semidirect product of the extraspecial group H_3 of order 27 and exponent 3 (HeisenbergGroup (ZMod 3)) with C_2 is a power-cograph group; every such group fails Theorem 3.1."
+      source_location: "Section 4.1, Example 4.6"
+      lean_decls:
+        - "Papers.arxiv_2106_14217.not_isPCG_heisenberg3_semidirect_C2"
+
+review:
+  status: "agent-reviewed"
